@@ -13,9 +13,9 @@
   ·
   <a href="paper/main.tex"><strong>LaTeX Source</strong></a>
   ·
-  <a href="reproducibility/REPRODUCE_MAIN_RESULTS.md"><strong>Reproduce Main Results</strong></a>
+  <a href="notebooks/reproducibility.ipynb"><strong>Reproducibility Notebook</strong></a>
   ·
-  <a href="reproducibility/REPRODUCE_APPENDIX.md"><strong>Reproduce Appendix</strong></a>
+  <a href="REPRODUCIBILITY.md"><strong>Reproducibility Guide</strong></a>
   ·
   <a href="results/RESULTS_MANIFEST.md"><strong>Results Manifest</strong></a>
 </p>
@@ -86,7 +86,8 @@ The method therefore isolates decision-layer recoverability instead of burying t
 | `tests/` | lightweight package tests |
 | `results/` | retained JSON/CSV summaries, manifest, and experiment ledger |
 | `appendix_assets/` | standalone appendix figures and galleries |
-| `reproducibility/` | shortest-path notes for rebuilding main and appendix artifacts |
+| `notebooks/` | reviewer-facing reproducibility notebook |
+| `REPRODUCIBILITY.md` | terminal-friendly reproducibility mirror |
 | `data_docs/` | benchmark-role notes |
 | `checkpoints_manifest/` | expectations for external checkpoints needed for full reruns |
 
@@ -97,8 +98,12 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
+pip install -e scripts/feature_clustering
 python -m unittest discover -s tests -v
+jupyter notebook notebooks/reproducibility.ipynb
 ```
+
+The unified notebook now starts with the ArchiTexture readout: it runs the helper script, then shows the compact headline table, the generated visuals, and the supporting tables. The feature-clustering section runs below that by default once the editable bundle is installed, and the final t-sweep section replays the standalone ControlNet demo on CUDA.
 
 To rebuild the paper PDF:
 
@@ -110,10 +115,11 @@ tectonic main.tex
 ## Fastest Audit Path
 
 1. Read the paper: [paper/main.pdf](paper/main.pdf)
-2. Verify where each figure and table comes from: [results/RESULTS_MANIFEST.md](results/RESULTS_MANIFEST.md)
-3. Inspect the exact retained commands and output roots: [results/EXPERIMENT_LEDGER.md](results/EXPERIMENT_LEDGER.md)
-4. Check the committed summary artifacts under `results/artifacts/`
-5. Use [reproducibility/REPRODUCE_MAIN_RESULTS.md](reproducibility/REPRODUCE_MAIN_RESULTS.md) for the shortest path back to the main tables
+2. Open the notebook: [notebooks/reproducibility.ipynb](notebooks/reproducibility.ipynb)
+3. Read the Markdown mirror: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+4. Verify where each figure and table comes from: [results/RESULTS_MANIFEST.md](results/RESULTS_MANIFEST.md)
+5. Inspect the exact retained commands and output roots: [results/EXPERIMENT_LEDGER.md](results/EXPERIMENT_LEDGER.md)
+6. Check the committed summary artifacts under the retained results package
 
 ## Scope Discipline
 
