@@ -24,3 +24,6 @@ paper/*.fdb_latexmk
 # Local experiment outputs
 results/tmp/
 artifacts/
+
+# Kaggle dataset metadata (upload helper, not for commit)
+dataset-metadata.json
