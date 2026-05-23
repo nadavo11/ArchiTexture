@@ -39,19 +39,19 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out-root", type=Path, required=True)
     p.add_argument("--max-images", type=int, default=None)
 
-    p.add_argument("--ptd-root", type=Path, default=Path("/home/galoren/repo/data/ptd"))
-    p.add_argument("--ptd-encoder-ckpt", type=Path, default=Path("/home/galoren/TextureSAM-v2/artifacts/ptd_convnext_tiny.pt"))
-    p.add_argument("--ptd-v3-bundle", type=Path, default=Path("/home/galoren/TextureSAM-v2/artifacts/ptd_v3_graph_bundle.pkl"))
+    p.add_argument("--ptd-root", type=Path, default=Path("external/data/ptd"))
+    p.add_argument("--ptd-encoder-ckpt", type=Path, default=Path("artifacts/ptd_convnext_tiny.pt"))
+    p.add_argument("--ptd-v3-bundle", type=Path, default=Path("artifacts/ptd_v3_graph_bundle.pkl"))
     p.add_argument(
         "--ptd-v3-metrics-json",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/artifacts/ptd_v3_graph_metrics.json"),
+        default=Path("artifacts/ptd_v3_graph_metrics.json"),
     )
-    p.add_argument("--ptd-v8-bundle", type=Path, default=Path("/home/galoren/TextureSAM-v2/artifacts/ptd_v8_partition_bundle.pkl"))
+    p.add_argument("--ptd-v8-bundle", type=Path, default=Path("artifacts/ptd_v8_partition_bundle.pkl"))
     p.add_argument(
         "--ptd-v8-metrics-json",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/artifacts/ptd_v8_partition_metrics.json"),
+        default=Path("artifacts/ptd_v8_partition_metrics.json"),
     )
     p.add_argument("--train-if-missing", action="store_true")
 
@@ -67,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--reference-summary",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/reports/strict_ptd_v7_dualgate_on_official0p3/strict_ptd_v7_dualgate/summary.json"),
+        default=Path("outputs/strict_ptd_v7_dualgate_on_official0p3/strict_ptd_v7_dualgate/summary.json"),
     )
     p.add_argument("--reference-name", type=str, default="strict_ptd_v7_dualgate")
     return p.parse_args()

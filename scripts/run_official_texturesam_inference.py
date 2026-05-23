@@ -22,19 +22,19 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--sam2-root",
         type=Path,
-        default=Path("/home/galoren/TextureSAM_upstream_20260303/sam2"),
+        default=Path("external/TextureSAM_upstream_20260303/sam2"),
         help="Path to upstream sam2 repo root (contains sam2/ package).",
     )
     p.add_argument(
         "--images-dir",
         type=Path,
-        default=Path("/home/galoren/TextureSAM_upstream_20260303/Kaust256/images"),
+        default=Path("external/TextureSAM_upstream_20260303/Kaust256/images"),
         help="Directory with input images (e.g., Kaust256/images).",
     )
     p.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path("/home/galoren/TextureSAM_upstream_assets/checkpoints/checkpoints/sam2.1_hiera_small_0.3.pt"),
+        default=Path("external/TextureSAM_upstream_assets/checkpoints/checkpoints/sam2.1_hiera_small_0.3.pt"),
         help="Path to model checkpoint.",
     )
     p.add_argument(
@@ -46,7 +46,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/reports/repro_upstream_eval/official_0p3_masks"),
+        default=Path("outputs/repro_upstream_eval/official_0p3_masks"),
         help="Directory where mask_*.png files will be written.",
     )
     p.add_argument("--device", type=str, default="cpu", choices=["cpu", "cuda"])
@@ -166,4 +166,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

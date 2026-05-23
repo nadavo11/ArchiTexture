@@ -27,4 +27,4 @@ This manifest maps the retained paper and appendix figures/tables to their sourc
 | CAID appendix figure | `fig:caid_app` | `paper_main/figures/fig_caid_audit.png` or original builder inputs under `TextureSAM-v2/experiments/caid_eval_20260313` | `python paper_neurips_unified/scripts/build_appendix_assets.py` or `python TextureSAM-v2/scripts/build_caid_audit_figure.py` | `paper_neurips_unified/figures/fig_caid_audit.png` |
 | CAID appendix table | `tab:caid_secondary` | `TextureSAM-v2/experiments/caid_eval_20260313/full_0p3/eval_0p3/binary_partition_summary.json` | retained table source | `paper_neurips_unified/tables/caid_secondary.tex` |
 
-For end-to-end command provenance, use [EXPERIMENT_LEDGER.md](/home/galoren/ArchiTexture/EXPERIMENT_LEDGER.md). For the broader evidence map, use [paper_neurips_unified/UPDATED_SOURCES_USED.md](/home/galoren/ArchiTexture/paper_neurips_unified/UPDATED_SOURCES_USED.md).
+For end-to-end command provenance, use [EXPERIMENT_LEDGER.md](EXPERIMENT_LEDGER.md). For the broader evidence map, use [UPDATED_SOURCES_USED.md](UPDATED_SOURCES_USED.md).

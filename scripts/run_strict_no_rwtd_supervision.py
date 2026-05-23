@@ -41,12 +41,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--dtd-checkpoint",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/artifacts/dtd_small_cnn.pt"),
+        default=Path("artifacts/dtd_small_cnn.pt"),
     )
     p.add_argument(
         "--dtd-data-root",
         type=Path,
-        default=Path("/home/galoren/TextureSAM-v2/data/dtd"),
+        default=Path("external/data/dtd"),
     )
     p.add_argument("--train-dtd-if-missing", action="store_true")
     p.add_argument("--dtd-epochs", type=int, default=5)

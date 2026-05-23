@@ -15,7 +15,8 @@ from pathlib import Path
 import requests
 
 KAGGLE_API = "https://www.kaggle.com/api/v1"
-DATASET_SLUG = "cstd-controlnet-synthetic-texture"
+DATASET_SLUG = "cstd-controlnet-bridge-neurips-2026-review"
+DATASET_TITLE = "CSTD ControlNet Bridge NeurIPS 2026 Review"
 
 
 def _headers(token: str) -> dict[str, str]:
@@ -89,16 +90,31 @@ def _create_dataset_version(token: str, username: str, slug: str, blob_tokens: l
 
 
 def _zip_cstd(dataset_root: Path, out_path: Path) -> None:
-    """Zip the CSTD dataset (images, regions, edges, metadata.json)."""
-    subdirs = ["images", "regions", "edges"]
+    """Zip the CSTD dataset together with the release metadata and sample pack."""
+    include_files = [
+        "README.md",
+        "LICENSE",
+        "CITATION.cff",
+        "dataset-metadata.json",
+        "metadata.json",
+        "croissant.json",
+        "manifest.csv",
+        "sample_manifest.csv",
+        "source_assets.csv",
+        "checksums.sha256",
+    ]
+    include_dirs = ["images", "regions", "edges", "samples", "artifacts"]
     files_to_zip: list[Path] = []
-    for sd in subdirs:
+
+    for rel in include_files:
+        path = dataset_root / rel
+        if path.is_file():
+            files_to_zip.append(path)
+
+    for sd in include_dirs:
         d = dataset_root / sd
         if d.is_dir():
-            files_to_zip.extend(sorted(d.iterdir()))
-    meta = dataset_root / "metadata.json"
-    if meta.exists():
-        files_to_zip.append(meta)
+            files_to_zip.extend(sorted(p for p in d.rglob("*") if p.is_file()))
 
     total = len(files_to_zip)
     print(f"Zipping {total} files into {out_path} …")
@@ -151,14 +167,14 @@ def main() -> int:
 
     # 4. create dataset with blob token, or add a new version if it already exists
     dataset_url = f"https://www.kaggle.com/datasets/{args.username}/{DATASET_SLUG}"
-    notes = "Initial upload — CSTD ControlNet synthetic texture dataset (10k samples)"
+    notes = "Initial upload - CSTD ControlNet bridge dataset (10k samples)"
     dataset_exists = False
     try:
         print(f"Creating dataset {args.username}/{DATASET_SLUG} …")
         resp = _create_dataset_with_blob(
             token=args.token,
             username=args.username,
-            title="CSTD — ControlNet Synthetic Texture Dataset",
+            title=DATASET_TITLE,
             slug=DATASET_SLUG,
             is_private=args.private,
             blob_token=blob_token,

@@ -21,12 +21,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--gt-folder",
         type=Path,
-        default=Path("/home/galoren/TextureSAM_upstream_20260303/Kaust256/labeles"),
+        default=Path("external/TextureSAM_upstream_20260303/Kaust256/labeles"),
     )
     p.add_argument(
         "--upstream-root",
         type=Path,
-        default=Path("/home/galoren/TextureSAM_upstream_20260303"),
+        default=Path("external/TextureSAM_upstream_20260303"),
         help="Directory containing eval_no_agg_masks.py",
     )
     p.add_argument(
@@ -168,4 +168,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

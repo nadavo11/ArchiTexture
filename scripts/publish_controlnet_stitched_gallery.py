@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 from build_texturesam2_ai_docs import copy_file, ensure_clean_dir, load_mask, load_rows, load_json, overlay_panel
 
 
-TEMPLATE_STYLES = Path("/home/galoren/rwtd_miner_public_site/docs/texturesam2_ai_gallery/styles.css")
+TEMPLATE_STYLES = Path("external/rwtd_miner_public_site/docs/texturesam2_ai_gallery/styles.css")
 
 
 @dataclass

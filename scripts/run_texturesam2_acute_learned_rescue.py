@@ -403,7 +403,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-images", type=int, default=None)
     p.add_argument("--image-ids-file", type=Path, default=None)
 
-    p.add_argument("--ptd-root", type=Path, default=Path("/home/galoren/repo/data/ptd"))
+    p.add_argument("--ptd-root", type=Path, default=Path("external/data/ptd"))
     p.add_argument("--ptd-checkpoint", type=Path, default=ROOT / "artifacts/ptd_convnext_tiny.pt")
     p.add_argument("--ptd-v4-bundle", type=Path, default=ROOT / "artifacts/ptd_v4_set_bundle_sanitized.pkl")
     p.add_argument("--ptd-v6-bundle", type=Path, default=ROOT / "artifacts/ptd_v6_coverage_bundle_sanitized.pkl")

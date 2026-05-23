@@ -72,7 +72,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--retrain-hybrid", action="store_true")
     p.add_argument("--force-retrain", action="store_true")
     p.add_argument("--skip-rwtd-final", action="store_true")
-    p.add_argument("--ptd-root", type=Path, default=Path("/home/galoren/repo/data/ptd"))
+    p.add_argument("--ptd-root", type=Path, default=Path("external/data/ptd"))
 
     p.add_argument("--rwtd-root", type=Path, default=ROOT / "data" / "rwtd_kaust256_clean")
     p.add_argument(
@@ -118,7 +118,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--rwtd-upstream-root",
         type=Path,
-        default=Path("/home/galoren/ArchiTexture/TextureSAM_upstream_20260303"),
+        default=Path("external/TextureSAM_upstream_20260303"),
     )
 
     p.add_argument(

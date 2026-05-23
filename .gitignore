@@ -11,6 +11,18 @@ dist/
 
 # OS / editor
 .DS_Store
+.idea/
+.vscode/
+
+# Local credentials and machine-specific config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+.netrc
+.codex
 
 # LaTeX build products
 paper/*.aux
@@ -24,6 +36,14 @@ paper/*.fdb_latexmk
 # Local experiment outputs
 results/tmp/
 artifacts/
+.cache/
+datasets/
+outputs/
+release_staging/
+ArchiTexture_NeurIPS_ED_submission_20260502/
+NEURIPS_ED_FINAL_SUBMISSION_DO_NOT_TOUCH/
+scripts/standalone_t_sweep_bundle/
+scripts/feature_clustering/proof_outputs/
 
 # Kaggle dataset metadata (upload helper, not for commit)
 dataset-metadata.json
