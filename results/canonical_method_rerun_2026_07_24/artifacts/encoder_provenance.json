@@ -1,0 +1,35 @@
+{
+  "swinb_pre_ring": {
+    "path": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_encoder_swinb_pre_ring.pt",
+    "sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+    "arch": "timm:swin_base_patch4_window7_224",
+    "emb_dim": 512,
+    "num_classes": 56,
+    "image_size": 224,
+    "best_val_acc": 0.23766667287051677,
+    "train_size": 30000,
+    "val_size": 6000,
+    "supcon_weight": 0.12,
+    "supcon_temperature": 0.07,
+    "in_dim_from_embedding_weight": [
+      512,
+      1024
+    ],
+    "loads_under_current_timm": false,
+    "load_error": "strict-load fails under timm 1.0.22: downsample stage placement + persistent attn buffers differ (historical timm Swin layout)."
+  },
+  "convnext_tiny": {
+    "path": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_convnext_tiny.pt",
+    "sha256": "114176f33bd64bbf7c14853e0e45426b27b59e3421a3b4bd083a3c55ebf175f7",
+    "arch": "convnext_tiny",
+    "emb_dim": 384,
+    "embedding_out_dim": 384,
+    "handcrafted_dim": "see features.region_descriptor",
+    "loads_under_current_timm": true
+  },
+  "environment": {
+    "timm": "1.0.22",
+    "torch": "2.7.0+cu126",
+    "repo_pin": "timm>=1.0.0 (loose)"
+  }
+}
