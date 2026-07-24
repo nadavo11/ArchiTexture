@@ -1,0 +1,88 @@
+# canonical_method.yaml
+# Phase 1 deliverable — Canonical ArchiTexture proposal-space method specification.
+#
+# STATUS: INCOMPLETE / BLOCKED.
+# The canonical method CANNOT be fully instantiated from this checkout: the
+# learned model bundles that define the core/partition scorer and the rescue
+# model are absent (see `recovered: false` fields below). This file records
+# what is recoverable and marks every missing component explicitly. Per the
+# task rule, no substitute model has been inserted.
+#
+# Checkout inspected: /home/nada/PycharmProjects/ArchiTexture
+# Only proposal-space code+artifacts present are under the anonymized snapshot:
+#   ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/
+# Date: 2026-07-24
+
+canonical_target: "Principal RWTD ArchiTexture result (full Swin-B + merge/core/repair stack)"
+final_method_entrypoint: "scripts/run_texturesam2_acute_learned_rescue.py"
+
+sam_proposal_source:
+  role: "frozen SAM proposal bank feeding the consolidation stack"
+  bank_dir_expected: "reports/strict_ptd_v11_multibank/overnight_multibank_promptstyle_fixed"
+  bank_present: false            # directory exists but contains 0 files
+  builder_script: "scripts/build_promptstyle_multibank.py"  # present, but SAM extraction inputs absent
+  sam_checkpoint: UNKNOWN         # no SAM/SAM2 weight file found in checkout
+  recovered: false
+
+texture_encoder:
+  architecture: "Swin-Base (PTDTextureEncoder, 'pre_ring' variant)"
+  checkpoint_path: "proposal-space-route/artifacts/ptd_encoder_swinb_pre_ring.pt"
+  checkpoint_sha256: "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c"
+  checkpoint_size_bytes: 350895406
+  alt_encoder_present: "proposal-space-route/artifacts/ptd_convnext_tiny.pt (sha256 114176f3...175f7)"
+  input_resolution: UNKNOWN       # not in metrics json; requires PTDEncoderConfig at load
+  output_dimension: UNKNOWN       # requires config / bundle
+  training_data_size: UNKNOWN
+  recovered: partial              # weights present; config/dims not certified
+
+handcrafted_descriptor:
+  implementation: "proposal_space_route/features.py + dtd_small_cnn.pt"
+  dtd_checkpoint: "proposal-space-route/artifacts/dtd_small_cnn.pt (1069479 bytes)"
+  feature_dimension: UNKNOWN
+  final_proposal_descriptor_dimension: UNKNOWN
+  recovered: partial
+
+pair_compatibility_model:
+  class: "PTDLearned (merge model)"
+  checkpoint: UNKNOWN             # merge bundle not found as a standalone artifact
+  pair_threshold: 0.44           # from artifacts/ptd_learned_swinb_pre_ring_metrics.json
+  pair_val_auc: 0.9940
+  pair_feature_names: UNKNOWN
+  recovered: partial              # threshold known; weights not certified
+
+core_partition_scorer:
+  class: "PTDV8PartitionScorer (+ v9stack surrogate) with PTDV4SetScorer, PTDV6CoverageScorer"
+  v4_bundle_expected: "artifacts/ptd_v4_set_bundle_sanitized.pkl"
+  v6_bundle_expected: "artifacts/ptd_v6_coverage_bundle_sanitized.pkl"
+  v8_bundle_expected: "artifacts/ptd_v8_partition_bundle_sanitized_cuda.pkl"
+  bundles_present: false          # 0 of 3 found anywhere in checkout
+  v6_selector_threshold: 0.41    # from artifacts/ptd_v8_partition_metrics.json
+  v6_coverage_tau_area: 0.03
+  v6_coverage_tau_cov: 0.08
+  v6_separation_tau: 0.30
+  recovered: false                # LOAD-BEARING checkpoints missing
+
+rescue_model:
+  classifier_class: "acute learned rescue (improve-vs-core classifier)"
+  gain_regressor_class: "rescue gain regressor"
+  bundle_expected: "artifacts/ptd_acute_rescue_bundle.pkl"
+  bundle_present: false           # 0 found
+  candidate_source_expected: "v9-masks-root / dense-prompt-masks-root (both absent)"
+  recovered: false                # LOAD-BEARING checkpoint missing
+
+core_masks_v9:
+  dir_expected: "reports/margin_guard_sweep_swin256/margin_0p0/masks"
+  present: false
+
+seeds: UNKNOWN
+software_versions:
+  torch: "present (cuda available, 1 GPU)"
+  note: "full env pinned in requirements.txt; per-run environment.json to be captured at rerun time"
+
+overall_recoverable: false
+blocking_components:
+  - "frozen proposal bank (empty)"
+  - "v9 core masks (absent)"
+  - "ptd_v4_set / ptd_v6_coverage / ptd_v8_partition bundles (absent)"
+  - "ptd_acute_rescue_bundle (absent)"
+  - "SAM proposal-generator checkpoint (absent)"

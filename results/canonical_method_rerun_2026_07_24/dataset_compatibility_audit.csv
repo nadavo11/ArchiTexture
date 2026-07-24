@@ -1,0 +1,6 @@
+dataset,raw_images_present,gt_present,proposal_bank_present,core_masks_present,model_bundles_present,ever_run_through_canonical_method,canonical_rerun_feasible_here,blocker
+RWTD,yes (rwtd_kaust256_clean images+labels),yes,no (overnight_multibank_promptstyle_fixed is empty 0 files),no (margin_0p0/masks absent),no (v4/v6/v8/rescue bundles absent),yes (final masks exist),no,Proposal bank + v9 core masks + all learned model bundles absent; cannot instantiate or run method
+STLD,yes (synthetic_texture_perlin_stitched_recovered),yes,no,no,no,partial (learned single selector only; not full stack),no,Same missing bundles/banks; only a selector variant was exported
+DeTexture-ADE20K,yes (datasets/ADE20k_Detexture + detexture),yes,no (never built for proposal-space),no,no,no (Stage-A feature route only),no,No proposal bank ever built; would require SAM extraction + full pipeline first-time run; model bundles absent
+ControlNet-stitched-PTD,partial (outputs/bundle_controlnet_fc_eval; controlnet ckpts under standalone_t_sweep_bundle),unknown,no,no,no,no (Stage-A feature route only),no,No proposal-space bank/predictions; model bundles absent
+CAID,no (absent from checkout; only CSTD present which is a different dataset),no,no,no,no,no (Stage-A feature route fixture only),no,Raw CAID data not in repo; model bundles + proposal bank absent
