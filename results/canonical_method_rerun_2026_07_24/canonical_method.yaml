@@ -75,6 +75,16 @@ core_partition_scorer:
     v3_graph_dependency: {file: "artifacts/ptd_v3_graph_bundle_matched.pkl", sha256: "fdd3f5a9bc546a959ecf923c84071b45d9576cf061ca3606eb4742a586567cf8", verdict: faithful}
     validated_end_to_end: false    # needs proposal bank (deferred)
     see: "faithfulness_table.md, BUNDLE_RECONSTRUCTION_FINDINGS.md"
+  encoder_ablation:                # ConvNeXt vs historical Swin-B generation
+    date: "2026-07-24"
+    swinb_generation: {arch: "swin_base_patch4_window7_224", emb_dim: 512, resolution: 224, timm: "0.6.13 (isolated, torch 2.7 unchanged)"}
+    swinb_preflight: "strict PASS (362/362 keys, 0 missing/extra/mismatch, 512-D, deterministic; no adapter)"
+    result: "ConvNeXt-tiny is equal-or-closer to historical metrics on every bundle."
+    v8_encoder_is_cause: false     # Swin-B moves v8 AWAY (IoU 1.0 vs hist 0.84); neither reproduces hist difficulty
+    v6_encoder_fixes_threshold: false   # Swin-B selector 0.62 vs hist 0.35; taus worse
+    canonical_encoder_claim: "NONE — do not claim Swin-B; ConvNeXt is the more faithful reconstruction encoder"
+    remaining_divergence_attributed_to: "unrecovered pre-refactor generator/preprocessing/split logic (not the encoder)"
+    see: "SWINB_RECONSTRUCTION_FINDINGS.md, encoder_ablation_faithfulness.csv, encoder_provenance.json"
 
 rescue_model:
   classifier_class: "acute learned rescue (improve-vs-core classifier)"

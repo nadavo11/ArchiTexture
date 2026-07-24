@@ -1,0 +1,26 @@
+{
+  "checkpoint": "/home/nada/PycharmProjects/ArchiTexture/ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_encoder_swinb_pre_ring.pt",
+  "timm": "0.6.13",
+  "timm_path": "/tmp/claude-1004/-home-nada-PycharmProjects-ArchiTexture/86c49745-fd8a-4aaa-af70-1c7b9987cd8c/scratchpad/timm0613/timm/__init__.py",
+  "torch": "2.7.0+cu126",
+  "checkpoint_sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+  "backbone_keys_ckpt": 362,
+  "backbone_keys_model": 362,
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "shape_mismatches": 0,
+  "strict_load": true,
+  "backbone_name": "timm:swin_base_patch4_window7_224",
+  "fixed_images": [
+    "ribbed/a0s0e0c0t55d0_3.png",
+    "ribbed/a0s0e0c0t55d0_4.png",
+    "ribbed/a0s0e0c0t55d1_0.png",
+    "ribbed/a0s0e0c0t55d1_1.png",
+    "ribbed/a0s0e0c0t55d1_3.png"
+  ],
+  "embedding_dims": [
+    512
+  ],
+  "deterministic": true,
+  "PASSED": true
+}

@@ -1,13 +1,13 @@
 bundle,encoder,samples,threshold,auc,f1,val_iou,mae,runtime_s,sha256
-v3,ORIGINAL(unknown),900,0.44,0.9964547052361957,0.979631425800194,,0.11214412950487841,,(original bundle missing)
-v3,convnext_tiny(matched),900,0.45999999999999996,0.9974883424748353,0.9809650287737938,,0.11223523876139059,177.3,fdd3f5a9bc546a95
-v3,swinb_pre_ring(matched),BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED: encoder will not load under timm 1.0.22 (historical Swin layout)
-v4,ORIGINAL(unknown),270,0.3,0.9992183428869202,0.9888776541961577,,,,(original bundle missing)
-v4,convnext_tiny(matched),270,0.3,0.998687208670206,0.9897330595482546,,,58.7,c8cc20ba237880b4
-v4,swinb_pre_ring(matched),BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED: encoder will not load under timm 1.0.22 (historical Swin layout)
-v6,ORIGINAL(unknown),1800,0.35,0.997350776059216,0.9838833461243285,0.9565571004705917,0.05653406542222888,,(original bundle missing)
-v6,convnext_tiny(matched),1800,0.6499999999999999,0.9994409396921049,0.9909161692187906,0.9699482982357343,0.04901917096773628,677.7,53954ff52715d818
-v6,swinb_pre_ring(matched),BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED: encoder will not load under timm 1.0.22 (historical Swin layout)
-v8,ORIGINAL(unknown),160,0.41000000000000003,0.9883572567783094,0.9528795811518325,0.8396698404103518,0.126625774311738,,(original bundle missing)
-v8,convnext_tiny(matched),160,0.3,0.9947916666666667,0.9947643979057592,0.9966053009033203,0.001755637308445641,178.3,26dfdad548d311e2
-v8,swinb_pre_ring(matched),BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED,BLOCKED: encoder will not load under timm 1.0.22 (historical Swin layout)
+v3,historical(unknown),900,0.44,0.9965,0.9796,,0.1121,,(original missing)
+v3,convnext_tiny(matched),900,0.46,0.9975,0.981,,0.1122,177.3,fdd3f5a9bc546a95
+v3,swinb_pre_ring(matched),900,0.49,0.9974,0.9791,,0.1121,188.7,c26898853606a614
+v4,historical(unknown),270,0.3,0.9992,0.9889,,,,(original missing)
+v4,convnext_tiny(matched),270,0.3,0.9987,0.9897,,,58.7,c8cc20ba237880b4
+v4,swinb_pre_ring(matched),270,0.3,0.9957,0.9647,,,62.2,d382df8336896292
+v6,historical(unknown),1800,0.35,0.9974,0.9839,0.9566,0.0565,,(original missing)
+v6,convnext_tiny(matched),1800,0.65,0.9994,0.9909,0.9699,0.049,677.7,53954ff52715d818
+v6,swinb_pre_ring(matched),1800,0.62,0.9992,0.9928,0.97,0.0469,709.0,ee51d25122807fec
+v8,historical(unknown),160,0.41,0.9884,0.9529,0.8397,0.1266,,(original missing)
+v8,convnext_tiny(matched),160,0.3,0.9948,0.9948,0.9966,0.0018,178.3,26dfdad548d311e2
+v8,swinb_pre_ring(matched),160,0.3,1.0,1.0,1.0,0.0015,183.4,5654d7f58ccd2e37
