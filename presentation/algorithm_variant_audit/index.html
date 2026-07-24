@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchiTexture — Algorithm &amp; Variant Audit</title>
+<style>
+  :root{
+    --bg:#ffffff;--fg:#1a1c20;--muted:#5b6472;--line:#e2e6ec;--card:#f7f9fc;
+    --accent:#2b6cb0;--frozen:#64748b;--learned:#2563eb;--primary:#0b7a4b;--support:#b45309;--diag:#7c3aed;--danger:#c02626;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e1116;--fg:#e6e9ef;--muted:#9aa4b2;--line:#242b35;--card:#161b22;
+      --accent:#63a7e6;--frozen:#94a3b8;--learned:#7aa2f7;--primary:#4ade80;--support:#f0b054;--diag:#c4a7f5;--danger:#f97066;}
+  }
+  :root[data-theme="dark"]{--bg:#0e1116;--fg:#e6e9ef;--muted:#9aa4b2;--line:#242b35;--card:#161b22;--accent:#63a7e6;--frozen:#94a3b8;--learned:#7aa2f7;--primary:#4ade80;--support:#f0b054;--diag:#c4a7f5;--danger:#f97066;}
+  :root[data-theme="light"]{--bg:#ffffff;--fg:#1a1c20;--muted:#5b6472;--line:#e2e6ec;--card:#f7f9fc;--accent:#2b6cb0;--frozen:#64748b;--learned:#2563eb;--primary:#0b7a4b;--support:#b45309;--diag:#7c3aed;--danger:#c02626;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:19px;margin:38px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin-bottom:18px}
+  code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 4px;font-size:12.5px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-weight:600;font-size:12px}
+  .pill.frozen{background:color-mix(in srgb,var(--frozen) 18%,transparent);color:var(--frozen)}
+  .pill.learned{background:color-mix(in srgb,var(--learned) 18%,transparent);color:var(--learned)}
+  .pill.primary{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
+  .pill.support{background:color-mix(in srgb,var(--support) 20%,transparent);color:var(--support)}
+  .pill.diag{background:color-mix(in srgb,var(--diag) 18%,transparent);color:var(--diag)}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0}
+  .node{flex:1 1 120px;min-width:110px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--frozen);border-radius:8px;padding:9px 11px;font-size:12.5px}
+  .node.learned{border-left-color:var(--learned)}
+  .node.rescue{border-left-color:var(--support);border-style:dashed}
+  .node b{display:block;font-size:12.5px;margin-bottom:2px}
+  .node span{color:var(--muted);font-size:11.5px}
+  .arrow{align-self:center;color:var(--muted);font-size:18px;flex:0 0 auto}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin:10px 0}
+  .scroll{overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:var(--card);font-weight:700}
+  tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 55%,transparent)}
+  .tag{font-weight:700;white-space:nowrap}
+  .tag.p{color:var(--primary)} .tag.s{color:var(--support)} .tag.d{color:var(--diag)} .tag.x{color:var(--danger)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .danger{border-left:4px solid var(--danger)}
+  .ok{border-left:4px solid var(--primary)}
+  .note{color:var(--muted);font-size:12px;margin-top:6px}
+  ul{margin:8px 0 8px 18px;padding:0}
+  li{margin:3px 0}
+  .conf{font-size:11px;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ArchiTexture — Algorithm &amp; Variant Audit</h1>
+  <p class="sub">Reviewer-facing map of what the method does, what is frozen vs learned, and exactly which variant produced each dataset result. Read-only evidence branch <code>rebuttal/canonical-method-rerun@a02fec83</code>. Every claim is confidence-tagged in the linked markdown deliverables.</p>
+
+  <div class="legend">
+    <span class="pill frozen">frozen</span>
+    <span class="pill learned">learned</span>
+    <span class="pill primary">primary</span>
+    <span class="pill support">supporting</span>
+    <span class="pill diag">diagnostic</span>
+  </div>
+
+  <h2>1. Two separate experiments (not one system)</h2>
+  <div class="flow">
+    <div class="node"><b>Input image</b><span>one RGB image</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Frozen SAM</b><span>features φ(x) &amp; proposal bank 𝒫(x)</span></div>
+    <div class="arrow">→</div>
+    <div class="node diag" style="border-left-color:var(--diag)"><b>A. Feature probe</b><span>cluster features → diagnostic</span></div>
+    <div class="node learned"><b>B. Proposal readout</b><span>commit fragments → final mask</span></div>
+  </div>
+  <p class="note">The proposal readout (B) is the paper's operational contribution. The feature probe (A) is auxiliary diagnostic evidence on a different split/locus and never enters the main comparison.</p>
+
+  <h2>2. Experiment A — frozen-feature diagnostic</h2>
+  <div class="flow">
+    <div class="node"><b>image</b></div><div class="arrow">→</div>
+    <div class="node"><b>frozen feats</b><span>coarsest <code>fpn_2</code> 72×72</span></div><div class="arrow">→</div>
+    <div class="node"><b>avg-pool 3×3</b><span>→ 24×24 grid</span></div><div class="arrow">→</div>
+    <div class="node"><b>L2-norm + flip-avg</b><span>per-location</span></div><div class="arrow">→</div>
+    <div class="node"><b>k-means K=2</b><span>cosine, no GT</span></div><div class="arrow">→</div>
+    <div class="node"><b>binary partition</b><span>scored invariant / direct-fg</span></div>
+  </div>
+  <p class="note">Sources probed: SAM2.1-hiera-small &amp; SAM3 (in paper); DINOv2-small, CLIP ViT-B/32, RGB-Lab-Gabor, random (rebuttal controls, not yet in paper). Ground truth is used <b>only to score</b>, never to fit clusters. Nothing is trained → diagnostic, not deployable.</p>
+
+  <h2>3. Experiment B — proposal-space readout</h2>
+  <div class="flow">
+    <div class="node"><b>frozen bank 𝒫(x)</b><span>SAM masks</span></div><div class="arrow">→</div>
+    <div class="node"><b>hybrid descriptor</b><span>1084-D = 60 hand + 1024 PTD</span></div><div class="arrow">→</div>
+    <div class="node learned"><b>pair compat.</b><span>RandomForest, τ → graph</span></div><div class="arrow">→</div>
+    <div class="node"><b>candidates</b><span>connected components</span></div><div class="arrow">→</div>
+    <div class="node learned"><b>core C*</b><span>RandomForest regressor</span></div><div class="arrow">→</div>
+    <div class="node rescue"><b>rescue (RWTD only)</b><span>logreg + HistGB gain</span></div><div class="arrow">→</div>
+    <div class="node"><b>final mask</b></div>
+  </div>
+  <p class="note"><b>Only RWTD runs the dashed rescue step.</b> STLD, ControlNet, CAID, DeTexture stop at the conservative core (Stage-A). The deployed RWTD encoder is Swin-B (hash-verified <code>b0247179…</code>).</p>
+
+  <h2>4. Frozen vs learned components</h2>
+  <div class="scroll"><table>
+    <tr><th>Component</th><th>State</th><th>Supervision</th></tr>
+    <tr><td>SAM backbone features</td><td><span class="pill frozen">frozen</span></td><td>none</td></tr>
+    <tr><td>SAM proposal / prompt bank</td><td><span class="pill frozen">frozen</span></td><td>none</td></tr>
+    <tr><td>PTD texture encoder (Swin-B / ConvNeXt)</td><td><span class="pill frozen">frozen</span> (pre-trained)</td><td>PTD 56-class texture</td></tr>
+    <tr><td>Handcrafted 15-ch descriptor</td><td><span class="pill frozen">fixed</span></td><td>none</td></tr>
+    <tr><td>Pair-compatibility (RandomForest)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (same-region)</td></tr>
+    <tr><td>Component core scorer (RandomForest)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (candidate IoU)</td></tr>
+    <tr><td>Rescue classifier + gain (RWTD only)</td><td><span class="pill learned">learned</span></td><td>PTD <code>repair_mix</code> / <code>oracle_safe_winner</code></td></tr>
+  </table></div>
+  <p class="note">No benchmark labels are used for training or hyperparameter search — PTD synthetic only, seed 1337. <span class="conf">verified — deployment summary.json; §05:38</span></p>
+
+  <h2>5. Dataset → variant matrix</h2>
+  <div class="scroll"><table>
+    <tr><th>Dataset</th><th>Role</th><th>Locus</th><th>Variant run</th><th>Rescue</th><th>Encoder</th><th>Evaluator</th><th>Headline mIoU/ARI</th><th>Comparable to RWTD full?</th></tr>
+    <tr><td><b>RWTD</b></td><td><span class="tag p">primary</span></td><td>proposal</td><td><b>Full stack</b> merge+core+rescue</td><td>✔</td><td>Swin-B (30K/6K)</td><td>official no-agg invariant</td><td>0.4611/0.6966 · 0.4645/0.7013</td><td>— (reference)</td></tr>
+    <tr><td><b>STLD</b></td><td><span class="tag p">primary companion</span></td><td>proposal</td><td>Stage-A (single-mask)</td><td>✘</td><td>STLD-parallel PTD</td><td>direct-foreground</td><td>0.6705/0.7249 · 0.7195/0.7791</td><td class="tag x">No (Stage-A + diff. eval)</td></tr>
+    <tr><td><b>ControlNet</b></td><td><span class="tag s">supporting</span></td><td>proposal</td><td>Stage-A</td><td>✘</td><td>PTD small_pre_ring_hi</td><td>partition-invariant</td><td>0.6803/0.6039 (inv, all-1742)</td><td class="tag x">No</td></tr>
+    <tr><td><b>CAID</b></td><td><span class="tag s">supporting</span></td><td>proposal <i>and</i> feature</td><td>Stage-A + feature-probe</td><td>✘</td><td>PTD / SAM feats</td><td>partition-invariant</td><td>0.6677/0.5745 (Stage-A)</td><td class="tag x">No</td></tr>
+    <tr><td>Feature probe</td><td><span class="tag d">diagnostic</span></td><td>feature</td><td>coarse K=2 flip-avg</td><td>✘</td><td>SAM2 / SAM3 feats</td><td>invariant / direct-fg</td><td>e.g. RWTD 0.8278/0.7013</td><td class="tag x">No (diff. locus + split)</td></tr>
+    <tr><td>DeTexture ADE20K</td><td><span class="tag x">cut — not in paper</span></td><td>both</td><td>legacy</td><td>✘</td><td>PTD / SAM feats</td><td>partition-invariant</td><td>probe 0.7435/0.5532</td><td class="tag x">No (excluded)</td></tr>
+  </table></div>
+  <p class="note"><b>These rows are heterogeneous and must never be flattened into one ranking.</b> Compare only within a route block, with evaluator + subset fixed.</p>
+
+  <h2>6. Primary vs supporting results map</h2>
+  <div class="flow">
+    <div class="node" style="border-left-color:var(--primary)"><b>PRIMARY</b><span>RWTD full method (full-256, common-253) — the operational claim</span></div>
+    <div class="node" style="border-left-color:var(--primary)"><b>PRIMARY companion</b><span>STLD Stage-A (all-200, common-182)</span></div>
+    <div class="node" style="border-left-color:var(--support)"><b>SUPPORTING</b><span>ControlNet Stage-A · CAID Stage-A (appendix)</span></div>
+    <div class="node" style="border-left-color:var(--diag)"><b>DIAGNOSTIC</b><span>feature probe (RWTD-227, STLD, CAID)</span></div>
+    <div class="node danger" style="border-left-color:var(--danger)"><b>EXCLUDED</b><span>DeTexture ADE20K (cut from paper)</span></div>
+  </div>
+
+  <h2>7. Claim-safety summary</h2>
+  <div class="card ok">
+    <b>Safe (main body already careful):</b> abstract, intro, §03–§08, <code>route_protocol</code>, <code>algorithm_box</code>. The paper does <b>not</b> claim "one model on five datasets", "full method everywhere", or "full reproducibility from the snapshot". Only RWTD is described as using rescue.
+  </div>
+  <div class="card danger">
+    <b>Must fix — <code>tables/compact_repro.tex</code>:</b>
+    <ul>
+      <li><b>line 9:</b> "80,000/20,000" is the <b>ConvNeXt</b> count and contradicts the Swin-B deployment (Swin-B = <b>30K/6K</b>).</li>
+      <li><b>line 12:</b> lumps <b>RWTD/STLD</b> as one "Swin-Base … merge/core/<b>repair</b>" model — STLD is Stage-A (<b>no rescue</b>) and uses a <b>different encoder</b>.</li>
+    </ul>
+  </div>
+  <div class="card danger">
+    <b>Reconcile:</b> §05:38 rescue count "256" is unverified (default 960; <code>s256</code> = image size, not a count). STLD supervision wording (Brodatz vs MPEG7/PTD). Undocumented <code>v9stack</code> core surrogate in the deployed rescue path.
+  </div>
+
+  <h2>8. What is not recoverable</h2>
+  <ul>
+    <li>Deployed proposal bank — directory now empty. <span class="conf">unrecoverable</span></li>
+    <li>Deployed Stage-A descriptor bundle (<code>a7cbaf62…</code>, 131 MB) &amp; rescue bundle (<code>24855a18…</code>, 912 KB) — only sha256 survive; files absent. <span class="conf">unrecoverable</span></li>
+    <li>Exact rescue sample count &amp; the pre-refactor v6/v8 synthetic generator (see <code>canonical-method-rerun</code>). <span class="conf">unrecoverable</span></li>
+    <li>What <b>is</b> verified: RWTD masks + official eval, Swin-B encoder identity (hash), STLD/ControlNet Stage-A numbers, all model classes, the feature-probe protocol.</li>
+  </ul>
+
+  <p class="note" style="margin-top:24px">Deliverables: <code>rebuttal/ALGORITHM_PLAIN_LANGUAGE.md</code>, <code>ALGORITHM_TECHNICAL_SPEC.md</code>, <code>ALGORITHM_PSEUDOCODE.md</code>, <code>DATASET_VARIANT_MATRIX.{csv,md}</code>, <code>TRAINING_COUNT_PROVENANCE.md</code>, <code>EVALUATION_PROTOCOL_CARD.md</code>, <code>CLAIM_SAFETY_MATRIX.md</code>, <code>PAPER_EDIT_INPUT.md</code>, <code>REVIEWER_CONCERN_TO_EDIT_MAP.md</code>.</p>
+</div>
+</body>
+</html>
