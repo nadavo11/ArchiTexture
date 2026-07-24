@@ -1,0 +1,83 @@
+{
+  "tag": "smoke",
+  "env": {
+    "python": "3.13.9",
+    "torch": "2.7.0+cu126",
+    "cuda_available": true,
+    "device_name": "NVIDIA RTX A5000",
+    "ptd_root": "/home/nada/PycharmProjects/ArchiTexture/datasets/ptd/extracted",
+    "encoder": "/home/nada/PycharmProjects/ArchiTexture/ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_convnext_tiny.pt",
+    "encoder_present": true,
+    "git_commit": "f0740e8d1d371a4962179e89856082b2ded46947"
+  },
+  "sample_counts": {
+    "v3": 24,
+    "v4": 20,
+    "v6": 20,
+    "v8": 24
+  },
+  "steps": {
+    "v3": {
+      "seconds": 54.3,
+      "metrics": {
+        "num_samples_generated": 280,
+        "pair_train_examples": 4742,
+        "pair_val_examples": 1909,
+        "comp_train_examples": 3147,
+        "comp_val_examples": 1225,
+        "pair_val_auc": 0.99287595869175,
+        "pair_val_f1_best": 0.9680940386230059,
+        "pair_threshold": 0.47,
+        "score_val_mae": 0.12191289555318319
+      }
+    },
+    "v4": {
+      "seconds": 62.1,
+      "metrics": {
+        "num_samples_generated": 270,
+        "train_examples": 1734,
+        "val_examples": 823,
+        "val_auc": 0.9988263762855414,
+        "val_f1_best": 0.9905163329820864,
+        "selector_threshold": 0.3
+      }
+    },
+    "v6": {
+      "seconds": 143.3,
+      "metrics": {
+        "num_samples_generated": 350,
+        "train_cls_examples": 2382,
+        "val_cls_examples": 961,
+        "train_reg_examples": 2918,
+        "val_reg_examples": 1193,
+        "val_groups": 100,
+        "val_auc_cls": 0.9969093195227251,
+        "val_f1_cls_best": 0.9776536312849162,
+        "val_mae_reg": 0.07487120634984844,
+        "selector_threshold": 0.44999999999999996,
+        "coverage_tau_cov": 0.08,
+        "coverage_tau_area": 0.04,
+        "val_mean_selected_iou": 0.9160821832902729
+      }
+    },
+    "v8": {
+      "seconds": 178.9,
+      "metrics": {
+        "num_samples_generated": 160,
+        "train_cls_examples": 684,
+        "val_cls_examples": 210,
+        "train_reg_examples": 1008,
+        "val_reg_examples": 317,
+        "val_groups": 40,
+        "val_auc_cls": 1.0,
+        "val_f1_cls_best": 1.0,
+        "val_mae_reg": 0.0016084432820388766,
+        "selector_threshold": 0.3,
+        "coverage_tau_cov": 0.08,
+        "coverage_tau_area": 0.03,
+        "separation_tau": 0.3,
+        "val_mean_selected_iou": 0.9945880889892578
+      }
+    }
+  }
+}

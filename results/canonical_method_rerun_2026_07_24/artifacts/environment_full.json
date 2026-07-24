@@ -1,0 +1,10 @@
+{
+  "python": "3.13.9",
+  "torch": "2.7.0+cu126",
+  "cuda_available": true,
+  "device_name": "NVIDIA RTX A5000",
+  "ptd_root": "/home/nada/PycharmProjects/ArchiTexture/datasets/ptd/extracted",
+  "encoder": "/home/nada/PycharmProjects/ArchiTexture/ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_convnext_tiny.pt",
+  "encoder_present": true,
+  "git_commit": "f0740e8d1d371a4962179e89856082b2ded46947"
+}

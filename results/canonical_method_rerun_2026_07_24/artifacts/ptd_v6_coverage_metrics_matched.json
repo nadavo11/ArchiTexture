@@ -1,0 +1,15 @@
+{
+  "coverage_tau_area": 0.08,
+  "coverage_tau_cov": 0.08,
+  "num_samples_generated": 1800,
+  "selector_threshold": 0.6499999999999999,
+  "train_cls_examples": 13806,
+  "train_reg_examples": 17078,
+  "val_auc_cls": 0.9994409396921049,
+  "val_cls_examples": 3427,
+  "val_f1_cls_best": 0.9909161692187906,
+  "val_groups": 360,
+  "val_mae_reg": 0.04901917096773628,
+  "val_mean_selected_iou": 0.9699482982357343,
+  "val_reg_examples": 4205
+}

@@ -1,0 +1,8 @@
+{
+  "num_samples_generated": 270,
+  "selector_threshold": 0.3,
+  "train_examples": 1678,
+  "val_auc": 0.998687208670206,
+  "val_examples": 841,
+  "val_f1_best": 0.9897330595482546
+}

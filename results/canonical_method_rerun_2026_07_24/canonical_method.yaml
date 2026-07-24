@@ -55,12 +55,26 @@ core_partition_scorer:
   v4_bundle_expected: "artifacts/ptd_v4_set_bundle_sanitized.pkl"
   v6_bundle_expected: "artifacts/ptd_v6_coverage_bundle_sanitized.pkl"
   v8_bundle_expected: "artifacts/ptd_v8_partition_bundle_sanitized_cuda.pkl"
-  bundles_present: false          # 0 of 3 found anywhere in checkout
+  bundles_present: false          # originals: 0 of 3 found anywhere in checkout
   v6_selector_threshold: 0.41    # from artifacts/ptd_v8_partition_metrics.json
   v6_coverage_tau_area: 0.03
   v6_coverage_tau_cov: 0.08
   v6_separation_tau: 0.30
-  recovered: false                # LOAD-BEARING checkpoints missing
+  recovered: reconstructed        # originals missing; PTD-only rebuild produced below
+  reconstruction:
+    date: "2026-07-24"
+    encoder_used: "ptd_convnext_tiny.pt"   # OPEN: original may have used Swin-B (see findings)
+    seed: 1337
+    recovered_original_sample_counts: {v3: 900, v4: 270, v6: 1800, v8: 160}
+    required_code_fix: "v4/v6 _compose_synthetic call sites (pre-refactor originals)"
+    required_data_repair: "removed 1 zero-byte PTD image manifest entry (of 4218)"
+    bundles:                       # primary = matched-count reconstruction
+      v4: {file: "artifacts/ptd_v4_set_bundle_matched.pkl", sha256: "c8cc20ba237880b40a178801cff5ceb304ac090fbc6e583c3ea0b91b960f93eb", verdict: faithful}
+      v6: {file: "artifacts/ptd_v6_coverage_bundle_matched.pkl", sha256: "53954ff52715d818dab3992d3769ee2d99eecf913007cc28eaa9578551bd6ff8", verdict: "partial (thresholds diverge)"}
+      v8: {file: "artifacts/ptd_v8_partition_bundle_matched.pkl", sha256: "26dfdad548d311e266ece7ab766d8180f76374fb856a9d3066b649b707ecb228", verdict: "not faithful (decision surface diverges; likely encoder identity)"}
+    v3_graph_dependency: {file: "artifacts/ptd_v3_graph_bundle_matched.pkl", sha256: "fdd3f5a9bc546a959ecf923c84071b45d9576cf061ca3606eb4742a586567cf8", verdict: faithful}
+    validated_end_to_end: false    # needs proposal bank (deferred)
+    see: "faithfulness_table.md, BUNDLE_RECONSTRUCTION_FINDINGS.md"
 
 rescue_model:
   classifier_class: "acute learned rescue (improve-vs-core classifier)"
