@@ -61,9 +61,20 @@ candidate. **No canonical-encoder claim should enter the paper/rebuttal.**
 See `encoder_ablation_faithfulness.csv`. The Swin-B column is `BLOCKED` (not fabricated).
 Original vs ConvNeXt-matched columns are carried over from the completed reconstruction.
 
-## To unblock (decision required — see below)
-The only faithful way to load this encoder is to reproduce its **historical timm** in an
-isolated environment (a separate venv pinning the timm version whose Swin layout matches
-the checkpoint, e.g. a pre-1.0 timm). That relaxes the "environment fixed" constraint for
-the encoder library only, and risks a cascade (old timm may require an older torch than
-2.7). This is a deviation only the owner should authorize.
+## Historical timm identified: **0.6.13** (empirically confirmed)
+Method: architectural fingerprint (downsample at stages [0,1,2]; persistent
+`relative_position_index` + `attn_mask` = classic pre-0.8.0 timm Swin) → then validated
+by building the model under candidate timm and matching keys.
+
+**Result:** `timm 0.6.13` builds `swin_base_patch4_window7_224` with **exactly** the
+checkpoint's 362 backbone keys/shapes (0 missing, 0 extra, 0 shape mismatch), and it
+**imports/builds under the current torch 2.7.0** — so **no torch downgrade is required**.
+The environment deviation reduces to a single isolated library (timm 0.6.13) used for the
+encoder only; the scorers use sklearn and are unaffected. See
+`artifacts/encoder_provenance.json` → `timm_identification`.
+
+## To unblock (decision required)
+Run the matched Swin-B reconstruction with **timm 0.6.13 isolated on the encoder's path**
+(current torch retained). This is a minimal, well-scoped deviation from "environment
+fixed" — but it is still a named constraint, and the timm version necessarily co-varies
+with the encoder (ConvNeXt run used timm 1.0.22). Owner authorization requested before running.
