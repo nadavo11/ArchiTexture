@@ -1,0 +1,38 @@
+bundle,metric,historical,reconstruction,ratio_or_delta,interpretation
+v3,num_samples_generated,900,900,1.00,matched (recovered count)
+v3,pair_train_examples,18190,18159,1.00,candidate count faithful (<0.2%)
+v3,comp_train_examples,11507,11675,1.01,candidate count faithful (~1.5%)
+v3,pair_val_auc,0.9965,0.9975,+0.0010,faithful
+v3,pair_threshold,0.44,0.46,+0.02,faithful (near-identical)
+v3,score_val_mae,0.1121,0.1122,+0.0001,faithful (near-exact)
+v4,num_samples_generated,270,270,1.00,matched
+v4,train_examples,1734,1678,0.97,candidate count faithful (~3%)
+v4,val_examples,898,841,0.94,candidate count faithful (~6%)
+v4,val_auc,0.9992,0.9987,-0.0005,faithful
+v4,val_f1_best,0.9889,0.9897,+0.0008,faithful
+v4,selector_threshold,0.30,0.30,0.00,EXACT
+v6,num_samples_generated,1800,1800,1.00,matched
+v6,train_cls_examples,13792,13806,1.001,candidate count faithful (<0.1%)
+v6,train_reg_examples,16994,17078,1.005,candidate count faithful (<0.5%)
+v6,val_cls_examples,3467,3427,0.99,candidate count faithful (~1%)
+v6,val_reg_examples,4251,4205,0.99,candidate count faithful (~1%)
+v6,val_groups,360,360,1.00,split structure EXACT
+v6,val_auc_cls,0.9974,0.9994,+0.0020,discriminative faithful
+v6,val_mean_selected_iou,0.9566,0.9699,+0.0133,close
+v6,selector_threshold,0.35,0.65,+0.30,DIVERGES (threshold selection only; counts faithful)
+v6,coverage_tau_area,0.04,0.08,+0.04,DIVERGES (calibration only)
+v6,coverage_tau_cov,0.08,0.08,0.00,EXACT
+v8,num_samples_generated,160,160,1.00,matched
+v8,val_groups,40,40,1.00,split structure EXACT (val_fraction identical)
+v8,train_cls_examples,1026,703,0.68,CANDIDATE COUNT DIVERGES (~32% fewer per scene)
+v8,train_reg_examples,1484,940,0.63,CANDIDATE COUNT DIVERGES (~37% fewer per scene)
+v8,val_cls_examples,322,239,0.74,CANDIDATE COUNT DIVERGES
+v8,val_reg_examples,486,323,0.66,CANDIDATE COUNT DIVERGES
+v8,val_auc_cls,0.9884,0.9948,+0.0064,recon slightly higher (easier task)
+v8,val_f1_cls_best,0.9529,0.9948,+0.0419,recon much higher (easier task)
+v8,val_mean_selected_iou,0.8397,0.9966,+0.1569,TASK MUCH EASIER in reconstruction
+v8,val_mae_reg,0.1266,0.0018,-0.1248,TASK MUCH EASIER in reconstruction
+v8,selector_threshold,0.41,0.30,-0.11,DIVERGES
+v8,coverage_tau_area,0.03,0.03,0.00,EXACT
+v8,coverage_tau_cov,0.08,0.08,0.00,EXACT
+v8,separation_tau,0.30,0.30,0.00,EXACT

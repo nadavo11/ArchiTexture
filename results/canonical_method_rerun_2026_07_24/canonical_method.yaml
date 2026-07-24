@@ -85,6 +85,17 @@ core_partition_scorer:
     canonical_encoder_claim: "NONE — do not claim Swin-B; ConvNeXt is the more faithful reconstruction encoder"
     remaining_divergence_attributed_to: "unrecovered pre-refactor generator/preprocessing/split logic (not the encoder)"
     see: "SWINB_RECONSTRUCTION_FINDINGS.md, encoder_ablation_faithfulness.csv, encoder_provenance.json"
+  generator_provenance:               # bounded source-archaeology + behavioral fingerprint (no training)
+    date: "2026-07-24"
+    pre_refactor_generator_recovered: false   # refactor predates all git history; no source/bytecode/git object survives
+    stopping_rule: "TRIGGERED — Phase 3 reconstruction NOT run; no parameter sweep performed"
+    compose_synthetic_faithful: true   # v3/v4/v6 candidate counts reproduce historical to <=3% (v6 <0.1%)
+    v6_gap_is: "threshold-selection/calibration only (selector 0.35->0.65, tau_area 0.04->0.08); candidate population faithful"
+    v8_gap_is: "genuine generator divergence — byte-identical composer yet ~32-37% fewer candidates/scene at matched 160/seed1337/256px/ConvNeXt/40-val-groups; task far easier (IoU 0.997 vs 0.840)"
+    v8_divergence_cause: "non-recoverable: historical v8 config values OR PTD manifest ordering OR historical v3-merge bundle (none recorded/retained)"
+    encoder_independent: true          # candidate counts are RNG/config-driven; independent of encoder (v8 runner default = ConvNeXt)
+    conclusion: "The retained snapshot does not preserve the exact historical synthetic-supervision implementation required to reproduce v6/v8 calibration. Encoder identity was tested and does not explain the discrepancy."
+    see: "PRE_REFACTOR_GENERATOR_FINDINGS.md, generator_version_comparison.csv"
 
 rescue_model:
   classifier_class: "acute learned rescue (improve-vs-core classifier)"
