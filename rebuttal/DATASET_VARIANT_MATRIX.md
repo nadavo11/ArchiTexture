@@ -4,6 +4,26 @@
 `DATASET_VARIANT_MATRIX.csv`. Confidence: *verified* / *strongly supported* / *uncertain* /
 *unrecoverable*. **These rows are heterogeneous — they must not be flattened into one ranking.**
 
+> **Reconciliation update (see `FINAL_RECONCILIATION.md §2`):** keep/remove is decided by **paper
+> membership**, which is a *different axis* from **on-disk artifact availability**. Two consequences:
+> (1) **CAID stays (in the paper) but its prediction artifacts are off-disk** → its numbers are
+> *reported, not verified* here. (2) **DeTexture is removed (not in the paper) even though its
+> artifacts are on disk.** Do not read "kept" as "verified" or "removed" as "unsupported".
+> Also: the "Swin-B" / "rescue" columns for RWTD are *release-recorded / verified-logistic-switch*
+> respectively — the pair/core **learner class is not verifiable** (`FINAL_RECONCILIATION.md §1`).
+
+---
+
+## Retention decision (paper membership) vs artifact verifiability
+
+| Dataset | Paper membership → decision | Prediction artifact on disk? | Numbers verifiable here? |
+|---|---|---|---|
+| RWTD | in paper → **KEEP MAIN** | yes (masks + eval JSON) | **yes (verified)** |
+| STLD | in paper → **KEEP MAIN** | yes | **yes (verified)** |
+| ControlNet | in appendix → **KEEP APPENDIX** | yes | yes (verified) |
+| CAID | in appendix → **KEEP APPENDIX** | **no** (proposal + feature artifacts off-disk) | **no — reported only** |
+| DeTexture ADE20K | not in paper → **REMOVE** | yes (on disk) | yes on disk, but irrelevant (not cited) |
+
 ---
 
 ## Summary: which variant generated each dataset's result

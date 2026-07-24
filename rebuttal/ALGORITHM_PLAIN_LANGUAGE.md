@@ -7,6 +7,13 @@ JSON / model metadata / source line), *strongly supported* (route map + matching
 exact artifact is absent), *uncertain*, or *unrecoverable*. Read-only evidence branch:
 `rebuttal/canonical-method-rerun` @ `a02fec83`.
 
+> **⚠ Reconciliation note (`FINAL_RECONCILIATION.md`):** where this doc names **RandomForest** for the
+> pair/core models, read that as the `ptd_learned` *generation* description — **not** the verified
+> deployed class. The retained RWTD path references a HistGB `v9stack` and its bundles are absent, so
+> the deployed pair/core class is **unverifiable**. Use architecture-neutral wording in the paper; the
+> encoder is **release-recorded** (not runtime-verified) Swin-B. See `WRITER_SAFE_FACTS.md` /
+> `WRITER_BLOCKED_FACTS.md`.
+
 ---
 
 ## 0. The one-sentence version

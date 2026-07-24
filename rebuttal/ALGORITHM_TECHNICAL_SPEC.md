@@ -75,7 +75,12 @@ e_i : [ region_embedding(512-D) ; ring_context_contrast(512-D) ]  from frozen PT
       ring context: dilation 9, min 24 px (ptd_ring_dilation=9, ptd_ring_min_pixels=24)  # stageA config
 ```
 
-### B.2 Learned models — EXACT classes (verified from source)
+### B.2 Learned models — classes in SOURCE (⚠ not the verified *deployed* class)
+> **Reconciliation (`FINAL_RECONCILIATION.md §1`):** the table below lists classes as they appear in
+> source. It does **not** establish which class produced the **retained RWTD result** — the deployed
+> acute-rescue entry point loads the HistGB `v9stack` (not `ptd_learned`/RandomForest), the retained
+> core-mask producer config is absent, and all bundles are absent. **For the paper, use
+> architecture-neutral wording; only the logistic rescue switch is a verified deployed class.**
 | Stage | Class | Source line | Features | Deployed for |
 |---|---|---|---|---|
 | Pair compatibility | `RandomForestClassifier` | `ptd_learned.py:903` | 10-D pair vector | RWTD/STLD/ControlNet/CAID Stage-A |

@@ -93,10 +93,10 @@
   <div class="flow">
     <div class="node"><b>frozen bank 𝒫(x)</b><span>SAM masks</span></div><div class="arrow">→</div>
     <div class="node"><b>hybrid descriptor</b><span>1084-D = 60 hand + 1024 PTD</span></div><div class="arrow">→</div>
-    <div class="node learned"><b>pair compat.</b><span>RandomForest, τ → graph</span></div><div class="arrow">→</div>
+    <div class="node learned"><b>pair compat.</b><span>learned tabular model, τ → graph</span></div><div class="arrow">→</div>
     <div class="node"><b>candidates</b><span>connected components</span></div><div class="arrow">→</div>
-    <div class="node learned"><b>core C*</b><span>RandomForest regressor</span></div><div class="arrow">→</div>
-    <div class="node rescue"><b>rescue (RWTD only)</b><span>logreg + HistGB gain</span></div><div class="arrow">→</div>
+    <div class="node learned"><b>core C*</b><span>learned core-ranking model</span></div><div class="arrow">→</div>
+    <div class="node rescue"><b>rescue (RWTD only)</b><span>logistic switch + gain model</span></div><div class="arrow">→</div>
     <div class="node"><b>final mask</b></div>
   </div>
   <p class="note"><b>Only RWTD runs the dashed rescue step.</b> STLD, ControlNet, CAID, DeTexture stop at the conservative core (Stage-A). The deployed RWTD encoder is Swin-B (hash-verified <code>b0247179…</code>).</p>
@@ -108,9 +108,9 @@
     <tr><td>SAM proposal / prompt bank</td><td><span class="pill frozen">frozen</span></td><td>none</td></tr>
     <tr><td>PTD texture encoder (Swin-B / ConvNeXt)</td><td><span class="pill frozen">frozen</span> (pre-trained)</td><td>PTD 56-class texture</td></tr>
     <tr><td>Handcrafted 15-ch descriptor</td><td><span class="pill frozen">fixed</span></td><td>none</td></tr>
-    <tr><td>Pair-compatibility (RandomForest)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (same-region)</td></tr>
-    <tr><td>Component core scorer (RandomForest)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (candidate IoU)</td></tr>
-    <tr><td>Rescue classifier + gain (RWTD only)</td><td><span class="pill learned">learned</span></td><td>PTD <code>repair_mix</code> / <code>oracle_safe_winner</code></td></tr>
+    <tr><td>Pair-compatibility (learned tabular; class not verifiable)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (same-region)</td></tr>
+    <tr><td>Core scorer (learned; class not verifiable)</td><td><span class="pill learned">learned</span></td><td>PTD synthetic (candidate IoU)</td></tr>
+    <tr><td>Rescue switch (logistic, verified) + gain model (RWTD only)</td><td><span class="pill learned">learned</span></td><td>PTD <code>repair_mix</code> / <code>oracle_safe_winner</code></td></tr>
   </table></div>
   <p class="note">No benchmark labels are used for training or hyperparameter search — PTD synthetic only, seed 1337. <span class="conf">verified — deployment summary.json; §05:38</span></p>
 
@@ -147,7 +147,7 @@
     </ul>
   </div>
   <div class="card danger">
-    <b>Reconcile:</b> §05:38 rescue count "256" is unverified (default 960; <code>s256</code> = image size, not a count). STLD supervision wording (Brodatz vs MPEG7/PTD). Undocumented <code>v9stack</code> core surrogate in the deployed rescue path.
+    <b>Reconcile / blocked (reconciliation pass):</b> deployed <b>pair/core learner class is unverifiable</b> — the acute path loads a HistGB <code>v9stack</code>, RandomForest (<code>ptd_learned</code>) is a different generation, and bundles are absent → use architecture-neutral wording. Encoder is <b>release-recorded</b> Swin-B, not runtime-verified. <b>CAID</b> prediction artifacts are off-disk → reported, not verified. §05:38 rescue count "256" unverified (default 960; <code>s256</code> = image size).
   </div>
 
   <h2>8. What is not recoverable</h2>
