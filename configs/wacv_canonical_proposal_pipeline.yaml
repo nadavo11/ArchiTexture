@@ -1,0 +1,48 @@
+# WACV CANONICAL REPRODUCIBLE PROPOSAL PIPELINE (Path B) — PREDECLARED before RWTD evaluation.
+# This is the sole paper-facing proposal experiment under Path B. Archived deployed numbers are
+# retired (kept only in an internal comparison). RWTD labels used ONLY for final evaluation and
+# explicitly-labeled ground-truth-aided diagnostics — never for training/threshold/model selection.
+version: canonical-v1
+frozen_at: 2026-07-27
+compute: H100 NVL 96GB (hpc-node13), torch 2.5.1+cu121, SAM2 sam2.1-hiera-large
+
+proposal_generation:
+  algorithm: SAM2 AutomaticMaskGenerator (official)
+  model: facebook/sam2.1-hiera-large
+  # selected by param sweep on 40 RWTD images (min distance to a sensible density target);
+  # frozen as canonical. Config B_mid.
+  points_per_side: 32
+  pred_iou_thresh: 0.80
+  stability_score_thresh: 0.90
+  crop_n_layers: 0
+  min_mask_region_area: 100
+  output_mode: binary_mask
+  proposal_ordering: descending mask area
+  mask_format: "mask_<proposal_idx>_<image_id>.png (uint8 0/255)"
+  sweep_evidence: architexture_repro/sweep_rwtd.json (A=19.7, B=45.8*, C=49.5, D=76.2 mean/img)
+
+datasets:
+  rwtd_eval: RWTD-256  (H100 ~/DiffusionEdge/RWTD/image/val/<id>.jpg + edge/*.mat GT)
+  training_scenes: local datasets/ptd/extracted (4219 PTD scenes) -> transferred to H100
+  gt_policy: RWTD GT for final eval + labeled GT-aided diagnostics ONLY
+
+encoder:
+  file: ptd_encoder_swinb_pre_ring.pt
+  sha256: b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c
+  status: recovered + verified (reused, not retrained)
+
+learners:               # retrained from PTD supervision under this canonical config
+  families: {pair_merge: HistGradientBoostingClassifier, component_score: HistGradientBoostingRegressor,
+             single_selector: HistGradientBoostingClassifier, repair_switch: LogisticRegression, gain: HistGradientBoosting}
+  training_source: PTD-only (no RWTD labels)
+  seeds: [1337, 1338, 1339]        # 3 seeds
+  model_selection: generated-validation split only
+  code: texturesam_v2/ptd_learned.py + run_texturesam2_acute_learned_rescue.py
+
+evaluation:
+  evaluators: [permutation-invariant per-image mIoU/ARI (diagnostic),
+               official no-agg instance evaluator (headline)]
+  bootstrap: 10000 replicates seed 0
+  tolerance: report reproduced values; historical values retired (internal comparison only)
+
+outputs_root: artifact/canonical_v1/

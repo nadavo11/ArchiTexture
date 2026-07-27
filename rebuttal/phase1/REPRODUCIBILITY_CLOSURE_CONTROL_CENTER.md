@@ -3,6 +3,28 @@
 Branch: `reproducibility-closure` (from `79f37fac`) · Date: 2026-07-27
 Statuses: **VERIFIED / REBUILT / RERUN / BLOCKED / FAILED / PAPER-READY**
 
+## PATH B EXECUTION LOG (canonical reproducible pipeline)
+Decision: **Path B** (deployed bank/bundles unrecoverable on both machines). Config predeclared in
+`configs/wacv_canonical_proposal_pipeline.yaml`. Compute: H100 NVL 96 GB (hpc-node13).
+
+| Stage | Status | Detail |
+|---|---|---|
+| H100 env (uv py3.11 + torch 2.5.1+cu121 + SAM2 + timm 0.6.13) | **DONE** | CUDA verified; encoder loads |
+| Code + encoder + PTD(4217) transfer to H100 | **DONE** | `~/architexture_repro/{code,artifacts,datasets}` |
+| RWTD canonical SAM2 bank (config B_mid, pps32/iou0.80/stab0.90/min100) | **REBUILT (running→done)** | `~/architexture_repro/banks/rwtd_canonical_v1`, ~46 masks/img |
+| Learner training pipeline validated | **VERIFIED** | smoke: pair val AUC 0.998 / F1 0.989, comp MAE 0.122 (51s) |
+| v3 pair/merge + component-score, 3 seeds (1337/38/39) | **RERUN (running)** | `~/architexture_repro/bundles/v3_seed*.pkl` |
+| v4 single-selector, v6/v8 repair | pending | next |
+| RWTD inference + eval on canonical bank | pending | next |
+| baselines / diagnostics / stats / top-k / failure audit | pending | next |
+| STLD canonicalization | pending | R4 |
+| paper-number replacement + internal comparison | pending | after reruns |
+
+Key unlock: PTD learner training is **self-contained** — it composites synthetic multi-texture
+scenes from the PTD texture library (voronoi) and fragments them into training proposals with known
+grouping GT; it does NOT require the (missing) PTD proposal bank. Only `ptd_root` + encoder needed.
+
+
 > **STAGE-0 REALITY CHECK (raised immediately, per mandate §15).** Two core premises of the
 > campaign do not hold on this machine and are reported before any compute is spent:
 > 1. **No H100 infrastructure exists here.** GPU inventory = **1× NVIDIA RTX A5000 (24 GB)**. Host
