@@ -1,0 +1,26 @@
+{
+  "population": "official RWTD raw-256 (datasets/RWTD, split=all) restricted to common-253",
+  "num_samples": 253,
+  "evaluator": "feature-probe permutation-invariant mIoU-then-ARI (evaluate_probe_partition)",
+  "note": "NOT the official no-aggregation instance evaluator; not comparable to proposal-route official_eval_common253.json",
+  "protocol": {
+    "clusters": 2,
+    "metric": "cosine",
+    "grid": [
+      64,
+      64
+    ],
+    "upsample": "nearest",
+    "max_iter": 25,
+    "tol": 0.0001,
+    "seed": 0,
+    "label_access": "evaluation_only"
+  },
+  "sources": {
+    "dinov3": {
+      "num_samples": 253,
+      "mean_miou": 0.8659590352377645,
+      "mean_ari": 0.763227704105018
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "sources": [
+    "sam2.1-small",
+    "dinov2",
+    "clip",
+    "rgb-lab-gabor",
+    "random"
+  ],
+  "grid": [
+    64,
+    64
+  ],
+  "seed": 0,
+  "metric": "cosine",
+  "ids_file": "/tmp/ids253.txt",
+  "dataset_root": "/home/nada/PycharmProjects/ArchiTexture/datasets/RWTD",
+  "split": "all"
+}

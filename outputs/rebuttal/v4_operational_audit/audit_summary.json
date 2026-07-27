@@ -1,0 +1,44 @@
+{
+  "n_images": 256,
+  "evaluator": "official no-agg (retained oracle per-image) + deployed acute per-image flags",
+  "thresholds": {
+    "T_GOOD": 0.5,
+    "T_ARI_COHERENT": 0.3,
+    "T_ARI_WRONGSIDE": 0.1,
+    "T_BANK_FLOOR": 0.5,
+    "T_MISS_MARGIN": 0.15,
+    "T_UNDER_LOW": 0.3,
+    "T_LOWMARGIN": 0.05
+  },
+  "precedence": [
+    "SUCCESS",
+    "NO_SUITABLE_PROPOSAL",
+    "SINGLE_AVAILABLE_NOT_SELECTED",
+    "FRAGMENTS_MISGROUPED",
+    "WRONG_COMPLEMENTARY_SIDE",
+    "CORRECT_REGION_UNDERCOVERED",
+    "LOW_MARGIN_AMBIGUITY",
+    "RESIDUAL_UNCLASSIFIED"
+  ],
+  "counts": {
+    "SUCCESS": 195,
+    "NO_SUITABLE_PROPOSAL": 2,
+    "SINGLE_AVAILABLE_NOT_SELECTED": 50,
+    "FRAGMENTS_MISGROUPED": 0,
+    "WRONG_COMPLEMENTARY_SIDE": 6,
+    "CORRECT_REGION_UNDERCOVERED": 2,
+    "LOW_MARGIN_AMBIGUITY": 1,
+    "RESIDUAL_UNCLASSIFIED": 0
+  },
+  "proportions": {
+    "SUCCESS": 0.76171875,
+    "NO_SUITABLE_PROPOSAL": 0.0078125,
+    "SINGLE_AVAILABLE_NOT_SELECTED": 0.1953125,
+    "FRAGMENTS_MISGROUPED": 0.0,
+    "WRONG_COMPLEMENTARY_SIDE": 0.0234375,
+    "CORRECT_REGION_UNDERCOVERED": 0.0078125,
+    "LOW_MARGIN_AMBIGUITY": 0.00390625,
+    "RESIDUAL_UNCLASSIFIED": 0.0
+  },
+  "reliability_note": "Bank-availability categories (NO_SUITABLE_PROPOSAL, SINGLE_AVAILABLE_NOT_SELECTED, FRAGMENTS_MISGROUPED) rely on the retained oracle per-image CSV, NOT on the original proposal bank (empty on disk). They are therefore reproducible from retained outputs but not re-derivable from the bank itself."
+}

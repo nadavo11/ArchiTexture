@@ -1,0 +1,127 @@
+{
+  "overall": "VERIFIED",
+  "n_checks": 16,
+  "n_failed": 0,
+  "scope": "retained outputs + derived stats/audit; proposal bank & learned bundles are off-disk (not regenerated)",
+  "table1_fixed253": {
+    "sam2.1-small": {
+      "got": [
+        0.8901402499115835,
+        0.809958864110315
+      ],
+      "expected": [
+        0.8901,
+        0.81
+      ],
+      "status": "VERIFIED"
+    },
+    "dinov3": {
+      "got": [
+        0.8659590352377645,
+        0.763227704105018
+      ],
+      "expected": [
+        0.866,
+        0.7632
+      ],
+      "status": "VERIFIED"
+    },
+    "sam2.1-large": {
+      "got": [
+        0.83529725988457,
+        0.7254983560811675
+      ],
+      "expected": [
+        0.8353,
+        0.7255
+      ],
+      "status": "VERIFIED"
+    },
+    "mask2former": {
+      "got": [
+        0.8222679149522388,
+        0.7109453886446145
+      ],
+      "expected": [
+        0.8223,
+        0.7109
+      ],
+      "status": "VERIFIED"
+    },
+    "dinov2": {
+      "got": [
+        0.7487068513795841,
+        0.5524956688840309
+      ],
+      "expected": [
+        0.7487,
+        0.5525
+      ],
+      "status": "VERIFIED"
+    },
+    "clip": {
+      "got": [
+        0.7067540981077208,
+        0.48362169820091677
+      ],
+      "expected": [
+        0.7068,
+        0.4836
+      ],
+      "status": "VERIFIED"
+    },
+    "rgb-lab-gabor": {
+      "got": [
+        0.6546787518546482,
+        0.40373250226397456
+      ],
+      "expected": [
+        0.6547,
+        0.4037
+      ],
+      "status": "VERIFIED"
+    },
+    "random": {
+      "got": [
+        0.3299984792652367,
+        0.0003092211791489086
+      ],
+      "expected": [
+        0.33,
+        0.0003
+      ],
+      "status": "VERIFIED"
+    }
+  },
+  "table23_proposal": {
+    "n": 256,
+    "core": [
+      0.7457527132045461,
+      0.6591690477302248
+    ],
+    "final": [
+      0.7641839986254058,
+      0.6803762499073318
+    ],
+    "single_oracle": [
+      0.8879795631135048,
+      0.808329388256987
+    ],
+    "bank_upper": [
+      0.9317100443350008,
+      0.8596670022586921
+    ]
+  },
+  "reruns": {
+    "paired_stats": "VERIFIED",
+    "operational_audit": "VERIFIED"
+  },
+  "artifact_sha256": {
+    "outputs/rebuttal/feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv": "cbeecc142904a3de88806d03d71b9bce35b7f6efdcc59c010cfcbd1db251d68f",
+    "outputs/rebuttal/feature_probe_controls_rwtd_fixed253_dinov3/per_sample_metrics.csv": "b487d83ab7d9ac58cff18f446228af0cfb6732fdf5ebb5a3746227d1031d14ac",
+    "outputs/rebuttal/feature_probe_controls_rwtd_fixed253_addamodel/per_sample_metrics.csv": "f19f87c422b9efcc434ebe7e28b3586bceba3475df72a6c77404b4b7d6d574f6",
+    "outputs/rebuttal/feature_probe_controls_rwtd_fixed253_mask2former/per_sample_metrics.csv": "3174233b8723922fcca2850aca94c60a739aa33d2a2f16003360a981d7b54826",
+    "outputs/rebuttal/proposal_bank_recoverability/oracles_rwtd_full256/rwtd_proposal_oracles_per_image.csv": "0dcfa56aee73c559227455d4027c149a81ee14bc411c5473daf6a3d725f5325f",
+    "outputs/rebuttal/default_sam_fixed253/eval.json": "4d7a4f305f4688953b79bf023bf7bff5cd83bc55447f676cdbf3fc5725571585"
+  }
+}

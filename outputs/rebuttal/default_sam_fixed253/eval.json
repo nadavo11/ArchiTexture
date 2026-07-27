@@ -1,0 +1,23 @@
+{
+  "question": "Q022 \u2014 matched default-SAM (raw SAM2.1-small) fixed-253",
+  "evaluator": "official no-aggregation instance evaluator (TextureSAM_upstream_20260303/eval_no_agg_masks.py)",
+  "pred_source": "proposal-space-route/experiments/sam2_original_baselines_20260313/rwtd/masks (9751 AMG masks, 256 images)",
+  "gt_source": "datasets/RWTD edge/*.mat groundTruth.Segmentation (labels {1,2})",
+  "validation": {
+    "full256_reproduced": {
+      "mIoU": 0.16146,
+      "ARI": 0.21832
+    },
+    "full256_retained_reference": {
+      "mIoU": 0.16145866726502756,
+      "ARI": 0.21831960989768526
+    },
+    "match": "exact to 5 decimals -> GT construction verified"
+  },
+  "fixed253": {
+    "num_gt_images": 253,
+    "mIoU": 0.16297,
+    "ARI": 0.22063
+  },
+  "note": "Official evaluator, comparable to proposal-route numbers; NOT the feature-probe permutation-invariant evaluator."
+}

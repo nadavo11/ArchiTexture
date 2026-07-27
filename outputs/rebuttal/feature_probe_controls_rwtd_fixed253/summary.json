@@ -1,0 +1,46 @@
+{
+  "population": "official RWTD raw-256 (datasets/RWTD, split=all) restricted to common-253",
+  "num_samples": 253,
+  "evaluator": "feature-probe permutation-invariant mIoU-then-ARI (evaluate_probe_partition)",
+  "note": "NOT the official no-aggregation instance evaluator; not comparable to proposal-route official_eval_common253.json",
+  "protocol": {
+    "clusters": 2,
+    "metric": "cosine",
+    "grid": [
+      64,
+      64
+    ],
+    "upsample": "nearest",
+    "max_iter": 25,
+    "tol": 0.0001,
+    "seed": 0,
+    "label_access": "evaluation_only"
+  },
+  "sources": {
+    "sam2.1-small": {
+      "num_samples": 253,
+      "mean_miou": 0.8901402499115835,
+      "mean_ari": 0.809958864110315
+    },
+    "dinov2": {
+      "num_samples": 253,
+      "mean_miou": 0.7487068513795841,
+      "mean_ari": 0.5524956688840309
+    },
+    "clip": {
+      "num_samples": 253,
+      "mean_miou": 0.7067540981077208,
+      "mean_ari": 0.48362169820091677
+    },
+    "rgb-lab-gabor": {
+      "num_samples": 253,
+      "mean_miou": 0.6546787518546482,
+      "mean_ari": 0.40373250226397456
+    },
+    "random": {
+      "num_samples": 253,
+      "mean_miou": 0.3299984792652367,
+      "mean_ari": 0.0003092211791489086
+    }
+  }
+}
