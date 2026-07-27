@@ -12,10 +12,10 @@ Rule: never "Verified" unless the number **and** its implementation are traceabl
 | # | Priority | Status | One-line result |
 |---|---|---|---|
 | P1 | Additional frozen segmentation control | **Verified** | Mask2Former pixel-decoder features, fixed-253 = 0.8223/0.7109 (below SAM2.1-small) |
-| P2 | Statistical support (CIs, effect sizes) | **Verified** | all headline diffs significant at 95%; oracle gap +0.168 mIoU |
+| P2 | Statistical support (CIs, effect sizes) | **Verified** | all 8 FEATURE gaps sig at 95%; repair NOT sig>simple/agglo grouping on mIoU (SF-02); ARI edge sig; oracle gap +0.168 mIoU |
 | P2b | Learned-method seed variance | **Blocked** | no seed-specific runs on disk; variance NOT synthesized |
 | P3 | Proposal-method provenance | **Partial** | classes/feature-schemas/thresholds recovered; deployed bundles Blocked (MIQ-01..07) |
-| P4 | RWTD operational failure audit | **Verified** | 76.2% success; dominant failure = single-available-not-selected (19.5%); evidence-absence only 0.8% |
+| P4 | RWTD operational failure audit | **Verified** | canonical (Exp6): 79.7% success / commitment 17.2% / absence 0.8%. V4-P4 variant (stricter success = mIoU AND coherent-side) = 76.2%/19.5% — see FINAL_WRITER_EVIDENCE_PACKET §2 |
 | P5 | STLD | **Partial** | generator/grouping/evaluator Verified; encoder+manifest Blocked (MIQ-06) |
 | P5 | ADE20K refined crops | **Removed (recommended)** | conflicting manifests, not-in-paper → withhold quantitative result |
 | P5 | ControlNet / DeTexture | **Verified (supplementary)** | retained claims only |

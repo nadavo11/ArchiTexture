@@ -1,5 +1,9 @@
 # SCIENTIFIC FLAGS — final experiment campaign
 
+> Writer-facing consolidation of these flags (with exact numbers, CIs, artifacts, and safe/unsafe
+> claim lists) lives in `FINAL_WRITER_EVIDENCE_PACKET.md`. Open author items: `AUTHOR_INPUT_REQUEST.md`.
+
+
 One flag per result that contradicts a claim, is statistically uncertain, depends on mismatched
 preprocessing, fails reproducibility, should be removed, or requires claim narrowing.
 

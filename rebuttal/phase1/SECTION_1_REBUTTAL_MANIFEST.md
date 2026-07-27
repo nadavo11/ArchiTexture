@@ -120,6 +120,11 @@ Precedence (fixed before counting): SUCCESS → NO_SUITABLE_PROPOSAL → SINGLE_
 → FRAGMENTS_MISGROUPED → WRONG_COMPLEMENTARY_SIDE → CORRECT_REGION_UNDERCOVERED →
 LOW_MARGIN_AMBIGUITY → RESIDUAL. Thresholds in `audit_summary.json`.
 
+> **Note (writer audit):** this V4-P4 table uses the stricter SUCCESS = mIoU≥0.5 AND coherent-side.
+> The **canonical writer numbers** are the campaign Exp 6 table (SUCCESS 79.7% / commitment 17.2% /
+> absence 0.8%, full 8-category table summing to 100%) in `FINAL_WRITER_EVIDENCE_PACKET.md` §2. Both
+> are reproducible from the same retained oracle CSV; do not mix them.
+
 | Category | Count (n=256) | Proportion |
 |---|---:|---:|
 | SUCCESS | 195 | 76.2% |

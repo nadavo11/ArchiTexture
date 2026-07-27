@@ -1,5 +1,14 @@
 # V4 — Final Coding Report
 
+> **CORRECTION (writer audit, post-`5f5c7fdd`):** two statements below were superseded by the
+> final campaign's paired-bootstrap results. (1) "all headline diffs significant at 95%" holds only
+> for the FEATURE family — the learned repair method is **not** significantly better than the simple
+> medoid / agglomerative grouping baselines on **mIoU** (its established edge is **ARI**); see
+> `FINAL_WRITER_EVIDENCE_PACKET.md` §3 and `SCIENTIFIC_FLAGS.md` SF-02. (2) The "76.2% success /
+> 19.5%" audit numbers are the stricter-success V4-P4 variant; the canonical writer numbers are
+> Exp 6 = **79.7% / 17.2% / 0.8%** (§2 of the packet). Numbers in this historical report are left
+> in place with this banner.
+
 **Branch:** `rebuttal/algorithm-variant-audit` · **Commit:** `b1e071de` · **Date:** 2026-07-27
 **GPU:** NVIDIA RTX A5000 · **No paper narrative changed.**
 
