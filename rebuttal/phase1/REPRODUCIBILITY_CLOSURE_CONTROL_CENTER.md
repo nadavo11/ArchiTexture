@@ -14,8 +14,8 @@ Decision: **Path B** (deployed bank/bundles unrecoverable on both machines). Con
 | RWTD canonical SAM2 bank (config B_mid, pps32/iou0.80/stab0.90/min100) | **REBUILT (running→done)** | `~/architexture_repro/banks/rwtd_canonical_v1`, ~46 masks/img |
 | Learner training pipeline validated | **VERIFIED** | smoke: pair val AUC 0.998 / F1 0.989, comp MAE 0.122 (51s) |
 | v3 pair/merge + component-score, 3 seeds (1337/38/39) | **RERUN (running)** | `~/architexture_repro/bundles/v3_seed*.pkl` |
-| v4 single-selector, v6/v8 repair | pending | next |
-| RWTD inference + eval on canonical bank | pending | next |
+| Canonical method scope | **DECIDED** | grouping + selector, **NO repair** (user 2026-07-27); v6/v8/rescue excluded |
+| RWTD canonical inference + eval | **BLOCKED (debug)** | consolidator init/first-image hangs on H100 (encoder not on GPU, 0 MiB; CPU-bound / init stall). Script `scripts/campaign/canonical_infer_eval.py`. Needs device fix (force encoder.to(cuda)) + init-hang diagnosis. Bundles v3_seed{1337,1338,1339}.pkl ready; bank ready. |
 | baselines / diagnostics / stats / top-k / failure audit | pending | next |
 | STLD canonicalization | pending | R4 |
 | paper-number replacement + internal comparison | pending | after reruns |

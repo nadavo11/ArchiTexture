@@ -31,13 +31,16 @@ encoder:
   sha256: b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c
   status: recovered + verified (reused, not retrained)
 
+canonical_method_scope: "grouping + single-selector, NO repair"   # user decision 2026-07-27
+# The acute-repair stack (v6/v8/rescue) is intentionally EXCLUDED from the canonical method.
+# Paper method description is narrowed to grouping + single-proposal selection accordingly.
 learners:               # retrained from PTD supervision under this canonical config
   families: {pair_merge: HistGradientBoostingClassifier, component_score: HistGradientBoostingRegressor,
-             single_selector: HistGradientBoostingClassifier, repair_switch: LogisticRegression, gain: HistGradientBoosting}
+             single_selector: HistGradientBoostingClassifier}
   training_source: PTD-only (no RWTD labels)
   seeds: [1337, 1338, 1339]        # 3 seeds
   model_selection: generated-validation split only
-  code: texturesam_v2/ptd_learned.py + run_texturesam2_acute_learned_rescue.py
+  code: texturesam_v2/ptd_learned.py (v3 grouping) + single-selector inference
 
 evaluation:
   evaluators: [permutation-invariant per-image mIoU/ARI (diagnostic),
