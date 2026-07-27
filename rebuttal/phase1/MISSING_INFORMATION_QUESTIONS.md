@@ -16,7 +16,7 @@ implementation. Status vocabulary: **Author input required** unless noted.
 | MIQ-03 | **Repair-candidate dense generator**, fallback, and audit-cases candidate manifest | `--v9-masks-root` dir empty; run args not retained | optional-repair method, Figure 1, best-combination provenance | Author input required |
 | MIQ-04 | Serialized **rescue gain model** bundle (`24855a18…`) | bundle absent (training default only) | repair gain-model identity/params | Author input required |
 | MIQ-05 | **Deployed rescue training sample count** | not recorded in deployment metadata; paper "256" = image size (`s256`), not count | supervision disclosure | Author input required |
-| MIQ-06 | **STLD-parallel encoder architecture** + STLD scene manifest/count | STLD run config retains generator + bundle but not encoder arch | STLD full spec (Priority 5) | Author input required |
+| MIQ-06 | **STLD-parallel encoder architecture** + STLD scene manifest/count | encoder **CHECKPOINT RECOVERED** (`ptd_encoder_swinb_pre_ring.pt`, sha256 `b0247179…dde3c`, verified 2026-07-27); only encoder **architecture description** + STLD scene manifest remain | STLD full spec (Priority 5) | **Partially closed** (ckpt recovered; arch/manifest open) |
 | MIQ-07 | Serialized **single-selector** bundle/hash | deployment `summary.json:ptd_checkpoint` redacted | Section 5 reproducibility (class + 16-D schema recovered from reconstruction) | Author input required |
 | MIQ-08 | **CAID** prediction artifacts (masks/CSVs) | `caid_eval_20260313` off-disk | CAID appendix verification | Author input required |
 | MIQ-09 | Retained **default-SAM qualitative source panel** for the 253 comparator | numeric now recovered; viz not retained | Figure source panel (Q022) | Rerun required (render) |
