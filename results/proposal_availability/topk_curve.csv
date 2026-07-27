@@ -1,0 +1,2 @@
+k,mean_miou,mean_ari,note
+retained_fixed_topk_union,0.8212,0.6973,"k in {1,3,5,10} sweep BLOCKED: ranked per-proposal scores not retained (bank off-disk)"

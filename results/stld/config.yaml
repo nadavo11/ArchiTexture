@@ -1,0 +1,8 @@
+dataset: STLD
+selector: learned_stageA_singleton
+repair_stage: none (direct foreground)
+evaluator: direct_foreground_iou_ari
+n_images: 200
+common182: 182
+encoder_ckpt: REDACTED/off-disk (MIQ-06)
+learned_bundle: REDACTED/off-disk (MIQ-06)

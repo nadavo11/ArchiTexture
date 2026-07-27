@@ -1,0 +1,24 @@
+{
+  "model": "facebook/mask2former-swin-small-coco-instance",
+  "pretrained_task": "COCO instance segmentation (segmentation specialist)",
+  "selected_tensor": "pixel_decoder_last_hidden_state [256, 96, 96]",
+  "before_or_after_head": "before segmentation head (dense pixel-decoder features)",
+  "positional_or_class_tokens_removed": "N/A (dense conv pixel decoder, no CLS token)",
+  "native_spatial": [
+    96,
+    96
+  ],
+  "channel_dim": 256,
+  "reduction": "bilinear -> 64x64, per-location L2 norm (identical to Table 1 probe)",
+  "clustering": "deterministic cosine K=2, max_iter 25, tol 1e-4 (identical impl)",
+  "inference_precision": "fp32",
+  "n_images": 253,
+  "mean_miou": 0.8222679149522388,
+  "mean_ari": 0.7109453886446145,
+  "reference_sam21small_fixed253": {
+    "mean_miou": 0.8901,
+    "mean_ari": 0.81
+  },
+  "interpretation": "LOWER \u2014 segmentation-specialist frozen features expose the texture partition (well above random ARI 0.0003) but below SAM2.1-small under the identical fixed clustering diagnostic. Comparison is VALID (matched reduction/clustering/evaluator).",
+  "status": "Verified"
+}

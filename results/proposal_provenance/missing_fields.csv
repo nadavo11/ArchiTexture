@@ -1,0 +1,8 @@
+field,method,blocking_artifact,miq
+deployed_pair_merge_bundle_sha256,learned_grouping_with_repair,margin_guard_sweep bundle producer config absent,MIQ-01
+proposal_bank_generation_config_and_checksum,all_learned,strict_ptd_v11_multibank dir empty,MIQ-02
+repair_dense_generator_and_manifest,learned_grouping_with_repair,--v9-masks-root run args not retained,MIQ-03
+rescue_gain_model_bundle,repair_switch,bundle 24855a18 absent,MIQ-04
+deployed_rescue_training_sample_count,repair_switch,not in deployment metadata,MIQ-05
+ptd_encoder_architecture_and_ckpt,all_learned,ptd_encoder_ckpt REDACTED,MIQ-06
+single_selector_bundle_hash,learned_one_proposal_selector,ptd_checkpoint redacted,MIQ-07

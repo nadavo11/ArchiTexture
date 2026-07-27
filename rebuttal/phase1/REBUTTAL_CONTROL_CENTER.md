@@ -43,8 +43,28 @@ generator/manifest · MIQ-04 rescue gain bundle · MIQ-05 rescue sample count ·
 encoder + manifest · MIQ-07 single-selector bundle · MIQ-08 CAID artifacts · MIQ-09 default-SAM
 253 viz · MIQ-10 ADE20K reconciliation (→ remove).
 
+## Final experiment campaign (2026-07-27) — closure board
+Full detail: `FINAL_EXPERIMENT_CLOSURE_REPORT.md`; flags: `SCIENTIFIC_FLAGS.md`.
+
+| Exp | Status | Result |
+|---|---|---|
+| 1 second seg control (Mask2Former) | **Verified** | 0.8223/0.7109, LOWER vs SAM-s (valid) |
+| 2 paired statistics | **Verified** | features all sig; **repair NOT sig>simple grouping on mIoU** (SF-02); ARI edge sig |
+| 3 supervision scaling | **Blocked** | bank/encoder/bundle off-disk; no variance synthesized (SF-03/04) |
+| 4 proposal availability | **Partial** | good single exists 95.7%; k-curve Blocked (SF-06) |
+| 5 baseline suite | **Partial** | 5 no-learning built; F1/2/3/5/6 Blocked (SF-05) |
+| 6 operational audit | **Verified** | 79.7% success; commitment error 17.2%; absence 0.8% |
+| 7 STLD | **Verified→RETAIN** | recompute matches; encoder-arch Blocked (SF-08) |
+| 8 ADE20K | **REMOVE (quant)** | populations irreconcilable (SF-07) |
+| J provenance | **Partial** | functional recovered; deployed bundles Blocked |
+| K one-command | **Verified** | `reproduce_main.py` → PASS 18/18 |
+
+New scientific flags: SF-01..SF-09. New author-input items: none beyond MIQ-01..MIQ-10.
+
 ## One-command reproduction
 ```
+python reproduce_main.py --config configs/wacv_main.yaml   # PASS 18/18 → artifact/REPRODUCTION_REPORT.md
+python scripts/campaign/final_campaign.py all              # regenerate results/ (exp1,2,4,5,6,7,8)
 python scripts/v4_validate.py     # 16/16 → outputs/rebuttal/v4_validation/reproducibility_report.md
 ```
 Regenerate individual pieces:

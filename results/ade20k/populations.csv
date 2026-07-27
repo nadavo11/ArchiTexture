@@ -1,0 +1,3 @@
+population,n,miou,ari,failures,source
+detexture_ade20k_56 (unified Stage-A),56,0.5193314969490622,0.26394302294833016,4,results/unified_stage_a_4datasets/detexture_ade20k_56/
+detexture_validation_partition (paper_repro),56,?,?,?,/home/nada/PycharmProjects/ArchiTexture/ArchiTexture_NeurIPS_ED_submission_20260502/rwtd_miner_github_repo/paper_repro/source_data/external_routes/detexture_ade20k

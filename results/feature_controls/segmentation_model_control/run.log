@@ -1,0 +1,3 @@
+repackaged from /home/nada/PycharmProjects/ArchiTexture/outputs/rebuttal/feature_probe_controls_rwtd_fixed253_mask2former/per_sample_metrics.csv
+n_images=253 mean_miou=0.8223 mean_ari=0.7109
+status=Verified interpretation=LOWER

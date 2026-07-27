@@ -1,0 +1,10 @@
+model: facebook/mask2former-swin-small-coco-instance
+population: RWTD official-256 restricted to common-253 ids
+gt_source: datasets/RWTD/edge/*.mat groundTruth.Segmentation
+feature_tensor: pixel_decoder_last_hidden_state
+grid: [64, 64]
+normalization: per-location L2
+clustering: cosine_kmeans K=2 max_iter=25 tol=1e-4
+evaluator: permutation-invariant mIoU-then-ARI
+seed: 0
+regenerate: python scripts/feature_clustering/run_fixed253_feature_controls.py --sources mask2former --output-dir rebuttal/feature_probe_controls_rwtd_fixed253_mask2former

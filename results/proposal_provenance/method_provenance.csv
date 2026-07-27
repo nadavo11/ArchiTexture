@@ -1,0 +1,7 @@
+method,learner_class,n_features,key_thresholds,training_source,seed,checkpoint_status,prediction_artifact,evaluator_artifact,provenance_status
+simple_no_learning_selection,none (rule),NA,medoid/area rules,none,NA,NA,generic_bank_baselines_rwtd/per_image.csv,rwtd_generic_baselines_summary.csv,Verified output + code
+learned_one_proposal_selector,HistGradientBoostingClassifier,16,selector 0.30,PTD-only,1337,deployed bundle REDACTED (recon only),final_round_learned_single_selector_rwtd/per_image.csv,same,Verified output; deployed bundle Blocked (MIQ-07)
+learned_grouping_no_repair (core/v9),HistGradientBoostingClassifier,10,pair 0.44-0.46 (deployed); recon 0.49,PTD-only,1337,deployed bundle Blocked,margin_guard_sweep_swin256/margin_0p0/masks (empty),release audit per_image.csv (v9_iou),Verified output; deployed bundle Blocked (MIQ-01)
+learned_grouping_with_repair (final),HistGB clf+reg + LogisticRegression switch,10-26,selector 0.30 tau_cov 0.08 tau_area 0.03 sep 0.30 (v8 recon),PTD-only,1337,deployed bundle Blocked,release_swinb_full256_audit/.../per_image.csv (acute_iou),same,Verified output; deployed bundle Blocked (MIQ-01/04)
+gt_selected_single_proposal (oracle),GT argmax (diagnostic),NA,NA,none,NA,NA,oracles_rwtd_full256/per_image.csv (single_iou),same,Verified (diagnostic)
+gt_selected_finite_family (upper),GT argmax over finite family (diagnostic),NA,NA,none,NA,NA,oracles_rwtd_full256/per_image.csv (upper_iou),same,Verified (diagnostic)

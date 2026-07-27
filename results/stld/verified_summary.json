@@ -1,0 +1,21 @@
+{
+  "dataset": "STLD",
+  "n_images_predicted": 200,
+  "n_masks_on_disk": 200,
+  "common182_count": 182,
+  "reported_all200": {
+    "miou": 0.6548401330721053,
+    "ari": 0.7035515787563696
+  },
+  "reported_common182": {
+    "miou": 0.7196045418374786,
+    "ari": 0.7731336030289776
+  },
+  "recomputed_all200_miou_from_per_image": 0.6548401330721053,
+  "recompute_matches_reported": true,
+  "generator": "Verified (proposal-space route, PTD-trained selector)",
+  "grouping_learner": "learned Stage-A singleton selector (HistGradientBoosting class)",
+  "evaluator": "direct-foreground (no RWTD repair stage) \u2014 Verified",
+  "encoder_arch": "BLOCKED \u2014 ptd_encoder_ckpt REDACTED/off-disk (MIQ-06)",
+  "scene_manifest_source": "BLOCKED \u2014 off-disk (MIQ-06)"
+}

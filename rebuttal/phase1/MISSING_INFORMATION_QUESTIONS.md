@@ -5,6 +5,10 @@ the original authors' off-disk artifacts. Each item names the exact blocking art
 method/table it blocks. Nothing here was resolved by silently selecting a plausible
 implementation. Status vocabulary: **Author input required** unless noted.
 
+> Final-campaign update (2026-07-27): these items now also block Exp 3 (supervision scaling),
+> Exp 5 F1/F2/F3/F5/F6 (baselines), and the Exp 4 top-k curve. See
+> `FINAL_EXPERIMENT_CLOSURE_REPORT.md` and `SCIENTIFIC_FLAGS.md` (SF-03/04/05/06).
+
 | ID | Question | Blocking artifact | Blocks | Status |
 |---|---|---|---|---|
 | MIQ-01 | Serialized bundle + SHA-256 of the **deployed pair/merge learner** that produced the retained RWTD core masks | `margin_guard_sweep_swin256/margin_0p0/masks` empty; producer config absent | Table 2/3 pair-model identity (class known = HistGB, *producer* unverified) | Author input required |

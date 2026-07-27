@@ -1,0 +1,85 @@
+{
+  "exp1": {
+    "status": "Verified",
+    "mean_miou": 0.8222679149522388,
+    "mean_ari": 0.7109453886446145,
+    "interpretation": "LOWER (valid comparison)"
+  },
+  "exp2": {
+    "status": "Verified",
+    "n_feature_rows": 8,
+    "n_proposal_rows": 12,
+    "blocked": [
+      "repair_vs_textureSAM_paired (no per-image csv)"
+    ]
+  },
+  "exp4": {
+    "status": "Partial",
+    "coverage": [
+      {
+        "candidate_source": "best_single",
+        "mean_miou": 0.888,
+        "frac_ge_0.5": 0.957,
+        "frac_ge_0.7": 0.9062,
+        "frac_ge_0.9": 0.6992
+      },
+      {
+        "candidate_source": "best_graph_group",
+        "mean_miou": 0.6862,
+        "frac_ge_0.5": 0.8945,
+        "frac_ge_0.7": 0.4219,
+        "frac_ge_0.9": 0.207
+      },
+      {
+        "candidate_source": "best_finite_family",
+        "mean_miou": 0.9317,
+        "frac_ge_0.5": 0.9922,
+        "frac_ge_0.7": 0.9727,
+        "frac_ge_0.9": 0.8398
+      }
+    ],
+    "blocked": [
+      "topk_curve k in {1,3,5,10} (ranked per-proposal scores not retained)"
+    ]
+  },
+  "exp5": {
+    "status": "Partial",
+    "built": [
+      "proposal_medoid_single",
+      "affinity_threshold_cc",
+      "spectral_bipartition",
+      "agglomerative_bipartition",
+      "greedy_similarity_merge"
+    ],
+    "blocked": [
+      "F1",
+      "F2",
+      "F3",
+      "F5",
+      "F6"
+    ]
+  },
+  "exp6": {
+    "status": "Verified",
+    "counts": {
+      "NO_SUITABLE_CANDIDATE": 0.0078,
+      "GOOD_SINGLE_NOT_SELECTED": 0.1719,
+      "FRAGMENTS_GROUPING_FAILS": 0.0195,
+      "CORRECT_GROUPING_UNDERCOVERAGE": 0.0,
+      "REPAIR_MADE_WORSE": 0.0039,
+      "WRONG_CHOICE_AVAILABLE": 0.0,
+      "LOW_MARGIN_AMBIGUITY": 0.0,
+      "SUCCESS": 0.7969
+    }
+  },
+  "exp7": {
+    "status": "Verified (encoder-arch Blocked)",
+    "decision": "RETAIN",
+    "recompute_matches": true
+  },
+  "exp8": {
+    "status": "Removed (recommended)",
+    "decision": "REMOVE FROM PAPER",
+    "populations": 2
+  }
+}

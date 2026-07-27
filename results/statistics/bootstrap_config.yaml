@@ -1,0 +1,7 @@
+n_boot: 10000
+seed: 0
+method: paired image-level percentile bootstrap
+effect_size: Cohen's dz (mean paired diff / std of per-image diffs, ddof=1)
+feature_reference: sam2.1-small (fixed-253)
+proposal_evaluator: official no-agg (retained oracle per-image csv)
+note: TextureSAM paired comparison BLOCKED — no retained per-image TextureSAM RWTD csv

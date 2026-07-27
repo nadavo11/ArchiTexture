@@ -1,0 +1,11 @@
+baseline,family,common253_miou,common253_ari,status
+proposal_medoid_single,F4/no-learning-grouping,0.4673,0.5087,Verified
+affinity_threshold_cc,F4/no-learning-grouping,0.4664,0.3089,Verified
+spectral_bipartition,F4/no-learning-grouping,0.4339,0.5948,Verified
+agglomerative_bipartition,F4/no-learning-grouping,0.4354,0.5898,Verified
+greedy_similarity_merge,F4/no-learning-grouping,0.4442,0.5197,Verified
+F1_largest_valid_proposal,requires per-proposal geometry / learned selector,,,BLOCKED
+F2_most_balanced_proposal,requires per-proposal geometry / learned selector,,,BLOCKED
+F3_texture_homogeneity,requires per-proposal geometry / learned selector,,,BLOCKED
+F5_linear_selector,requires per-proposal geometry / learned selector,,,BLOCKED
+F6_small_mlp_selector,requires per-proposal geometry / learned selector,,,BLOCKED

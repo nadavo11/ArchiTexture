@@ -1,0 +1,28 @@
+# One-command reproduction config for the WACV main tables.
+# Reproduces paper tables from RETAINED per-image artifacts WITHOUT retraining.
+tables:
+  table1_feature_clustering:
+    expected:            # fixed-253 feature controls (mean mIoU, mean ARI)
+      sam2.1-small: [0.8901, 0.8100]
+      dinov3:       [0.8660, 0.7632]
+      sam2.1-large: [0.8353, 0.7255]
+      mask2former:  [0.8223, 0.7109]
+      dinov2:       [0.7487, 0.5525]
+      clip:         [0.7068, 0.4836]
+      rgb-lab-gabor: [0.6547, 0.4037]
+      random:       [0.3300, 0.0003]
+    tol: 0.005
+  table2_proposal_availability:
+    source: results/proposal_availability/threshold_coverage.csv
+  table3_automatic_methods:
+    source: outputs/rebuttal/proposal_bank_recoverability/oracles_rwtd_full256/rwtd_proposal_oracles_summary.json
+required_artifacts:
+  - outputs/rebuttal/feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv
+  - outputs/rebuttal/feature_probe_controls_rwtd_fixed253_dinov3/per_sample_metrics.csv
+  - outputs/rebuttal/feature_probe_controls_rwtd_fixed253_addamodel/per_sample_metrics.csv
+  - outputs/rebuttal/feature_probe_controls_rwtd_fixed253_mask2former/per_sample_metrics.csv
+  - outputs/rebuttal/proposal_bank_recoverability/oracles_rwtd_full256/rwtd_proposal_oracles_per_image.csv
+blocked_experiments:
+  - supervision_scaling (MIQ-01/02/06/07)
+  - proposal_baselines F1/F2/F3/F5/F6 (MIQ-01/02/06/07)
+  - topk_curve k in {1,3,5,10} (ranked per-proposal scores not retained)
