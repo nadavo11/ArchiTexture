@@ -19,3 +19,21 @@ reproduces (oracle ≈ archived), but the deployed LEARNED model is not faithful
 the recoverable synthetic-training recipe. Likely causes: (a) deployed training recipe/params not
 captured; (b) train-vs-inference descriptor pipeline mismatch (unverified). Not accepted as paper
 numbers; flagged.
+
+## Lever 2 (user-chosen): match deployed bank + scale up training 4x — FAILED
+
+Retrained v3@3500 + v4@3500 (vs 900/1400), eval on canonical bank capped ~40/img (≈ deployed 36):
+| config | grouping mIoU | selector mIoU |
+|---|---|---|
+| v3@900 / v4@1400 | 0.644 | 0.546 |
+| v3@3500 / v4@3500 | 0.595 | 0.538 |
+
+4x more synthetic training data did NOT improve (flat-to-worse). Conclusion is now DEFINITIVE
+across both authorized levers (proper v4 selector; 4x scale-up): the from-scratch learner trained
+on the recoverable synthetic-PTD recipe cannot match deployed performance and stays far below
+trivial baselines (largest 0.841). The deployed learner (~0.764) depended on unrecoverable assets
+(deployed training recipe / real-proposal supervision / the exact deployed multibank / extra tuning).
+
+REPRODUCIBILITY VERDICT: canonical BANK reproduces (oracle 0.876 ≈ archived 0.888); deployed
+LEARNER does NOT reproduce. Recommend reporting this as an honest reproducibility limitation +
+scientific flag; do NOT replace paper method numbers with the artificially-weak from-scratch values.
