@@ -257,6 +257,23 @@ def train_ptd_v4_set_models(cfg: PTDV4SetTrainConfig) -> dict[str, float | int]:
     n_train = max(180, int(cfg.num_samples - n_val))
     target_total = n_train + n_val
 
+    # inner config shared by _compose_synthetic and _make_synthetic_proposals (API-compat fix)
+    inner_cfg = PTDLearnedTrainConfig(
+        ptd_root=cfg.ptd_root,
+        ptd_encoder_ckpt=cfg.ptd_encoder_ckpt,
+        out_bundle=cfg.out_bundle,
+        out_metrics_json=cfg.out_metrics_json,
+        num_samples=cfg.num_samples,
+        val_fraction=cfg.val_fraction,
+        image_size=cfg.image_size,
+        min_regions=cfg.min_regions,
+        max_regions=cfg.max_regions,
+        min_fg_frags=cfg.min_fg_frags,
+        max_fg_frags=cfg.max_fg_frags,
+        random_seed=cfg.random_seed,
+        min_area=cfg.min_area,
+    )
+
     Xtr: list[np.ndarray] = []
     ytr: list[int] = []
     Xva: list[np.ndarray] = []
@@ -270,30 +287,14 @@ def train_ptd_v4_set_models(cfg: PTDV4SetTrainConfig) -> dict[str, float | int]:
             backend=backend,
             class_to_entries=class_to_entries,
             rng=rng,
-            image_size=cfg.image_size,
-            min_regions=cfg.min_regions,
-            max_regions=cfg.max_regions,
+            cfg=inner_cfg,
         )
         proposals = _make_synthetic_proposals(
             gt=gt,
             labels=labels,
             fg_region=fg_region,
             rng=rng,
-            cfg=PTDLearnedTrainConfig(
-                ptd_root=cfg.ptd_root,
-                ptd_encoder_ckpt=cfg.ptd_encoder_ckpt,
-                out_bundle=cfg.out_bundle,
-                out_metrics_json=cfg.out_metrics_json,
-                num_samples=cfg.num_samples,
-                val_fraction=cfg.val_fraction,
-                image_size=cfg.image_size,
-                min_regions=cfg.min_regions,
-                max_regions=cfg.max_regions,
-                min_fg_frags=cfg.min_fg_frags,
-                max_fg_frags=cfg.max_fg_frags,
-                random_seed=cfg.random_seed,
-                min_area=cfg.min_area,
-            ),
+            cfg=inner_cfg,
         )
         if len(proposals) < 2:
             continue
