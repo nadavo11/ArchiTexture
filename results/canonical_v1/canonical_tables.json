@@ -1,0 +1,95 @@
+{
+  "scale": "permutation-invariant per-image mIoU/ARI",
+  "n_images": 256,
+  "seeds": [
+    1337,
+    1338,
+    1339
+  ],
+  "table3_methods": {
+    "learned_grouping": {
+      "mean": 0.6437,
+      "seed_std": 0.0083,
+      "per_seed": [
+        0.649,
+        0.65,
+        0.632
+      ]
+    },
+    "learned_grouping_ari": {
+      "mean": 0.4945,
+      "seed_std": 0.0123,
+      "per_seed": [
+        0.5118,
+        0.4841,
+        0.4875
+      ]
+    },
+    "learned_selector": {
+      "mean": 0.576,
+      "seed_std": 0.0123,
+      "per_seed": [
+        0.5873,
+        0.5818,
+        0.5589
+      ]
+    },
+    "learned_selector_ari": {
+      "mean": 0.4888,
+      "seed_std": 0.0149,
+      "per_seed": [
+        0.5008,
+        0.4976,
+        0.4678
+      ]
+    }
+  },
+  "table2_oracle_baselines": {
+    "single_miou": 0.8764,
+    "single_ari": 0.817,
+    "largest_miou": 0.8414,
+    "largest_ari": 0.7225,
+    "balanced_miou": 0.8471,
+    "balanced_ari": 0.7664,
+    "upper_miou": 0.8965,
+    "upper_ari": 0.8415
+  },
+  "paired_grouping_seed1337": {
+    "vs_largest": {
+      "mean_a": 0.649025390625,
+      "mean_b": 0.841361328125,
+      "diff": -0.1923359375,
+      "ci_low": -0.23845515625000002,
+      "ci_high": -0.14755744140625,
+      "sig": true,
+      "dz": -0.5159497909988112
+    },
+    "vs_balanced": {
+      "mean_a": 0.649025390625,
+      "mean_b": 0.8471078125,
+      "diff": -0.198082421875,
+      "ci_low": -0.24424064453125,
+      "ci_high": -0.15228849609375003,
+      "sig": true,
+      "dz": -0.5200035970272175
+    },
+    "vs_single_oracle": {
+      "mean_a": 0.876380078125,
+      "mean_b": 0.649025390625,
+      "diff": 0.22735468749999999,
+      "ci_low": 0.184640009765625,
+      "ci_high": 0.27156530273437496,
+      "sig": true,
+      "dz": 0.6359111720007237
+    },
+    "vs_upper": {
+      "mean_a": 0.89649375,
+      "mean_b": 0.649025390625,
+      "diff": 0.247468359375,
+      "ci_low": 0.20504218749999997,
+      "ci_high": 0.29190905273437495,
+      "sig": true,
+      "dz": 0.6974442488957896
+    }
+  }
+}
