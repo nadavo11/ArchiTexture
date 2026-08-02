@@ -1,0 +1,12 @@
+placeholder,conceptual_meaning
+project_root/,sanitized project-relevant recovery root
+reports/,sanitized project and audit reports
+configs/,sanitized project config and summary artifacts
+code/,project code snapshot without git history
+commands/,sanitized command templates with placeholder paths
+<HOME>,redacted local home-directory prefix
+<USER>,redacted local username
+<HOST>,redacted local hostname
+<REMOTE_HOST>,redacted internal or private remote host
+<INTERNAL_IP>,redacted private IP address
+<EMAIL>,redacted email address

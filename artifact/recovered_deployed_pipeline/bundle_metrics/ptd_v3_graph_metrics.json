@@ -1,0 +1,11 @@
+{
+  "comp_train_examples": 11507,
+  "comp_val_examples": 2597,
+  "num_samples_generated": 900,
+  "pair_threshold": 0.44,
+  "pair_train_examples": 18190,
+  "pair_val_auc": 0.9964547052361957,
+  "pair_val_examples": 4108,
+  "pair_val_f1_best": 0.979631425800194,
+  "score_val_mae": 0.11214412950487841
+}

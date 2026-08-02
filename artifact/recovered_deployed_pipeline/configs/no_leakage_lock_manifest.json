@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-03-05T10:34:51.949157+00:00",
+  "protocol": {
+    "external_training_data": "PTD only",
+    "rwtd_label_training": false,
+    "rwtd_label_hparam_search": false,
+    "rwtd_labels_used_only_for_final_eval_reporting": true
+  },
+  "key_file_hashes_sha256": {
+    "<HOME>": "ac30d5d94d66e273bf526b422e16ecfe1729e995a6f333fa0595373616d8fd00",
+    "<HOME>": "b99efea1770f2d7d0b8897fddd3a6091aedcf5ea257f9b12925688085ab70860",
+    "<HOME>": "593df6a388b161562f9b42ce6c691bb3ec7bdccadb5371b397dac5b70be2c459",
+    "<HOME>": "f4851934dace9d33c447abcd2c3594e204a23d26307f653414e17b251f02b162",
+    "<HOME>": "8c55d85ea46f802152adf9d59373d9ff09e396703689dc05e32440543f0492c3",
+    "<HOME>": "49def12a168224ae9bc3bf39ca51df2ab51ca75ccb93661183d99926a7ae4b1f"
+  },
+  "artifact_hashes_sha256": {
+    "<HOME>": "e7e058809943d3940f4982b0abbda9f187a44a9af38253fc94db248ac1ce512e",
+    "<HOME>": "eb15554b0980f7c672107d4d369ba83a23edacf461c84b1d16e45ddc846ef8fe",
+    "<HOME>": "0ec2506412baf29101a18cc7f4f63f4eceb941ba44e8df899c6172325cc072ed"
+  }
+}

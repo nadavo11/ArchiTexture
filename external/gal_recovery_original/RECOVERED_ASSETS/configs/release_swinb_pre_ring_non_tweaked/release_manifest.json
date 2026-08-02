@@ -1,0 +1,59 @@
+{
+  "release_name": "architexture_swinb_pre_ring_non_tweaked",
+  "selection_policy": "highest Stage-A full256 score among non-threshold-tuned variants",
+  "decision_margin_min": 0.0,
+  "artifacts": {
+    "ptd_encoder_checkpoint": {
+      "path": "<HOME>",
+      "sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+      "size_bytes": 350895406
+    },
+    "learned_bundle": {
+      "path": "<HOME>",
+      "sha256": "a7cbaf62e359f432a104750936db7ad805e992dfc0112fd5d2f6b526b05e0aed",
+      "size_bytes": 130928525
+    },
+    "stageA_summary": {
+      "path": "<HOME>",
+      "sha256": "18be17accf482591f79d2ba73f6280a584d420720142d843926941ec2b3c7a53",
+      "size_bytes": 1579
+    },
+    "stageA_ranking": {
+      "path": "<HOME>",
+      "sha256": "6e3fa80079feefa8ce89159aaac5f98528d93b35123ae77bed51122888446635",
+      "size_bytes": 1754
+    },
+    "official_eval_full256": {
+      "path": "<HOME>",
+      "sha256": "a09658bf79a3dafb456de02e65c19fdb7eba06a26a75634638dbd455bbe9f9a0",
+      "size_bytes": 645
+    },
+    "official_eval_common253": {
+      "path": "<HOME>",
+      "sha256": "c05221b768c2337904a679627cfa788ef7ab2814cd34f2fa1ba425104dd8bf3b",
+      "size_bytes": 654
+    }
+  },
+  "metrics": {
+    "stageA_partition_invariant": {
+      "v2_miou": 0.7457527132045461,
+      "v2_ari": 0.6591690477302248
+    },
+    "official_noagg_full256": {
+      "script": "eval_no_agg_masks.py (official import)",
+      "num_gt_images": 256,
+      "num_pred_image_ids": 256,
+      "num_gt_instances_evaluated": 512,
+      "overall_average_iou": 0.45426016312202716,
+      "overall_average_rand_index": 0.6786438598939043
+    },
+    "official_noagg_common253": {
+      "script": "eval_no_agg_masks.py (official import)",
+      "num_gt_images": 256,
+      "num_pred_image_ids": 253,
+      "num_gt_instances_evaluated": 506,
+      "overall_average_iou": 0.4557919994314633,
+      "overall_average_rand_index": 0.6812081078590664
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "pred_folder": "<HOME>",
+  "gt_folder": "<HOME>",
+  "noagg_official": {
+    "script": "eval_no_agg_masks.py (official import)",
+    "num_gt_images": 256,
+    "num_pred_image_ids": 253,
+    "num_gt_instances_evaluated": 506,
+    "overall_average_iou": 0.46446892972081827,
+    "overall_average_rand_index": 0.7013057021572455
+  },
+  "agg_like_custom": {
+    "num_images": 253,
+    "mean_iou": 0.4977749074975492,
+    "mean_iou_inverse": 0.5260471953067267,
+    "mean_iou_rwtd_average": 0.5119110514021379
+  }
+}

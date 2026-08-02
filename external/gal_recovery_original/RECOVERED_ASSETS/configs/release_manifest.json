@@ -1,0 +1,80 @@
+{
+  "release_name": "architexture_swinb_full256_acute_release",
+  "policy": "swinb_pre_ring core (non-threshold-tuned) + learned acute rescue decision layer",
+  "decision_margin_min": 0.0,
+  "train_data": "PTD only",
+  "artifacts": {
+    "ptd_encoder_checkpoint": {
+      "path": "<HOME>",
+      "sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+      "size_bytes": 350895406
+    },
+    "ptd_descriptor_bundle": {
+      "path": "<HOME>",
+      "sha256": "a7cbaf62e359f432a104750936db7ad805e992dfc0112fd5d2f6b526b05e0aed",
+      "size_bytes": 130928525
+    },
+    "acute_rescue_bundle": {
+      "path": "<HOME>",
+      "sha256": "24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd",
+      "size_bytes": 912474
+    },
+    "run_summary": {
+      "path": "<HOME>",
+      "sha256": "82653c2ce9433627b6fad89db2f4306a76c724078724834afeef0a5cab9b35cf",
+      "size_bytes": 4293
+    },
+    "run_per_image": {
+      "path": "<HOME>",
+      "sha256": "1936b0fb3affa988141e9f5de552f329c2d415bc828eda3c654b32b61fa85958",
+      "size_bytes": 165003
+    },
+    "official_eval_full256": {
+      "path": "<HOME>",
+      "sha256": "a83e77d8e0ea478bebe07a39967a6e38ed2ce5cfc8292e9b1e74045d1e465570",
+      "size_bytes": 640
+    },
+    "official_eval_common253": {
+      "path": "<HOME>",
+      "sha256": "572bcb2ba98cd5ddc55e677a203bdaefa68b94e01249707d10f5d7b4d5e1f39c",
+      "size_bytes": 649
+    },
+    "failure_audit_summary": {
+      "path": "<HOME>",
+      "sha256": "9fe245e19157fbca52b83a5d0895318c80547f79a00978be9bd4f6bed356a0ce",
+      "size_bytes": 2844
+    }
+  },
+  "metrics": {
+    "official_noagg_full256": {
+      "script": "eval_no_agg_masks.py (official import)",
+      "num_gt_images": 256,
+      "num_pred_image_ids": 256,
+      "num_gt_instances_evaluated": 512,
+      "overall_average_iou": 0.46110414433944885,
+      "overall_average_rand_index": 0.6965752621397988
+    },
+    "official_noagg_common253": {
+      "script": "eval_no_agg_masks.py (official import)",
+      "num_gt_images": 256,
+      "num_pred_image_ids": 253,
+      "num_gt_instances_evaluated": 506,
+      "overall_average_iou": 0.46446892972081827,
+      "overall_average_rand_index": 0.7013057021572455
+    },
+    "run_internal": {
+      "acute_ari": 0.6803762499073318,
+      "acute_boundary_f1": 0.6187174290366833,
+      "acute_boundary_iou": 0.4192785446002265,
+      "acute_miou": 0.7641839986254058,
+      "delta_ari_vs_v9": 0.021207202177107046,
+      "delta_boundary_f1_vs_v9": 0.01591496219370218,
+      "delta_boundary_iou_vs_v9": 0.010896040800190562,
+      "delta_miou_vs_v9": 0.018431285420859787,
+      "v9_ari": 0.6591690477302248,
+      "v9_boundary_f1": 0.6028024668429811,
+      "v9_boundary_iou": 0.40838250380003593,
+      "v9_miou": 0.7457527132045461
+    }
+  }
+}

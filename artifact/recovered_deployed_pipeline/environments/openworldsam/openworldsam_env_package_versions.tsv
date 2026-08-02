@@ -1,0 +1,10 @@
+torch	2.5.1+cu121
+numpy	1.26.4
+scipy	1.11.2
+sklearn	1.7.2
+skimage	0.24.0
+cv2	4.11.0
+timm	0.6.13
+transformers	4.57.1
+PIL	9.4.0
+yaml	6.0.3

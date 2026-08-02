@@ -1,0 +1,45 @@
+{
+  "max_images": 256,
+  "ranking_csv": "<HOME>",
+  "rows": [
+    {
+      "backbone": "timm:swin_base_patch4_window7_224",
+      "delta_ari_vs_baseline": -0.0824686725780136,
+      "delta_miou_vs_baseline": -0.10923733417749637,
+      "emb_dim": 512,
+      "encoder_ckpt": "<HOME>",
+      "encoder_metrics_trained_now": 0,
+      "learned_bundle": "<HOME>",
+      "learned_metrics_trained_now": 0,
+      "num_images": 256,
+      "pretrained": 1,
+      "summary_json": "<HOME>",
+      "use_ring": 1,
+      "v2_ari": 0.6591690477302248,
+      "v2_miou": 0.7457527132045461,
+      "variant": "swinb_pre_ring"
+    },
+    {
+      "backbone": "timm:vit_base_patch16_224",
+      "delta_ari_vs_baseline": -0.0861579936205995,
+      "delta_miou_vs_baseline": -0.11024121127977438,
+      "emb_dim": 512,
+      "encoder_ckpt": "<HOME>",
+      "encoder_metrics_trained_now": 0,
+      "learned_bundle": "<HOME>",
+      "learned_metrics_trained_now": 0,
+      "num_images": 256,
+      "pretrained": 1,
+      "summary_json": "<HOME>",
+      "use_ring": 1,
+      "v2_ari": 0.6554797266876389,
+      "v2_miou": 0.744748836102268,
+      "variant": "vitb16_pre_ring"
+    }
+  ],
+  "stage": "encoder_stageA_screen",
+  "variants": [
+    "swinb_pre_ring",
+    "vitb16_pre_ring"
+  ]
+}
