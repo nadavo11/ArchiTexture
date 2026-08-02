@@ -2,14 +2,20 @@
 
 Branch `gal-artifact-verification` (from `1b059691`) · 2026-08-02
 
-## VERDICT: **PARTIAL INFERENCE RECOVERY**
+## VERDICT: **DEPLOYED PIPELINE PROVENANCE RECOVERED; EXECUTABLE INFERENCE BLOCKED ON MISSING BINARIES**
 (with a critical scientific-discrepancy flag — Outcome-4 co-triggered against our own prior SF-10, **not** against the manuscript)
 
-**Why not "EXACT INFERENCE RECOVERED":** the sanitized package ships **no runnable binaries** —
-weights, proposal-bank masks, and prediction masks were withheld by Gal's redistribution
-sanitization and kept local-only. We therefore **cannot independently replay** the deployed pipeline.
-Gal attests byte-identical `smoke448` + `smoke10` reruns on his machine, but that is attestation, not
-our reproduction.
+**Provenance recovered:** the full deployed system is now *mapped* — exact chain, per-stage
+hyperparameters/thresholds, hash-verified encoder, evaluator families, and the fingerprint of every
+binary. **Executable inference is blocked** because the sanitized package ships **no runnable weights,
+bank masks, or core masks** (withheld by redistribution sanitization, kept local-only). We therefore
+cannot independently replay the pipeline yet. Gal attests byte-identical `smoke448` + `smoke10` reruns
+on his machine, but that is attestation, not our reproduction.
+
+The remaining gap is a **binary-handover problem, not an unknown-method problem**: see the definitive
+request manifest (`GAL_BINARY_REQUEST_MANIFEST.md` / `.csv`). We already hold the encoder
+(hash-matched) and the 256 archived final masks (comparison target); only the descriptor/acute/v4/v6/v8
+bundles and the dense bank are genuinely missing.
 
 **Why not "ARCHIVED OUTPUTS ONLY":** far more than outputs was recovered and verified — the exact
 runner source (hash-matched), full hyperparameters/thresholds for every bundle, the deployed chain
@@ -41,7 +47,7 @@ frozen/retracted as a false negative (see discrepancies report).
 17. **Checklist implications:** see below.
 18. **Files integrated:** `artifact/recovered_deployed_pipeline/{code,configs,bundle_metrics,environments,proposal_counts_by_stage.csv,GAL_SUPPLIED_HASHES.sha256,LOCAL_VERIFIED_HASHES.sha256}` — verified text assets only; no binaries.
 19. **Unresolved blockers:** withheld binaries; missing training manifests; literal launch line; git SHA.
-20. **Verdict + commit + push:** PARTIAL INFERENCE RECOVERY; committed on `gal-artifact-verification`; **NOT pushed** (per standing instruction).
+20. **Verdict + commit + push:** DEPLOYED PIPELINE PROVENANCE RECOVERED; EXECUTABLE INFERENCE BLOCKED ON MISSING BINARIES; committed on `gal-artifact-verification`; **NOT pushed** (per standing instruction).
 
 ## Checklist implications (revised, honest)
 | # | item | prior (SF-10 era) | revised on this evidence |
