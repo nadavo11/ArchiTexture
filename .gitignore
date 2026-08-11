@@ -47,3 +47,5 @@ scripts/feature_clustering/proof_outputs/
 
 # Kaggle dataset metadata (upload helper, not for commit)
 dataset-metadata.json
+
+GAL_DEPLOYED_BINARY_HANDOFF.zip

@@ -1,1 +1,5 @@
-external/gal_recovery_working/
+gal_recovery_working/
+gal_binary_handoff_working/
+gal_binary_handoff_original/
+gal_env/
+gal_env_tar/

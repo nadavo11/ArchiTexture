@@ -1,0 +1,12 @@
+bundle,payload_key,estimator_class,sklearn_version_written,n_features_in,threshold_key,threshold_value,feature_version,feature_builder_source,notes
+v3,pair_model,HistGradientBoostingClassifier,1.7.2,10,pair_threshold,0.44,ptd_learned_v3_graph,code/texturesam_v2/ptd_v3.py,pairwise compatibility (merge) classifier
+v3,score_model,HistGradientBoostingRegressor,1.7.2,10,,,ptd_learned_v3_graph,code/texturesam_v2/ptd_v3.py,component/candidate score regressor
+v4,selector_model,HistGradientBoostingClassifier,1.7.2,16,selector_threshold,0.30,ptd_learned_v4_set,code/texturesam_v2/ptd_v4_set.py:_candidate_feature (125),single-proposal set selector (16 features)
+v6,selector_model,HistGradientBoostingClassifier,1.7.2,20,selector_threshold,0.35,ptd_learned_v6_coverage,code/texturesam_v2/ptd_v6_coverage.py,coverage-aware selector; coverage_tau_cov 0.08 tau_area 0.04
+v6,regression_model,HistGradientBoostingRegressor,1.7.2,20,,,ptd_learned_v6_coverage,code/texturesam_v2/ptd_v6_coverage.py,coverage gain regressor
+v8,selector_model,HistGradientBoostingClassifier,1.7.2,26,selector_threshold,0.41,ptd_learned_v8_partition,code/texturesam_v2/ptd_v8_partition.py:_candidate_feature (547),partition selector; sep_tau 0.30 tau_cov 0.08 tau_area 0.03
+v8,regression_model,HistGradientBoostingRegressor,1.7.2,26,,,ptd_learned_v8_partition,code/texturesam_v2/ptd_v8_partition.py,partition gain regressor
+rescue,cls_estimator,LogisticRegression,1.7.2,107,gain_positive_margin,0.03,ptd_acute_rescue_v1,code/run_texturesam2_acute_learned_rescue.py,safe-switch candidate_cls (logreg_balanced); label_mode oracle_safe_winner
+rescue,reg_model,HistGradientBoostingRegressor,1.7.2,107,ari_gain_weight,0.25,ptd_acute_rescue_v1,code/run_texturesam2_acute_learned_rescue.py,gain regressor; adjusted_gain = pred_gain (+ ari_gain_weight*delta_ari); safe_min_ari_gain 0.0 oracle_slack 0.01
+rescue,gate_estimator,NoneType,,,,,ptd_acute_rescue_v1,,not used in deployed candidate_cls decision
+encoder,PTDTextureEncoder,timm Swin-B (swinb_pre_ring),n/a,n/a,,,hybrid_ptd,code/texturesam_v2/ptd_encoder.py,512-D region emb + 512-D ring-context = 1024-D; +60-D handcrafted = 1084-D descriptor
