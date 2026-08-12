@@ -4,7 +4,7 @@ Date: 2026-08-12
 
 Authoritative experiment closure: `e77eeb3104c21698e83df765cbfeddbaef276a70`
 
-Integration commit: **PENDING AT REPORT GENERATION**
+Integration commit: `cff729fd805a14c779668f43b9d6219ba2ad1008`
 
 ## 1. E1 manuscript changes
 
@@ -198,4 +198,4 @@ SHA-256: `74e736a515704ef15a98da57d5f1ea7a051b4a9a0b1c6cb8670fc2c4d736824f`
 
 ## 20. Commit hash
 
-The manuscript integration commit is recorded after this report is first committed.
+Manuscript integration: `cff729fd805a14c779668f43b9d6219ba2ad1008`
