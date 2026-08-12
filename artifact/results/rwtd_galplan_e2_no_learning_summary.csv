@@ -1,0 +1,6 @@
+method,k,population,evaluator,n,mean_miou,mean_ari,fraction_miou_ge_0.5,fraction_miou_ge_0.7,fraction_miou_ge_0.9
+largest_mask_coverage,,RWTD fixed matched-253,Family A partition-invariant per-image,253,0.7559321198325667,0.4987758229803652,0.8458498023715415,0.6363636363636364,0.35177865612648224
+medoid_proposal,,RWTD fixed matched-253,Family A partition-invariant per-image,253,0.7406221698431157,0.523726621666588,0.8379446640316206,0.6363636363636364,0.2924901185770751
+texture_homogeneity,,RWTD fixed matched-253,Family A partition-invariant per-image,253,0.8045070223359725,0.7002784502883445,0.8695652173913043,0.758893280632411,0.541501976284585
+spectral_grouping,,RWTD fixed matched-253,Family A partition-invariant per-image,253,0.779369447884058,0.5926831036706616,0.9169960474308301,0.7035573122529645,0.3201581027667984
+agglomerative_grouping,,RWTD fixed matched-253,Family A partition-invariant per-image,253,0.7804420535117317,0.5867008169777796,0.8893280632411067,0.7193675889328063,0.3557312252964427

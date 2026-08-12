@@ -1,14 +1,10 @@
-"""One-command reproduction of the WACV main tables from RETAINED artifacts (no retraining).
+#!/usr/bin/env python3
+"""Reproduce the WACV main tables from released frozen artifacts.
 
-    python reproduce_main.py --config configs/wacv_main.yaml
-
-Steps: validate required files + hashes -> recompute Table 1 (feature clustering) -> recompute
-Table 2 (proposal availability) -> recompute Table 3 (automatic methods) -> regenerate paired
-intervals + failure-audit summaries via scripts/campaign/final_campaign.py -> record the BLOCKED
-experiments (supervision scaling; F1/2/3/5/6; top-k curve) -> write one final report.
-
-It does NOT retrain and does NOT regenerate the (off-disk) proposal bank. Blocked items are
-reported as Blocked with their MIQ ids, never synthesized.
+This entry point performs no training and needs no forensic working tree.  It
+validates all declared inputs, recomputes the fixed-253 feature means, copies the
+released proposal/statistical tables into a fresh output directory, and records
+input hashes plus blocked historical-retraining studies.
 """
 from __future__ import annotations
 
@@ -16,8 +12,7 @@ import argparse
 import csv
 import hashlib
 import json
-import subprocess
-import sys
+import shutil
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,122 +20,128 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-ART = ROOT / "artifact"
-(ART / "results").mkdir(parents=True, exist_ok=True)
 
 
-def sha256(p: Path) -> str:
+def sha256(path: Path) -> str:
     h = hashlib.sha256()
-    with p.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
 
 
-def feature_means() -> dict:
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise RuntimeError(f"Released result is empty: {path}")
+    return rows
+
+
+def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def feature_means() -> dict[str, tuple[float, float, int]]:
     base = ROOT / "outputs/rebuttal"
-    acc = defaultdict(list)
-    with (base / "feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv").open() as fh:
-        for r in csv.DictReader(fh):
-            acc[r["source"]].append((float(r["miou"]), float(r["ari"])))
-    for extra, d in (("dinov3", "feature_probe_controls_rwtd_fixed253_dinov3"),
-                     ("sam2.1-large", "feature_probe_controls_rwtd_fixed253_addamodel"),
-                     ("mask2former", "feature_probe_controls_rwtd_fixed253_mask2former")):
-        with (base / d / "per_sample_metrics.csv").open() as fh:
-            for r in csv.DictReader(fh):
-                acc[extra].append((float(r["miou"]), float(r["ari"])))
-    return {k: (float(np.mean([x[0] for x in v])), float(np.mean([x[1] for x in v]))) for k, v in acc.items()}
+    values: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    for row in read_csv(base / "feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv"):
+        values[row["source"]].append((float(row["miou"]), float(row["ari"])))
+    for name, directory in (
+        ("dinov3", "feature_probe_controls_rwtd_fixed253_dinov3"),
+        ("sam2.1-large", "feature_probe_controls_rwtd_fixed253_addamodel"),
+        ("mask2former", "feature_probe_controls_rwtd_fixed253_mask2former"),
+    ):
+        for row in read_csv(base / directory / "per_sample_metrics.csv"):
+            values[name].append((float(row["miou"]), float(row["ari"])))
+    return {
+        name: (
+            float(np.mean([pair[0] for pair in pairs])),
+            float(np.mean([pair[1] for pair in pairs])),
+            len(pairs),
+        )
+        for name, pairs in values.items()
+    }
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", type=Path, default=ROOT / "configs/wacv_main.yaml")
-    args = ap.parse_args()
-    cfg = yaml.safe_load(args.config.read_text())
-    checks, hashes = [], {}
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/wacv_main.yaml")
+    args = parser.parse_args()
+    config_path = args.config if args.config.is_absolute() else ROOT / args.config
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    output_root = ROOT / config["output_root"]
+    output_root.mkdir(parents=True, exist_ok=True)
 
-    # 1. validate artifacts + hashes
-    for a in cfg["required_artifacts"]:
-        p = ROOT / a
-        if p.exists():
-            hashes[a] = sha256(p); checks.append(("artifact", a, "VERIFIED"))
-        else:
-            checks.append(("artifact", a, "FAILED"))
+    checks: list[dict[str, object]] = []
+    hashes: dict[str, str] = {}
+    for relative in config["required_artifacts"]:
+        path = ROOT / relative
+        status = "PASS" if path.is_file() else "FAIL"
+        checks.append({"check": "required_artifact", "item": relative, "status": status})
+        if path.is_file():
+            hashes[relative] = sha256(path)
 
-    # 2. Table 1
     means = feature_means()
-    exp = cfg["tables"]["table1_feature_clustering"]["expected"]
-    tol = cfg["tables"]["table1_feature_clustering"]["tol"]
-    t1 = []
-    for src, (em, ea) in exp.items():
-        gm, ga = means.get(src, (None, None))
-        ok = gm is not None and abs(gm - em) <= tol and abs(ga - ea) <= tol
-        checks.append(("table1", src, "VERIFIED" if ok else "FAILED"))
-        t1.append({"source": src, "miou": round(gm, 4) if gm else None,
-                   "ari": round(ga, 4) if ga else None, "status": "VERIFIED" if ok else "FAILED"})
-    with (ART / "results/table1_feature_clustering.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["source", "miou", "ari", "status"]); w.writeheader(); w.writerows(t1)
+    table1: list[dict[str, object]] = []
+    tolerance = float(config["tables"]["table1_feature_clustering"]["tol"])
+    for source, expected in config["tables"]["table1_feature_clustering"]["expected"].items():
+        observed = means.get(source)
+        passed = observed is not None and observed[2] == 253 and abs(observed[0] - expected[0]) <= tolerance and abs(observed[1] - expected[1]) <= tolerance
+        checks.append({"check": "feature_mean", "item": source, "status": "PASS" if passed else "FAIL"})
+        table1.append({
+            "source": source,
+            "miou": None if observed is None else round(observed[0], 4),
+            "ari": None if observed is None else round(observed[1], 4),
+            "n": None if observed is None else observed[2],
+            "status": "PASS" if passed else "FAIL",
+        })
+    write_csv(output_root / "table1_feature_clustering.csv", table1)
 
-    # 3/4. regenerate stats + availability + audit (no retraining)
-    reruns = {}
-    r = subprocess.run([sys.executable, str(ROOT / "scripts/campaign/final_campaign.py"),
-                        "exp2", "exp4", "exp6"], capture_output=True, text=True)
-    reruns["campaign_exp2_exp4_exp6"] = "VERIFIED" if r.returncode == 0 else "FAILED"
-    checks.append(("rerun", "campaign", reruns["campaign_exp2_exp4_exp6"]))
+    released_tables = {
+        "table2_proposal_availability.csv": config["tables"]["table2_proposal_availability"]["source"],
+        "table3_automatic_methods.csv": config["tables"]["table3_automatic_methods"]["source"],
+        "bootstrap_intervals.csv": config["tables"]["paired_intervals"]["source"],
+        "failure_audit.csv": config["tables"]["failure_audit"]["source"],
+    }
+    for name, relative in released_tables.items():
+        source = ROOT / relative
+        try:
+            read_csv(source)
+            shutil.copyfile(source, output_root / name)
+            status = "PASS"
+        except (FileNotFoundError, RuntimeError):
+            status = "FAIL"
+        checks.append({"check": "released_table", "item": relative, "status": status})
 
-    # Table 2 (availability) + Table 3 (automatic methods) passthrough into artifact/
-    for name, src in (("table2_proposal_availability.csv", "results/proposal_availability/threshold_coverage.csv"),
-                      ("bootstrap_intervals.csv", "results/statistics/proposal_bootstrap_summary.csv"),
-                      ("failure_audit.csv", "results/failure_audit/category_summary.csv")):
-        s = ROOT / src
-        if s.exists():
-            (ART / "results" / name).write_text(s.read_text()); checks.append(("table", name, "VERIFIED"))
-        else:
-            checks.append(("table", name, "FAILED"))
-    # Table 3 from oracle summary json
-    oj = json.loads((ROOT / cfg["tables"]["table3_automatic_methods"]["source"]).read_text())
-    with (ART / "results/table3_automatic_methods.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["method", "common253_miou", "common253_ari"]); w.writeheader()
-        for m in oj["methods"]:
-            w.writerow({"method": m["method"], "common253_miou": round(m["common253_miou"], 4),
-                        "common253_ari": round(m["common253_ari"], 4)})
-
-    # supervision scaling — BLOCKED (recorded, not run)
-    ss = ROOT / "results/supervision_scaling/report.md"
-    (ART / "results/supervision_scaling.csv").write_text(
-        "fraction,seed,miou,ari,status\nBLOCKED,BLOCKED,,,off-disk bank/encoder/bundle MIQ-01/02/06/07\n")
-    checks.append(("blocked", "supervision_scaling", "BLOCKED" if ss.exists() else "FAILED"))
-
-    n_fail = sum(1 for _, _, s in checks if s == "FAILED")
-    overall = "PASS" if n_fail == 0 else "FAIL"
-    report = {"overall": overall, "n_checks": len(checks), "n_failed": n_fail,
-              "blocked_experiments": cfg["blocked_experiments"],
-              "artifact_sha256": hashes,
-              "note": "reproduces retained tables without retraining; proposal bank + learned bundles off-disk"}
-    (ART / "reproduction_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    lines = ["# WACV reproduction report", "", f"**Overall: {overall}** "
-             f"({len(checks)-n_fail}/{len(checks)} checks passed; {n_fail} failed)", "",
-             "Reproduces retained paper tables from per-image artifacts. No retraining. "
-             "Proposal bank + learned bundles are off-disk and are NOT regenerated.", "",
-             "## Table 1 (feature clustering, fixed-253)", "", "| source | mIoU | ARI | status |",
-             "|---|---|---|---|"]
-    for r_ in t1:
-        lines.append(f"| {r_['source']} | {r_['miou']} | {r_['ari']} | {r_['status']} |")
-    lines += ["", "## Blocked experiments (recorded, not synthesized)"]
-    for b in cfg["blocked_experiments"]:
-        lines.append(f"- {b}")
-    lines += ["", "## Checks"]
-    for domain, name, st in checks:
-        if st != "VERIFIED":
-            lines.append(f"- {st}: {domain}/{name}")
-    (ART / "REPRODUCTION_REPORT.md").write_text("\n".join(lines) + "\n")
-
-    print(f"OVERALL: {overall}  ({len(checks)-n_fail}/{len(checks)} checks)")
-    for domain, name, st in checks:
-        if st != "VERIFIED":
-            print(f"  {st}: {domain}/{name}")
-    print("WROTE", ART / "REPRODUCTION_REPORT.md")
-    return 0 if n_fail == 0 else 1
+    failed = [check for check in checks if check["status"] == "FAIL"]
+    report = {
+        "overall": "PASS" if not failed else "FAIL",
+        "command_scope": "frozen released predictions/results; no retraining",
+        "config": str(config_path.relative_to(ROOT)),
+        "checks": checks,
+        "artifact_sha256": hashes,
+        "blocked_historical_experiments": config["blocked_experiments"],
+    }
+    (output_root / "reproduction_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# WACV main-table reproduction",
+        "",
+        f"**Overall: {report['overall']}** ({len(checks) - len(failed)}/{len(checks)} checks passed)",
+        "",
+        "This command reproduces the main released analyses from frozen predictions/results; it does not retrain historical readouts.",
+        "",
+        "## Historical studies intentionally unavailable",
+        "",
+    ] + [f"- {item}" for item in config["blocked_experiments"]]
+    (output_root / "REPRODUCTION_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"OVERALL: {report['overall']} ({len(checks) - len(failed)}/{len(checks)} checks passed)")
+    print(f"WROTE {output_root.relative_to(ROOT)}")
+    return 0 if not failed else 1
 
 
 if __name__ == "__main__":

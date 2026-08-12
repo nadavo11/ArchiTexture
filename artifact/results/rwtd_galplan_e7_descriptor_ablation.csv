@@ -1,0 +1,7 @@
+dataset,subset,route,descriptor_mode,miou,ari,bundle_status,evidence_role
+RWTD,common-253,stageA,handcrafted,0.4468929572150741,0.655577135556413,cached,retained_exact_result
+RWTD,common-253,stageA,ptd_convnext,0.44862863942179493,0.6505462961874879,trained,retained_exact_result
+RWTD,common-253,stageA,hybrid_ptd,0.4557919994314633,0.6812081078590664,reused,retained_exact_result
+RWTD,full-256,stageA,handcrafted,0.44544875652648824,0.6533140365269803,cached,retained_exact_result
+RWTD,full-256,stageA,ptd_convnext,0.44717342379143704,0.648376397709911,trained,retained_exact_result
+RWTD,full-256,stageA,hybrid_ptd,0.45426016312202716,0.6786438598939043,reused,retained_exact_result

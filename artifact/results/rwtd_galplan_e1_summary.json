@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "population": {
+    "name": "RWTD fixed matched-253",
+    "n": 253,
+    "membership_source": "/home/nada/PycharmProjects/ArchiTexture-gal-plan-closure/outputs/rebuttal/feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv"
+  },
+  "evaluator": "Family A partition-invariant per-image mIoU/ARI",
+  "bank_validation": {
+    "manifest": "/home/nada/VScode/ArchiTexture/release-packaging-assets/extracted/gal_deployed_binary_handoff/proposal_bank/PROPOSAL_BANK_MANIFEST.tsv",
+    "content_manifest_sha256": "bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c",
+    "entry_count": 9740,
+    "image_count": 256,
+    "rank_semantics": "immutable non-increasing mask area; ties retain bank-builder source/name order",
+    "rank_validation": "PASS for 256/256 images"
+  },
+  "top_k_definition": "best single proposal among the first k proposals in immutable area rank; no unions",
+  "top_k": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "connected_component_definition": "fixed pre-existing MergeConfig(adjacency_dilation=3, merge_threshold=0.50, w_texture=0.65, w_boundary=0.30, w_hetero=0.20)",
+  "upper_bound_definition": "GT-selected maximum over single proposals, fixed-merge components, and area-rank prefix unions at k={1,3,5,10}; a prescribed finite-family ceiling, not an arbitrary-subset or pixelwise oracle",
+  "e1_summary": [
+    {
+      "method": "best_single_proposal",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.8898714006567003,
+      "mean_ari": 0.8101352723691421,
+      "fraction_miou_ge_0.5": 0.9604743083003953,
+      "fraction_miou_ge_0.7": 0.9090909090909091,
+      "fraction_miou_ge_0.9": 0.7035573122529645
+    },
+    {
+      "method": "connected_component_merge_oracle",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.687129815180796,
+      "mean_ari": 0.2562563024186723,
+      "fraction_miou_ge_0.5": 0.8972332015810277,
+      "fraction_miou_ge_0.7": 0.42292490118577075,
+      "fraction_miou_ge_0.9": 0.20948616600790515
+    },
+    {
+      "method": "prescribed_finite_family_upper",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.9197007743043142,
+      "mean_ari": 0.841610429486354,
+      "fraction_miou_ge_0.5": 0.9920948616600791,
+      "fraction_miou_ge_0.7": 0.9683794466403162,
+      "fraction_miou_ge_0.9": 0.782608695652174
+    },
+    {
+      "method": "rank_top_k_best_proposal",
+      "k": "1",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.7559321198325667,
+      "mean_ari": 0.4987758229803652,
+      "fraction_miou_ge_0.5": 0.8458498023715415,
+      "fraction_miou_ge_0.7": 0.6363636363636364,
+      "fraction_miou_ge_0.9": 0.35177865612648224
+    },
+    {
+      "method": "rank_top_k_best_proposal",
+      "k": "3",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.8398647167048149,
+      "mean_ari": 0.6775833001655555,
+      "fraction_miou_ge_0.5": 0.9288537549407114,
+      "fraction_miou_ge_0.7": 0.8142292490118577,
+      "fraction_miou_ge_0.9": 0.5375494071146245
+    },
+    {
+      "method": "rank_top_k_best_proposal",
+      "k": "5",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.8716396624263723,
+      "mean_ari": 0.7417155614962778,
+      "fraction_miou_ge_0.5": 0.9525691699604744,
+      "fraction_miou_ge_0.7": 0.8735177865612648,
+      "fraction_miou_ge_0.9": 0.6205533596837944
+    },
+    {
+      "method": "rank_top_k_best_proposal",
+      "k": "10",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.8795672452768216,
+      "mean_ari": 0.7641990038295798,
+      "fraction_miou_ge_0.5": 0.9565217391304348,
+      "fraction_miou_ge_0.7": 0.8853754940711462,
+      "fraction_miou_ge_0.9": 0.6442687747035574
+    }
+  ],
+  "e2_no_learning_summary": [
+    {
+      "method": "largest_mask_coverage",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.7559321198325667,
+      "mean_ari": 0.4987758229803652,
+      "fraction_miou_ge_0.5": 0.8458498023715415,
+      "fraction_miou_ge_0.7": 0.6363636363636364,
+      "fraction_miou_ge_0.9": 0.35177865612648224
+    },
+    {
+      "method": "medoid_proposal",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.7406221698431157,
+      "mean_ari": 0.523726621666588,
+      "fraction_miou_ge_0.5": 0.8379446640316206,
+      "fraction_miou_ge_0.7": 0.6363636363636364,
+      "fraction_miou_ge_0.9": 0.2924901185770751
+    },
+    {
+      "method": "texture_homogeneity",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.8045070223359725,
+      "mean_ari": 0.7002784502883445,
+      "fraction_miou_ge_0.5": 0.8695652173913043,
+      "fraction_miou_ge_0.7": 0.758893280632411,
+      "fraction_miou_ge_0.9": 0.541501976284585
+    },
+    {
+      "method": "spectral_grouping",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.779369447884058,
+      "mean_ari": 0.5926831036706616,
+      "fraction_miou_ge_0.5": 0.9169960474308301,
+      "fraction_miou_ge_0.7": 0.7035573122529645,
+      "fraction_miou_ge_0.9": 0.3201581027667984
+    },
+    {
+      "method": "agglomerative_grouping",
+      "k": "",
+      "population": "RWTD fixed matched-253",
+      "evaluator": "Family A partition-invariant per-image",
+      "n": 253,
+      "mean_miou": 0.7804420535117317,
+      "mean_ari": 0.5867008169777796,
+      "fraction_miou_ge_0.5": 0.8893280632411067,
+      "fraction_miou_ge_0.7": 0.7193675889328063,
+      "fraction_miou_ge_0.9": 0.3557312252964427
+    }
+  ],
+  "no_rwtd_label_tuning": true
+}
