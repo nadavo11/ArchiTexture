@@ -2,7 +2,7 @@
 \label{sec:related}
 
 \paragraph{Texture segmentation and texture--shape behavior.}
-Texture segmentation separates regions by repeated local appearance rather than semantic category. Classical descriptors and deep texture representations capture color, frequency, and orderless statistics~\cite{cimpoi2014dtd,bell2015minc,cimpoi2016deepfilterbanks,andrearczyk2017texturefcn,liu2019bowtocnn}. RWTD provides natural images with texture-defined partitions~\cite{mikes2022texturebenchmark}; STLD provides controlled synthetic texture boundaries~\cite{khan2015stld,khan2017c2f,khan2018learnedstld}.
+Texture segmentation has long modeled region identity through local appearance, frequency, and orderless statistics, using classical descriptors and deep texture representations~\cite{cimpoi2014dtd,bell2015minc,cimpoi2016deepfilterbanks,andrearczyk2017texturefcn,liu2019bowtocnn}. RWTD provides natural images with texture-defined partitions~\cite{mikes2022texturebenchmark}; STLD provides controlled synthetic texture boundaries~\cite{khan2015stld,khan2017c2f,khan2018learnedstld}.
 
 \paragraph{Texture-aware adaptation.}
 SAM and SAM2 provide promptable segmentation and automatic mask generation~\cite{kirillov2023sam,ravi2024sam2}. Prior work adapts prompts, decoders, or model parameters for downstream segmentation~\cite{ke2023hqsam,zhang2023persam,li2024asam,shaharabany2023autosam}. TextureSAM specifically changes the segmentation model to improve texture segmentation~\cite{cohen2025texturesam,cohen2026texturesam}. Our question precedes adaptation: which texture partition is accessible in frozen spatial features, which masks exist in a frozen proposal bank, and where does an automatic decision fail?

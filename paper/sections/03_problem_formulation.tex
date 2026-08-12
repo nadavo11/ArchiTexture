@@ -1,18 +1,22 @@
 \section{Binary Texture Partitioning and Evaluation}
 \label{sec:task}
 
-For image \(x\), the target is an unordered pair \(Y=\{Y_0,Y_1\}\) of disjoint masks whose union covers the image. The prediction \(\widehat{Y}=\{\widehat{Y}_0,\widehat{Y}_1\}\) is scored under both assignments of its two label names to the two target regions. We retain the assignment with higher mean intersection-over-union (mIoU), using ARI only to break an exact mIoU tie. ARI is itself invariant to label permutation. Dataset scores are arithmetic means of per-image mIoU and ARI; mIoU is primary and ARI is secondary.
+In the primary RWTD task, each image is partitioned into two texture-defined regions whose numeric labels have no semantic foreground/background meaning. For image \(x\), the target is an unordered pair \(Y=\{Y_0,Y_1\}\) of disjoint masks whose union covers the image. The prediction \(\widehat{Y}=\{\widehat{Y}_0,\widehat{Y}_1\}\) is scored under both assignments of its two label names to the two target regions. We retain the assignment with higher mean intersection-over-union (mIoU), using ARI only to break an exact mIoU tie. ARI is itself invariant to label permutation. Dataset scores are arithmetic means of per-image mIoU and ARI; mIoU is primary and ARI is secondary.
+
+Ground truth has a different role at each diagnostic level. Frozen-feature clustering uses it only after clustering to match label names and compute metrics. Proposal-availability tests intentionally use it only after frozen proposals are generated to select the best existing candidate. Automatic proposal methods use no RWTD ground truth during prediction; their learned components are supervised on generated partitions.
 
 We label two non-interchangeable RWTD evaluator families. Family A is the preceding partition-invariant per-image evaluator and is used for frozen-feature clustering, E1 availability, E2 no-learning controls, the full-256 deployed score, paired statistics, and the failure audit. Family B is the official no-aggregation evaluator, which averages region-level overlap and Rand scores; Table~\ref{tab:automatic_proposals_rwtd} uses it for the matched 253-image cross-method comparison. Values from the two families are never compared directly.
 
 RWTD is the primary natural-image benchmark. The recovered deployed proposal pipeline covers all 256 images. Matched official-evaluator comparisons use the fixed subset of 253 images for which every compared system output is available; the released manifest lists those identifiers. We refer to it below as the RWTD evaluation set.
 
-Ground truth has a different role in each experiment. Frozen-feature clustering uses it only after clustering to match label names and compute metrics. Proposal-availability tests intentionally use it after frozen proposals are generated to select the best existing candidate. Automatic proposal methods use no RWTD ground truth during prediction; their learned components are supervised on generated partitions.
-
 \begin{center}
 \fbox{\begin{minipage}{0.94\linewidth}
 \small
 \textbf{Evaluation overview.}
-RWTD is the primary natural-image benchmark. Frozen-feature clustering is the primary diagnostic. Ground-truth-aided proposal tests measure mask availability, while automatic proposal methods measure selection and grouping. STLD is a separate synthetic boundary experiment. ControlNet and DeTexture are supplementary checks. These analyses share an evaluation decomposition, not one unchanged trained method.
+RWTD is the primary natural-image benchmark.
+\textbf{Level 1---representation:} frozen-feature clustering is the primary diagnostic and asks whether the target partition is accessible before mask generation.
+\textbf{Level 2---proposals:} GT-aided availability tests ask whether suitable frozen proposals exist; automatic proposal methods separately test whether they can be selected or assembled without RWTD ground truth at prediction.
+STLD is a controlled secondary experiment; ControlNet and DeTexture are supplementary.
+The analyses form a complementary diagnostic decomposition, not a single unchanged segmentation system.
 \end{minipage}}
 \end{center}
