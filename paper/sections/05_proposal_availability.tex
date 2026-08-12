@@ -1,0 +1,17 @@
+\section{Are Suitable Masks Available?}
+\label{sec:proposal_tests}
+
+The checksum-registered deployed bank contains 9,740 frozen dense prompt masks for all 256 RWTD images (mean 38.05 per image). It is the same immutable bank consumed by the automatic analyses in Section~\ref{sec:automatic_proposals}. We report availability on the matched 253-image population used for controlled comparison.
+
+\paragraph{Primary availability diagnostic.}
+\textbf{Ranked and best-single tests selected using ground truth} ask whether the frozen generator already produced one mask that closely matches a target region. After proposal generation, the evaluator converts proposals to binary masks, removes small and pixel-identical masks, and scores every remaining proposal with its complement as the second region. Proposals have an immutable non-increasing-area rank. ``Top-\(k\)'' is the best single proposal among the first \(k\) ranked proposals; it does not union them. ``Best single'' searches every retained singleton. In both cases, ground truth is read only after proposal construction and ranking are fixed, and it selects by partition-invariant mIoU, with ARI breaking an exact tie and bank order breaking a remaining tie.
+
+\paragraph{Complementary availability diagnostic.}
+\textbf{Best prescribed finite-family candidate selected using ground truth} asks whether the fixed diagnostic family contains a still better partition. The family comprises every retained singleton, connected components from a fixed merge rule (adjacency dilation 3, merge threshold 0.50, and texture/boundary/heterogeneity weights 0.65/0.30/0.20), and area-rank prefix unions for \(k\in\{1,3,5,10\}\). It is a predeclared finite family, not an arbitrary subset or pixelwise oracle. Ground truth selects the best candidate only after the family is frozen.
+
+Ground truth is deliberately used only after frozen proposals have been generated. These tests measure candidate availability, not automatic prediction.
+
+\input{tables/proposal_results}
+
+\paragraph{Interpretation.}
+The monotone progression from the top-ranked proposal through top-\(k\), best single, and the prescribed finite family localizes the available headroom. Most of the gain is already present in a well-chosen singleton: best single reaches \(0.8899\) mIoU, while the finite-family ceiling reaches \(0.9197\). These are family-A, ground-truth-aided diagnostic ceilings, not deployable predictions. Figure~\ref{fig:e1_coverage} shows the same progression across overlap thresholds.

@@ -1,23 +1,21 @@
 \begin{table*}[t]
+\caption{\textbf{E1 ground-truth-aided proposal-availability decomposition on matched-253 RWTD.} Scores use the partition-invariant per-image evaluator (family A) over the exact 9,740-mask deployed bank. Top-\(k\) chooses the best singleton among the first \(k\) proposals in fixed non-increasing-area order; the prescribed finite family is defined in the text. Coverage columns are percentages of images meeting each mIoU threshold. These are diagnostic ceilings, not automatic predictions.}
+\label{tab:proposal_tests_rwtd}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{0.98}
-\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}p{0.28\textwidth}Xcc@{}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Benchmark & Evaluator / subset & Method & mIoU & ARI \\
+Fixed candidate family & mIoU & ARI & \(\geq0.50\) & \(\geq0.70\) & \(\geq0.90\) \\
 \midrule
-RWTD & official invariant, full-256 & SAM2.1-small original rerun~\cite{ravi2024sam2} & 0.1615 & 0.2183 \\
-RWTD & official invariant, full-256 & \sys{} final & 0.4611 & 0.6966 \\
-RWTD & official invariant, common-253 & TextureSAM public checkpoint rerun~\cite{texturesamrepo2026} & 0.4684 & 0.6163 \\
-RWTD & official invariant, common-253 & \sys{} final & 0.4645 & 0.7013 \\
-\midrule
-STLD & direct foreground, all-200 & SAM2.1-small original rerun~\cite{ravi2024sam2} & 0.3686 & 0.5269 \\
-STLD & direct foreground, all-200 & \sys{} final & 0.6705 & 0.7249 \\
-STLD & direct foreground, common-182 & TextureSAM public checkpoint rerun~\cite{texturesamrepo2026} & 0.5140 & 0.7526 \\
-STLD & direct foreground, common-182 & \sys{} final & 0.7195 & 0.7791 \\
+Top-1 ranked singleton & 0.7559 & 0.4988 & 84.58\% & 63.64\% & 35.18\% \\
+Top-3 ranked singletons & 0.8399 & 0.6776 & 92.89\% & 81.42\% & 53.75\% \\
+Top-5 ranked singletons & 0.8716 & 0.7417 & 95.26\% & 87.35\% & 62.06\% \\
+Top-10 ranked singletons & 0.8796 & 0.7642 & 95.65\% & 88.54\% & 64.43\% \\
+Best singleton in full bank & 0.8899 & 0.8101 & 96.05\% & 90.91\% & 70.36\% \\
+Fixed connected-merge family & 0.6871 & 0.2563 & 89.72\% & 42.29\% & 20.95\% \\
+Best prescribed finite-family candidate & \textbf{0.9197} & \textbf{0.8416} & \textbf{99.21\%} & \textbf{96.84\%} & \textbf{78.26\%} \\
 \bottomrule
-\end{tabularx}
-\caption{Main matched comparisons. Each block fixes the evaluator and subset convention before comparing methods. Supporting bridge and CAID routes are reported separately in the appendix so that the headline table remains protocol-matched.}
-\label{tab:proposal_results}
+\end{tabular}
 \end{table*}

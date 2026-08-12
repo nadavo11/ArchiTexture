@@ -1,4 +1,20 @@
-\section{Reproducibility Note}
-\label{sec:repro}
+\section{Supplementary ControlNet and DeTexture Analyses}
+\label{sec:supplementary}
 
-Every headline number is traceable to a rerun or a named artifact in \texttt{EXPERIMENT\_LEDGER.md} and \texttt{UPDATED\_SOURCES\_USED.md}. RWTD remains evaluation-only throughout the paper: no main claim depends on RWTD-label training or hyperparameter search. The manuscript workspace is self-contained, so paper compilation does not depend on older manuscript trees or external figure paths.
+\paragraph{ControlNet---synthetic transition-realism check.}
+This supplementary experiment tests generated images with smoother, more natural-looking transitions than hard stitched textures. Grouping and ranking without the RWTD repair stage reaches \(0.6803/0.6039\) mIoU/ARI on 1,742 generated images. Generated sides provide the evaluation labels. The result is supporting evidence for this synthetic setting only.
+
+\paragraph{DeTexture---multi-region check with known \(K\).}
+The clustering procedure receives the ground-truth number of regions, so this is not automatic segmentation. The retained quantitative artifact uses \(K=2\), not a multi-region setting, and does not emit NMI. We therefore retain only a qualitative known-\(K\) illustration and make no quantitative multi-region claim.
+
+\paragraph{Released analysis and deployed-inference reproduction.}
+From the artifact root,
+\begin{center}
+\texttt{python reproduce\_main.py \mbox{-}\mbox{-}config configs/wacv\_main.yaml}
+\end{center}
+passes all 21 checks and regenerates the feature, proposal-availability, automatic-method, statistical, and failure-audit tables from frozen outputs. The separate entry point
+\begin{center}
+\texttt{python reproduce\_deployed\_rwtd.py}\
+\texttt{\mbox{-}\mbox{-}config configs/deployed\_rwtd.yaml}
+\end{center}
+validates the recovered asset hashes and independently executes the deployed proposal pipeline. Neither command retrains the historical learners.

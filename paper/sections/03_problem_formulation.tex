@@ -1,30 +1,18 @@
-\section{Problem Formulation}
-\label{sec:problem}
+\section{Binary Texture Partitioning and Evaluation}
+\label{sec:task}
 
-Let a frozen SAM-style segmenter expose two kinds of evidence for an image $x$: a multiscale feature representation $\phi(x)$ and a proposal bank $\mathcal{P}(x)=\{m_i\}_{i=1}^{N_x}$. The downstream target is a binary texture partition $Y \in \{0,1\}^{H\times W}$. Depending on the benchmark, the foreground side may be canonical (STLD) or label-symmetric (RWTD and the appendix routes), but the output is always one binary partition.
+For image \(x\), the target is an unordered pair \(Y=\{Y_0,Y_1\}\) of disjoint masks whose union covers the image. The prediction \(\widehat{Y}=\{\widehat{Y}_0,\widehat{Y}_1\}\) is scored under both assignments of its two label names to the two target regions. We retain the assignment with higher mean intersection-over-union (mIoU), using ARI only to break an exact mIoU tie. ARI is itself invariant to label permutation. Dataset scores are arithmetic means of per-image mIoU and ARI; mIoU is primary and ARI is secondary.
 
-We define \emph{recoverability} as the performance of a readout that must keep the underlying segmenter frozen. The readout may inspect $\phi(x)$, $\mathcal{P}(x)$, or both, but it may not retrain the backbone or alter the proposal generator. This yields two loci:
-\begin{align}
-\hat{Y}_{\mathrm{feat}} &= R_{\mathrm{feat}}(\phi(x)), \\
-\hat{Y}_{\mathrm{prop}} &= R_{\mathrm{prop}}(x, \mathcal{P}(x)).
-\end{align}
-The first readout asks whether texture structure is already latent in frozen features. The second asks whether fragmented proposal evidence can be assembled into a coherent task partition.
+We label two non-interchangeable RWTD evaluator families. Family A is the preceding partition-invariant per-image evaluator and is used for frozen-feature clustering, E1 availability, E2 no-learning controls, the full-256 deployed score, paired statistics, and the failure audit. Family B is the official no-aggregation evaluator, which averages region-level overlap and Rand scores; Table~\ref{tab:automatic_proposals_rwtd} uses it for the matched 253-image cross-method comparison. Values from the two families are never compared directly.
 
-For the proposal route, the frozen bank is first encoded proposal-wise as $d_i = E(x, m_i)$. A learned pair model scores potentially adjacent proposals,
-\begin{align}
-s(i,j) = f_{\mathrm{pair}}(\psi(d_i, d_j, m_i, m_j)),
-\end{align}
-and connected components induced by scores above a threshold $\tau$ define candidate merged regions $\mathcal{C}(x)$. A learned component scorer then ranks those candidates,
-\begin{align}
-q(C) = f_{\mathrm{comp}}(g(C; x, \mathcal{P}(x))), \qquad
-C^\star(x) = \arg\max_{C \in \mathcal{C}(x)} q(C).
-\end{align}
-RWTD adds an optional denser rescue bank $\mathcal{P}^{+}(x)$ and a learned switch that decides whether some rescue candidate $R_k \in \mathcal{P}^{+}(x)$ should replace the conservative core $C^\star(x)$.
+RWTD is the primary natural-image benchmark. The recovered deployed proposal pipeline covers all 256 images. Matched official-evaluator comparisons use the fixed subset of 253 images for which every compared system output is available; the released manifest lists those identifiers. We refer to it below as the RWTD evaluation set.
 
-\paragraph{Representation-level recoverability.} The feature route is intentionally lightweight as an engineered system. It clusters coarse frozen \texttt{backbone\_fpn} features, optionally after pooling or flip-averaging, and then scores the resulting binary partition. Its role is diagnostic: if such a simple probe already succeeds at all, then the backbone is not texture-blind. Because the available RWTD feature artifacts use a 227-image public split rather than the official 256-image proposal-route evaluator, this branch is kept secondary throughout.
+Ground truth has a different role in each experiment. Frozen-feature clustering uses it only after clustering to match label names and compute metrics. Proposal-availability tests intentionally use it after frozen proposals are generated to select the best existing candidate. Automatic proposal methods use no RWTD ground truth during prediction; their learned components are supervised on generated partitions.
 
-\paragraph{Proposal-level recoverability.} The proposal route treats the frozen bank as incomplete evidence. The readout must decide which fragments are mutually compatible, which merged component should be trusted as the conservative core, and, on RWTD only, when a denser completion is worth the risk. This is the main operational setting of the paper. If a learned commitment layer can recover a strong final partition from frozen proposals, then texture failure in the frozen system does not imply texture absence in the bank.
-
-\paragraph{Fair comparison.} Recoverability claims are only meaningful when evaluator and subset conventions are fixed within each block. The main paper therefore uses matched comparisons only: RWTD on the official full-256 evaluator and on the common-253 subset shared with the public TextureSAM rerun, and STLD on the all-200 and common-182 direct-foreground views. The feature probe is not mixed into those tables.
-
-\input{tables/route_protocol}
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\small
+\textbf{Evaluation overview.}
+RWTD is the primary natural-image benchmark. Frozen-feature clustering is the primary diagnostic. Ground-truth-aided proposal tests measure mask availability, while automatic proposal methods measure selection and grouping. STLD is a separate synthetic boundary experiment. ControlNet and DeTexture are supplementary checks. These analyses share an evaluation decomposition, not one unchanged trained method.
+\end{minipage}}
+\end{center}

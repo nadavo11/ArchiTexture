@@ -1,9 +1,8 @@
-\documentclass{article}
+\documentclass[10pt,twocolumn,letterpaper]{article}
 
-\usepackage{neurips_2023}
+\usepackage[review,datasets]{wacv}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{amsfonts}
@@ -16,19 +15,44 @@
 \usepackage{siunitx}
 \usepackage{enumitem}
 \usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{svg}
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
 \usepackage[capitalize,noabbrev]{cleveref}
 
-\newcommand{\sys}{\textsc{ArchiTexture}}
-\newcommand{\featroute}{feature-space recovery}
-\newcommand{\proproute}{proposal-space recovery}
-\newcommand{\submissioncodesentence}{Anonymous code and supplementary materials are provided in the supplementary package.}
-\newcommand{\camerareadycodesentence}{Code available in the anonymous supplement package.}
-\newcommand{\codelinksentence}{\camerareadycodesentence}
+\newcommand{\shai}[1]{\textcolor{red}{[SA: #1]}}
+\newcommand{\papertodo}[1]{{\color{red}\textsf{<TODO: #1>}}}
 
-\title{ArchiTexture: Recovering Texture Partitions from Frozen SAM via Proposal-Space Commitment}
-\author{Anonymous Authors}
+\newcommand{\submissioncodesentence}{Anonymous code and supplementary materials are provided in the anonymous artifact package.}
+\newcommand{\camerareadycodesentence}{Code and supplementary materials are provided in the submitted artifact package.}
+\newcommand{\codelinksentence}{\submissioncodesentence}
+\newcommand{\ynabox}{\(\square\) Yes \hspace{1.0em} \(\square\) No \hspace{1.0em} \(\square\) N/A}
+\newcommand{\fieldrow}[2]{\textbf{#1} & #2\\}
+\newcommand{\answerYes}[1][]{\textcolor{blue}{[Yes]#1}}
+\newcommand{\answerNo}[1][]{\textcolor{orange}{[No]#1}}
+\newcommand{\answerNA}[1][]{\textcolor{gray}{[N/A]#1}}
+\newcommand{\checkblock}[3]{%
+  \noindent\textbf{#1. #2}\par
+  #3\par
+  \vspace{0.35em}
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{1.25in}X@{}}
+  Answer & \ynabox \\
+  Justification / evidence & \rule{0pt}{1.20in}\hrulefill \\
+  Paper refs / appendix / URL & \rule{0pt}{0.70in}\hrulefill \\
+  \end{tabularx}
+  \vspace{0.80em}
+}
+
+\title{Locating Texture Evidence in Frozen Segmentation Foundation Models}
+\author{Anonymous WACV 2027 Submission}
+\def\wacvPaperID{*****}
+\def\confName{WACV}
+\def\confYear{2027}
 
 \begin{document}
+\raggedbottom
 
 \maketitle
 
@@ -37,16 +61,22 @@
 \input{sections/02_related_work}
 \input{sections/03_problem_formulation}
 \input{sections/04_feature_space_recovery}
+\input{sections/05_proposal_availability}
 \input{sections/05_proposal_space_recovery}
 \input{sections/06_datasets_and_protocol}
 \input{sections/07_results}
 \input{sections/08_discussion_limitations}
-\input{sections/09_broader_impact_or_repro}
 
+
+\clearpage
 {\small
-\bibliographystyle{plainnat}
+\bibliographystyle{ieeenat_fullname}
 \bibliography{refs}
 }
+
+\clearpage
+\onecolumn
+\input{sections/09_broader_impact_or_repro}
 
 \clearpage
 \appendix

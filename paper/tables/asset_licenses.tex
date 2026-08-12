@@ -1,0 +1,22 @@
+\begin{table}[H]
+\caption{Existing assets and use. Unconfirmed terms are reported as such rather than inferred. External datasets and checkpoints are not redistributed unless explicitly stated.}
+\label{tab:asset_licenses}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}p{0.15\textwidth}p{0.18\textwidth}Xp{0.24\textwidth}@{}}
+\toprule
+Asset & Source & Terms in retained record & Use / redistribution \\
+\midrule
+SAM / SAM2 & \cite{kirillov2023sam,ravi2024sam2} & Apache 2.0 in official repositories & Frozen features/proposals; not redistributed \\
+TextureSAM checkpoint & \cite{texturesamrepo2026} & Separate checkpoint license not confirmed here & Matched comparator; not redistributed \\
+DTD / PTD & \cite{cimpoi2014dtd,hoak2025ptddata} & DTD research use; PTD field not confirmed here & Synthetic supervision/bridge sources; not redistributed \\
+RWTD & \cite{mikes2022texturebenchmark} & Terms not confirmed in manuscript snapshot & Primary evaluation only; not redistributed \\
+STLD lineage & \cite{khan2015stld,khan2017c2f,khan2018learnedstld} & Terms not confirmed in manuscript snapshot & Synthetic stress test; not redistributed \\
+ADE20K & \cite{zhou2018semantic} & Benchmark terms of use apply & Excluded quantitative experiment; not redistributed \\
+ControlNet / SD v1.5 & \cite{zhang2023controlnet,rombach2022ldm} & Apache 2.0 / CreativeML Open RAIL++-M & Supplementary bridge generation; upstream models not redistributed \\
+Transition-tuned ControlNet & Derived anonymous artifact & Upstream terms apply & Research reproduction only if packaged \\
+\bottomrule
+\end{tabularx}
+\end{table}

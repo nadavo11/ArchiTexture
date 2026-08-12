@@ -1,109 +1,247 @@
-\section{Implementation Details and Practicality}
-\label{app:implementation_details}
+\section{Source and Claim Boundaries}
+\label{app:rwtd_sources}
 
-\input{tables/algorithm_box}
-\input{tables/descriptor_ablation}
-\input{tables/practicality}
+The main paper uses reader-facing names. This appendix records the code-facing identifiers and reproduction boundaries that bind those names to frozen outputs.
 
-\paragraph{Why include this appendix section?} The paper's main claim is scientific rather than systems-oriented, but two reviewer questions still matter: whether the gain depends mainly on a particular descriptor stack, and whether the decision layer is practical enough to deploy above a frozen bank. The tables in this section answer those questions directly. The descriptor ablation keeps the decision stack fixed while varying only the proposal descriptor in the descriptor-sensitive Stage-A layer; on RWTD, hybrid descriptors help clearly more than either single family, while STLD is noticeably less sensitive and sometimes slightly favors handcrafted cues on ARI. The practicality table then summarizes the actual bank sizes, rescue scale, and measured runtime profile of the deployed RWTD and STLD routes.
+\begin{table}[H]
+\caption{Source boundary for populated RWTD rows. ``Exact inference reproduced'' means checksum-registered assets regenerate the retained deployed predictions byte-identically.}
+\label{tab:rwtd_source_boundary}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xp{0.18\textwidth}X@{}}
+\toprule
+Visible row or analysis & Output status & Remaining reproduction boundary \\
+\midrule
+All frozen-feature rows & Output verified & Upstream revisions unpinned for the two SAM rows \\
+TextureSAM & Output verified & Paired per-image RWTD file unavailable \\
+Five no-learning proposal baselines & Output verified & Evaluated against the registered deployed bank \\
+Learned one-proposal selector & Exact bundle registered & 16-feature selector class, threshold, and hash verified \\
+Grouping without repair & Exact bundles registered & Compatibility, grouping, and candidate-scoring bundles verified \\
+Grouping with repair & Exact inference reproduced & All 256 final masks reproduced byte-identically \\
+Ground-truth-aided proposal tests & Output verified & Exact 9,740-mask bank and evaluator outputs registered \\
+Operational failure audit & Output verified & Confirmed unchanged by the byte-identical full run \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\section{Feature-Space Diagnostic Evidence}
-\label{app:feature_provenance}
+\section{Frozen-Feature Reproducibility Details}
+\label{app:feature_details}
 
-The feature-space branch remains auxiliary. Its repository-backed artifacts come from the coarse-feature clustering bundles, the parity summaries, and the scale-probe study in the \texttt{research-site} tree. The key caveat is short and fixed throughout this appendix: the RWTD feature probe uses a 227-image public split rather than the official 256-image proposal-route evaluator, so this route is reported only as diagnostic evidence for where texture structure can already live inside frozen features.
+The primary row loads \path{facebook/sam2.1-hiera-small} through
+\texttt{Sam2FrozenPyramidFeatureExtractor}. The implementation accesses \texttt{fpn\_2},
+the same \(256\times64\times64\) array exposed as \texttt{image\_embed}; the upstream
+revision is not pinned. The matched runner is
+\path{scripts/feature_clustering/run_fixed253_feature_controls.py}. It places every
+representation on a \(64\times64\) grid by bilinear interpolation with
+\texttt{align\_corners=False}, applies per-location L2 normalization, and performs the
+deterministic clustering, nearest-neighbor label resize, label matching, and aggregation
+specified in Algorithm~1. Horizontal flips are not used.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures/fig_feature_space_recovery.png}
-    \caption{Archived feature-probe summary from the repository parity bundles. Top: coarse-only and flip-averaged summaries across RWTD, STLD, and CAID. Bottom: representative RWTD holdouts showing that coarse clustering can recover plausible binary partitions while remaining sensitive to positional bias.}
-    \label{fig:feature_summary_app}
-\end{figure*}
+The scale control loads \path{facebook/sam2.1-hiera-large}. DINOv3 uses
+\path{facebook/dinov3-vits16-pretrain-lvd1689m}; the adapter removes the class token and
+configured register tokens before reshaping the patch grid. DINOv2 uses
+\path{facebook/dinov2-small}, and CLIP uses \path{openai/clip-vit-base-patch32}; both
+remove the class token from \texttt{last\_hidden\_state}. Mask2Former uses
+\path{facebook/mask2former-swin-small-coco-instance} and clusters
+\texttt{pixel\_decoder\_last\_hidden\_state}, a \(256\times96\times96\) dense feature map
+resized to \(64\times64\). No segmentation logits are used. The low-level control
+concatenates RGB, Lab, and Gabor responses into 15 channels. The chance control uses
+32-channel Gaussian features at \(64\times64\) with seed 0.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures/fig_feature_gallery.png}
-    \caption{Curated qualitative gallery for coarse frozen-feature clustering. The gallery spans repeated-pattern scenes, gradual texture transitions, shape-versus-texture cases, and synthetic silhouettes. The annulus example in RWTD-101 is representative of the strongest qualitative evidence: even a frozen coarse probe can recover a topologically nontrivial partition without retraining the backbone.}
-    \label{fig:feature_gallery}
-\end{figure*}
+Figure~\ref{fig:analysis_overview} uses a tracked illustrative feature visualization from
+the preceding SAM2-small adapter. It illustrates the extract--resize--normalize--cluster
+sequence but is not the source of Table~\ref{tab:feature_clustering_rwtd}; the table is
+bound to the matched outputs above.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures/fig_feature_scale_diagnostics.png}
-    \caption{Archived scale and gating diagnostics from the feature probe. Left: mean ARI by run. Middle: learned all-scale and coarse-plus-mid gate weights still place most mass on the coarsest level. Right: single-scale readouts show that coarse features dominate, while native fine-grid clustering is the weakest control. These runs are diagnostic only and are not evaluated under the official RWTD proposal-route protocol.}
-    \label{fig:feature_scale_diag}
-\end{figure*}
+\section{Paired Statistical Support}
+\label{app:paired_stats}
 
-\paragraph{Interpretation.} The appendix diagnostics point in one direction. Coarse frozen features already recover much of the binary partition on the repository-backed probe, learned all-scale fusion still prefers the coarsest level, and the finest native grid is the least reliable setting. That is enough for the paper's narrower use of this route: frozen SAM features can contain texture-aware structure, but the feature probe remains a diagnostic instrument rather than a matched main-paper system.
+Feature comparisons pair identical image IDs and use 10,000 bootstrap resamples with seed
+0. Table~\ref{tab:feature_paired_stats} reports SAM 2.1 small minus each control; all mIoU
+and ARI intervals exclude zero. Marginal intervals in Table~\ref{tab:feature_clustering_rwtd}
+come from \path{results/statistics/feature_bootstrap_summary.csv}.
 
-\input{tables/feature_parity}
+\begin{table}[H]
+\caption{Paired differences between SAM 2.1 small and each frozen-feature control.}
+\label{tab:feature_paired_stats}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Control & \(\Delta\) mIoU [95\% CI] & Cohen's \(d_z\) & \(\Delta\) ARI [95\% CI] \\
+\midrule
+DINOv3 & \(0.024\ [0.005,0.043]\) & 0.16 & \(0.047\ [0.015,0.077]\) \\
+SAM 2.1 large & \(0.055\ [0.030,0.081]\) & 0.25 & \(0.085\ [0.044,0.126]\) \\
+Mask2Former & \(0.068\ [0.039,0.098]\) & 0.29 & \(0.099\ [0.055,0.144]\) \\
+DINOv2 & \(0.141\ [0.117,0.165]\) & 0.74 & \(0.258\ [0.218,0.296]\) \\
+CLIP & \(0.183\ [0.159,0.208]\) & 0.94 & \(0.326\ [0.287,0.365]\) \\
+Color and texture & \(0.236\ [0.210,0.261]\) & 1.13 & \(0.406\ [0.365,0.448]\) \\
+Random features & \(0.560\ [0.542,0.577]\) & 3.81 & \(0.810\ [0.779,0.838]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{RWTD Oracle and Failure Details}
-\label{app:rwtd_diag}
+\section{Proposal Implementations, Statistics, and Audit}
+\label{app:proposal_audit}
 
-RWTD is where the recoverability claim is most demanding. The proposal bank is strong, but the deployed decision stack still leaves a large oracle gap. \Cref{fig:rwtd_case_gallery} shows four recurring patterns. First, top-1 proposal scoring can miss cases where conservative component commitment succeeds. Second, rescue can repair an under-covered core. Third, a strong singleton can already exist in the bank even when the deployed stack abstains from it. Fourth, the remaining wrong-partition failures are low-margin commitment mistakes rather than proposal-bank misses.
+The exact deployed bank contains 9,740 masks over all 256 RWTD images (mean 38.05 per
+image) and is loaded with a minimum-area cutoff of 24 pixels. The recovered internal
+aliases have the following roles. The \texttt{v3} bundle contains a 10-feature
+\texttt{HistGradientBoostingClassifier} for pair compatibility and a 10-feature
+\texttt{HistGradientBoostingRegressor} for component scoring. The \texttt{v4},
+\texttt{v6}, and \texttt{v8} bundles contain 16-, 20-, and 26-feature candidate scorers;
+they build on the grouping primitive as alternative members of a core-surrogate ensemble,
+not as a linear sequence. The name \texttt{v9} denotes the supplied Stage-A Swin-B core
+mask root, not another model. Region descriptors combine 60 handcrafted dimensions with
+512-dimensional region and ring-context embeddings for 1,084 dimensions in total.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/fig_rwtd_case_gallery.png}
-    \caption{RWTD case studies across selector, core, final, and oracle views. These examples make the oracle gap concrete: the bank often contains a strong answer, but the deployed stack still needs the right commitment decision to reach it. The rescue layer helps on some under-coverage cases, but low-margin wrong-partition failures remain brittle.}
-    \label{fig:rwtd_case_gallery}
-\end{figure*}
+The acute rescue layer operates on 107-feature core--candidate pairs. Its
+\texttt{LogisticRegression} classifier implements the safe switch, and its
+\texttt{HistGradientBoostingRegressor} ranks predicted gain with an ARI gain weight of
+0.25 and a positive-gain margin of 0.03. If no candidate is classified as safe, the core
+is retained; otherwise the highest-ranked positive candidate is selected. This layer
+switches 21 of 256 images. All estimators were serialized with scikit-learn 1.7.2, and the
+encoder, bundles, proposal bank, core masks, and final predictions are checksum-registered.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.92\textwidth]{figures/fig_ambiguity_commitment_full256.png}
-    \caption{RWTD ambiguity-to-failure diagnostics on the full-256 audit. Wrong-partition cases concentrate in the lowest-margin regime, and top-$k$ recoverability remains high exactly where the final decision layer is most brittle.}
-    \label{fig:ambiguity_commitment}
-\end{figure*}
+The final matched-253 E2 no-learning rows are reproduced from
+\path{artifact/results/rwtd_galplan_e2_no_learning_summary.csv}; no rule was tuned on
+RWTD. The family-B controls in Table~\ref{tab:automatic_proposals_rwtd} and the older
+full-256 paired controls remain distinct registered analyses. Paired proposal statistics use the
+permutation-invariant per-image diagnostic scale, 256 paired images, 10,000 bootstrap
+resamples, and seed 0. They are stored in
+\path{results/statistics/proposal_bootstrap_summary.csv}. This scale is not the headline
+evaluator used in Table~\ref{tab:automatic_proposals_rwtd}.
 
-\paragraph{How to read the oracle gap.} The bank upper bound is not a deployable method: it assumes access to the ground-truth partition when choosing among proposals, merged components, and rescue candidates. Its role is diagnostic. On RWTD, the gap between the deployed system and that bound shows that the frozen bank already contains more usable texture evidence than the current decision layer recovers. The learned single-selector baseline narrows only part of that gap, which is why RWTD still needs structured commitment above fragmented proposals.
+The final E1 availability decomposition instead uses family A on the matched 253-image
+population. Its top-\(k\) rows choose the best \emph{single} proposal within the first
+\(k\) entries of the immutable non-increasing-area ranking. The connected-merge row fixes
+adjacency dilation to 3, merge threshold to 0.50, and texture/boundary/heterogeneity
+weights to 0.65/0.30/0.20. The finite-family ceiling maximizes only over all singletons,
+those fixed connected components, and area-rank prefix unions at
+\(k\in\{1,3,5,10\}\); it is neither arbitrary subset search nor a pixelwise oracle.
+Ground truth is consulted only after proposal construction and ranking are fixed.
 
-\input{tables/rwtd_audit}
+E8 holds the recovered consolidation weights and thresholds fixed and changes only the
+frozen proposal source. Table~\ref{tab:proposal_swap} supports the narrow conclusion that
+the recovered readout remains useful under this tested source swap; it does not establish
+robustness to arbitrary backbones.
+
 \input{tables/proposal_swap}
-\input{tables/bootstrap_support}
-\input{tables/compact_repro}
 
-\section{STLD Supporting Oracle Analysis}
-\label{app:stld_support}
-
-STLD plays a different supporting role. The oracle analysis still shows extra headroom in the bank, but the learned top-1 selector is already close to the full system on the common-182 subset. In practice, many STLD images contain a coherent singleton answer, so the main remaining gain is modest coherence cleanup rather than large-scale fragment commitment.
-
-\input{tables/stld_selector_contrast}
-
-\begin{figure*}[t]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig_stld_case_gallery.png}
-    \caption{Representative STLD cases. Most examples already have a coherent singleton proposal, so the learned selector, final deployment, and single-proposal oracle are nearly indistinguishable. The last row shows a useful counterexample where the selector slightly outruns the final decision.}
-    \label{fig:stld_case_gallery}
-\end{figure*}
+    \includegraphics[width=0.78\textwidth]{figures/rwtd_galplan_e1_coverage.pdf}
+    \caption{\textbf{E1 proposal-availability coverage on matched-253 RWTD (family A).}
+    Each curve reports the fraction of images meeting an mIoU threshold for a fixed
+    candidate family. These are ground-truth-aided diagnostics, not automatic methods.}
+    \label{fig:e1_coverage}
+\end{figure}
 
-\input{tables/stld_oracles}
+\begin{table}[H]
+\caption{Central paired proposal comparisons on the per-image diagnostic scale.}
+\label{tab:proposal_paired_stats}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}XXcc@{}}
+\toprule
+Method \(A\) & Method \(B\) & \(\Delta\) mIoU [95\% CI] & \(\Delta\) ARI [95\% CI] \\
+\midrule
+Grouping with repair & Grouping without repair & \(0.0184\ [0.0022,0.0371]\) & \(0.0212\ [0.0020,0.0427]\) \\
+Grouping with repair & Simple single-proposal rule & \(0.0278\ [-0.0153,0.0696]\) & \(0.1638\ [0.1059,0.2211]\) \\
+Grouping with repair & Agglomerative bipartition & \(-0.0169\ [-0.0593,0.0249]\) & \(0.0907\ [0.0345,0.1470]\) \\
+Grouping with repair & Learned one-proposal selector & \(0.0649\ [0.0234,0.1056]\) & \(0.1395\ [0.0863,0.1919]\) \\
+Best single proposal & Grouping with repair & \(0.1238\ [0.0893,0.1594]\) & \(0.1280\ [0.0864,0.1708]\) \\
+Best finite-family candidate & Grouping with repair & \(0.1675\ [0.1348,0.2024]\) & \(0.1793\ [0.1380,0.2224]\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\section{Supporting Routes}
-\label{app:route_secondary}
+The canonical operational audit is reproduced by
+\path{scripts/campaign/final_campaign.py} from frozen per-image diagnostics and written to
+\path{results/failure_audit/category_summary.csv}. Success is terminal at
+\(\mathrm{mIoU}\geq0.50\); the remaining categories are assigned by fixed precedence.
 
-The remaining routes stay secondary by design. The ControlNet-stitched bridge benchmark preserves exact supervision while introducing more naturalistic transitions than hard mosaics, but this paper does not claim a causal bridge-training benefit. CAID is kept only as a breadth check under domain shift.
+\begin{table}[H]
+\caption{Canonical operational categories on the 256-image diagnostic population.}
+\label{tab:operational_categories}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Category & Count & Proportion \\
+\midrule
+Successful automatic recovery & 204 & 79.69\% \\
+Good single proposal not selected & 44 & 17.19\% \\
+Useful fragments not grouped correctly & 5 & 1.95\% \\
+Repair made the result worse & 1 & 0.39\% \\
+No suitable candidate available & 2 & 0.78\% \\
+\midrule
+Total & 256 & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{ControlNet Bridge Examples}
-\label{app:bridge_secondary}
+\section{Secondary-Experiment Details}
+\label{app:secondary_details}
 
-\begin{figure*}[t]
+STLD uses a frozen prompt-style proposal bank and a separately trained grouping model
+supervised on synthetic partitions. It excludes the RWTD repair stage. The canonical
+cross-method comparison is common-182: our method reaches \(0.7196/0.7731\) mIoU/ARI and
+TextureSAM reaches \(0.5140/0.7526\). The all-200 learned-method result
+\(0.6548/0.7036\) is retained only as a method-only supplement. The frozen-output check in
+\path{results/stld/verified_summary.json} reproduces both learned-method views within
+tolerance. The exact parallel encoder architecture and scene manifest remain unavailable.
+
+ADE20K quantitative results are excluded because the retained crop populations cannot be
+reconciled; \path{results/ade20k/DECISION.md} records the decision. ControlNet uses Stable
+Diffusion 1.5 with \texttt{controlnet-500}, \(512\)-pixel images, UniPC with 30 steps,
+guidance 7.5, and seed 42. DeTexture supplies \(K\) from ground truth; the retained
+quantitative artifact uses \(K=2\).
+
+\section{Supplementary DeTexture Illustration}
+\label{app:detexture}
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{figures/fig_controlnet_bridge_examples.png}
-    \caption{ControlNet-stitched bridge examples. The proposal-union view often leaks across the stitched transition or over-broadens the generator boundary, which explains why overlap can look reasonable while ARI remains fragile. The Stage-A route is more conservative, but we keep this benchmark in the appendix because the paper does not establish a causal bridge-training advantage.}
-    \label{fig:controlnet_bridge_app}
-\end{figure*}
+    \includegraphics[width=0.72\textwidth]{\detokenize{figures/feature space/detexture/training_ADE_train_00005831.png}}
+    \caption{Illustrative DeTexture example. The ground-truth region count is supplied to clustering, so this is not an automatic prediction setting.}
+    \label{fig:detexture_known_k}
+\end{figure}
 
-\input{tables/controlnet_secondary}
+\section{Reproducibility}
+\label{app:reproduction}
 
-\subsection{CAID Breadth Check}
-\label{app:caid_secondary}
+\subsection{Frozen-output analysis reproduction}
+From the artifact root,
+\begin{center}
+\texttt{python reproduce\_main.py \mbox{-}\mbox{-}config configs/wacv\_main.yaml}
+\end{center}
+passes 21/21 checks. It rebuilds the feature-control, proposal-availability,
+automatic-method, statistical, and failure-audit outputs from frozen files and records the
+result in \path{artifact/REPRODUCTION_REPORT.md}.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures/fig_caid_audit.png}
-    \caption{CAID breadth-check example. The same frozen-bank consolidation logic remains useful under shoreline structure, but this route is not central to the paper's texture claim and is reported only as an appendix-side generalization check.}
-    \label{fig:caid_app}
-\end{figure*}
+\subsection{Recovered deployed inference reproduction}
+The original deployment handoff supplied the exact frozen proposal bank, Swin-B encoder,
+Stage-A core masks, stage-specific learned bundles, rescue models, and retained final
+predictions. Their hashes match the checksum registry. In the validated packed environment
+(Python 3.10.19, PyTorch 2.5.1+cu121, scikit-learn 1.7.2, and timm 0.6.13), a fixed ten-image
+smoke test reproduced 10/10 masks byte-identically. The full run on one RTX A5000 took about
+15 minutes and reproduced all 256 final masks byte-identically, including the 21 safe-repair
+switches and the full-precision aggregate metrics. The public entry point is
+\begin{center}
+\texttt{python reproduce\_deployed\_rwtd.py}\
+\texttt{\mbox{-}\mbox{-}config configs/deployed\_rwtd.yaml}.
+\end{center}
+Thus \texttt{reproduce\_main.py} regenerates tables, statistics, and figures from retained
+analysis artifacts, whereas \texttt{reproduce\_deployed\_rwtd.py} independently executes
+the recovered deployed proposal pipeline. Neither command retrains the historical models.
+The historical training process is only partially recoverable: the recipe and generators
+are available, but the exact training scene/pair manifests and the seed used for the
+deployed bundles were never archived. Exact historical retraining is therefore not claimed.
+Incomplete STLD metadata and the excluded ADE20K population remain separate limitations.
 
-\input{tables/caid_secondary}
+\section{Existing Assets and Use}
+\label{app:asset_licenses}
+
+\input{tables/asset_licenses}

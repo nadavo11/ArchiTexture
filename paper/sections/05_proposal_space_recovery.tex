@@ -1,40 +1,27 @@
-\section{Proposal-Space Recovery}
-\label{sec:proposal}
+\section{Automatic Proposal Selection and Grouping}
+\label{sec:automatic_proposals}
 
-The proposal-space branch treats frozen automatic masks as fragmented evidence rather than as final predictions. This is the setting where \sys{} operates. Given a frozen proposal bank, the system must decide which fragments belong together, which unions are contradictory, and whether a conservative core should be expanded. The key architectural point is simple: the proposal generator stays frozen throughout. What is learned is only the commitment layer above that bank.
+\paragraph{No-learning controls.}
+Before fitting any selector, five fixed rules test whether the frozen bank can be used automatically. Largest-proposal and medoid-proposal selection choose a singleton; texture homogeneity chooses the proposal with the most internally consistent texture; spectral and agglomerative consensus cluster proposal evidence. Table~\ref{tab:no_learning_e2} reports the final matched-253 family-A evaluation, with no RWTD tuning. Texture homogeneity is strongest at \(0.8045\) mIoU and \(0.7003\) ARI, showing that a substantial fraction of available proposal quality can be recovered without learning, while remaining below the ground-truth-aided ceilings in Table~\ref{tab:proposal_tests_rwtd}.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures/fig_consolidation_logic.png}
-    \caption{Proposal-space recovery in \sys{}. Each frozen proposal $m_i$ is encoded as a hybrid texture descriptor $d_i$, a learned pair model merges compatible proposals into candidate components, a learned component scorer selects a conservative core $C^\star$, and on RWTD only a learned dense-rescue switch can replace $C^\star$ with a denser candidate. The gain therefore comes from commitment above a fixed bank, not from a stronger proposal generator.}
-    \label{fig:proposal_logic}
-\end{figure*}
+Because E1 and E2 share the same bank, matched population, and family-A evaluator, their gap is directly interpretable: fixed rules access substantial evidence, but best-single and finite-family support remain higher. This availability-to-use gap identifies automatic selection and assembly as a major remaining bottleneck; it is not a leaderboard comparison between a ground-truth-aided diagnostic and a deployable system.
 
-The implementation makes the learned objects explicit. Each proposal $m_i$ is encoded by a hybrid descriptor
-\begin{align}
-d_i = [h_i ; e_i],
-\end{align}
-where $h_i$ is a 60-D handcrafted summary of a 15-channel training-free texture map and $e_i$ is a PTD descriptor built from a masked crop plus ring context. The PTD encoder produces a 512-D region embedding, a second 512-D ring-context contrast term, and concatenates them into a 1024-D descriptor. The handcrafted map concatenates LAB color, Sobel $x/y/\|\nabla\|$, a Laplacian response, and an 8-filter Gabor bank; $h_i$ stores the mean, standard deviation, lower quartile, and upper quartile of those channels inside the proposal mask. Stage-A therefore uses a 1084-D descriptor per proposal.
+\input{tables/proposal_no_learning}
 
-Proposal compatibility is learned with a \textsc{RandomForestClassifier} over a 10-D pair feature vector. That vector includes descriptor cosine similarity, proposal area ratios, pair IoU, near-contact statistics, weak-boundary evidence, texture heterogeneity of the union, centroid distance, and union area ratio. Positive pair labels come from PTD-synthetic compositions: two proposals are compatible only when they cover the same synthetic texture region with sufficient purity. Thresholding these pair scores produces a compatibility graph, and its connected components define the candidate merged regions.
+\paragraph{Primary automatic method.}
+\textbf{Learned proposal grouping with repair} receives the exact frozen dense proposal bank and predicts one partition without RWTD ground truth. The deployed method begins from a Stage-A Swin-B core mask. A 10-feature \texttt{HistGradientBoostingClassifier} estimates proposal compatibility, and a 10-feature \texttt{HistGradientBoostingRegressor} scores grouped components. Set, coverage, and partition scorers use 16-, 20-, and 26-feature inputs to construct and rank alternatives around the core. Refinement then forms dense-bank consensus and union candidates. For each core--candidate pair, a 107-feature \texttt{LogisticRegression} safe-switch and \texttt{HistGradientBoostingRegressor} gain model retain the core unless a positive repair candidate exists, in which case final selection chooses the positive candidate with highest adjusted predicted gain. Synthetic PTD partitions, not RWTD labels, supervise these learned components.
 
-Candidate components are then ranked by a \textsc{RandomForestRegressor} over a second 10-D feature vector. Those component features include region area ratio, inside-versus-outside texture contrast, within-region variance, fragmentation penalty, boundary strength, compactness, descriptor variance within the component, descriptor separation from the complement, and proposal-count statistics. The regressor is trained to predict candidate IoU against the synthetic ground-truth partition, and the highest-scoring candidate becomes the conservative core $C^\star$.
+\paragraph{Ablation and controls.}
+\textbf{Learned proposal grouping without repair} evaluates the recovered Stage-A core before the safe-repair layer, isolating the optional repair decision. \textbf{Learned one-proposal selector} uses a 16-feature \texttt{HistGradientBoostingClassifier} to select one proposal without merging. \textbf{Simple proposal-selection baseline} uses no learning: it balances proposal area and descriptor centrality to choose one mask. Four additional no-learning grouping controls use affinity-connected components, spectral bipartition, agglomerative bipartition, or greedy merging. Their exact frozen-output implementations are bound to the released artifact.
 
-RWTD adds one more learned decision layer above that core. A denser auxiliary bank proposes rescue candidates $R_k$ around under-covered scenes. For each $(C^\star, R_k)$ pair, the RWTD rescue path builds a core-versus-candidate feature vector that includes predicted score gaps, relative area and overlap, proposal-union coverage and precision, texture contrast, variance, and fragmentation deltas. A balanced logistic classifier predicts whether switching to $R_k$ is a safe positive move under \texttt{oracle\_safe\_winner} labels, and a \textsc{HistGradientBoostingRegressor} predicts the expected gain. The deployed \texttt{candidate\_cls} rule keeps the core unless some rescue candidate is classified positive, in which case it selects the positive candidate with highest predicted gain. STLD and the appendix routes stop at Stage-A and never invoke this rescue layer.
-In notation,
-\begin{align}
-p_{\mathrm{safe}}(k) &= f_{\mathrm{safe}}(u(C^\star, R_k)),\\
-g_{\mathrm{gain}}(k) &= f_{\mathrm{gain}}(u(C^\star, R_k)),
-\end{align}
-where $u(C^\star, R_k)$ is the rescue feature vector. The deployed prediction is
-\begin{align}
-\hat{Y}_{\mathrm{prop}} =
-\begin{cases}
-R_{k^\star}, & \exists k : p_{\mathrm{safe}}(k) > \tau_{\mathrm{safe}}, \; k^\star = \arg\max_{k: p_{\mathrm{safe}}(k) > \tau_{\mathrm{safe}}} g_{\mathrm{gain}}(k),\\
-C^\star, & \text{otherwise.}
-\end{cases}
-\end{align}
+\paragraph{External comparison.}
+\textbf{TextureSAM} adapts the segmentation model itself. It is an external comparison, not a component, control, or ablation of proposal grouping.
 
-\paragraph{Training regime and frozen components.} The proposal generator is frozen. \sys{} does not retrain SAM, alter the prompt source, or optimize the bank with RWTD labels. What is learned instead is the decision stack above the bank. The RWTD Stage-A bundle used here is trained on 480 PTD-only synthetic samples, and the RWTD rescue bundle is trained on 256 PTD-only \texttt{repair\_mix} samples that inject explicit under-coverage cores and hard wrong-side decoys. The STLD Stage-A bundle is trained on 1600 PTD-only MPEG7-shape synthetic layouts. This separation is why the method speaks directly to recoverability: it measures how much task value remains once proposal generation is treated as fixed evidence rather than as the object of adaptation.
+The exact encoder, stage-specific learned bundles, proposal bank, core masks, and repair models are checksum-registered. In the validated recovered environment, the full pipeline reproduces all 256 retained RWTD masks byte-identically; repair changes 21 outputs. On the full-256 partition-invariant evaluator (family A), these predictions score \(0.7642\) mIoU and \(0.6804\) ARI. Table~\ref{tab:automatic_proposals_rwtd} instead uses the official no-aggregation evaluator (family B) on the matched 253-image comparison population, so its absolute values are not directly comparable to the family-A score. Appendix~\ref{app:proposal_audit} records the internal stage aliases and verified assets.
 
-\paragraph{Why this model family?} The decision layer is deliberately small. The goal of the paper is to isolate recoverability above a frozen bank, not to bury it inside a new end-to-end network. The available supervision is limited and synthetic, the proposal descriptors mix heterogeneous geometric and texture cues, and the RWTD rescue path must remain modular enough to turn on only where it is needed. Tree-based models fit that regime well: they combine mixed tabular signals robustly, remain easy to audit at the level of pair scores and candidate rankings, and let the proposal bank stay fixed throughout. Appendix~\ref{app:implementation_details} summarizes the deployed inference algorithm, descriptor ablations, and the resulting practicality profile.
+\input{tables/proposal_ablation}
+
+\paragraph{Interpretation.}
+TextureSAM has the highest verified automatic mIoU (\(0.4684\)); grouping with repair has the highest verified automatic ARI (\(0.7013\)). Paired diagnostic-scale analysis supports repair over no repair for both mIoU and ARI, but does not establish repair's mIoU superiority over the simple single-proposal or agglomerative controls. Its advantage over those controls is supported in ARI. The automatic result is therefore about improved partition consistency, not general mIoU dominance.
+
+The recovered deployment package is sufficient for deterministic inference, but not for reconstructing the historical training population. Parameter-matched logistic/MLP selector controls and supervision-scaling experiments require that population; because the original scene/pair manifests were not archived, we do not substitute newly generated supervision for the deployed training distribution. The missing deployed training seed also precludes historical learned-readout seed variation.

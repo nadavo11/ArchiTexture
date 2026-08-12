@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{\textbf{E2 automatic no-learning controls on matched-253 RWTD.} Family-A scores use the exact deployed proposal bank; no rule is tuned on RWTD.}
+\label{tab:no_learning_e2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Fixed rule & mIoU & ARI \\
+\midrule
+Largest proposal & 0.7559 & 0.4988 \\
+Medoid proposal & 0.7406 & 0.5237 \\
+Texture homogeneity & \textbf{0.8045} & \textbf{0.7003} \\
+Spectral consensus & 0.7794 & 0.5927 \\
+Agglomerative consensus & 0.7804 & 0.5867 \\
+\bottomrule
+\end{tabular}
+\end{table}
