@@ -6,7 +6,7 @@ Scope: surgical front-end framing only. No experiment, table, numerical result, 
 secondary experiment, reproducibility claim, or feature/proposal hierarchy was changed.
 No push was performed.
 
-Integration commit: **PENDING AT REPORT GENERATION**
+Integration commit: `6e7725230246b16bd1277d443ce6c0d13678229d`
 
 ## Abstract before/after structure
 
@@ -149,6 +149,6 @@ SHA-256: `34cc9e372b65530f95d49f38e91e632e1b7f403a0242779311d097f62255eb64`
 
 ## Commit hash
 
-The requested clarity commit is recorded after this report is first committed.
+Clarity integration: `6e7725230246b16bd1277d443ce6c0d13678229d`
 
 **READY FOR REAL G1 READERS: YES**
