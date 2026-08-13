@@ -1,0 +1,119 @@
+{
+  "status": "published-protocol reimplementation; not historical-executable reproduction",
+  "population": "final matched RWTD-253 recovered from current retained per-image output",
+  "model_id": "facebook/sam2.1-hiera-small",
+  "native_shape_chw": [
+    256,
+    64,
+    64
+  ],
+  "pooling": {
+    "type": "avg_pool2d",
+    "kernel_size": 3,
+    "stride": 3,
+    "padding": 0,
+    "pooled_shape_chw": [
+      256,
+      21,
+      21
+    ]
+  },
+  "normalization": "L2 across channels before pooling and after pooling; flip mean also L2-normalized before pooling",
+  "flip": "identity+hflip+vflip+hvflip, feature maps unflipped and averaged before pooling",
+  "clustering": {
+    "k": 2,
+    "metric": "cosine",
+    "max_iterations": 25,
+    "tolerance": 0.0001,
+    "implementation": "shared deterministic_kmeans"
+  },
+  "runtime_seconds": 94.13436841964722,
+  "variants": {
+    "native_grid": {
+      "miou": {
+        "mean": 0.8901402499115835,
+        "ci95_low": 0.8714550501685386,
+        "ci95_high": 0.9075638095463413,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": 0.809958864110315,
+        "ci95_low": 0.7795109667505745,
+        "ci95_high": 0.8383568204330724,
+        "bootstrap_resamples": 10000
+      }
+    },
+    "published_pooled": {
+      "miou": {
+        "mean": 0.8612423028416548,
+        "ci95_low": 0.8428438099577773,
+        "ci95_high": 0.878267580322228,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": 0.7590420309595358,
+        "ci95_low": 0.7298473672378939,
+        "ci95_high": 0.7859684969986357,
+        "bootstrap_resamples": 10000
+      }
+    },
+    "published_pooled_flip": {
+      "miou": {
+        "mean": 0.8227637445619741,
+        "ci95_low": 0.8012764416695989,
+        "ci95_high": 0.8433315172550274,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": 0.6959208247580817,
+        "ci95_low": 0.662523920871851,
+        "ci95_high": 0.7285258497914828,
+        "bootstrap_resamples": 10000
+      }
+    }
+  },
+  "paired": {
+    "pooled_minus_native": {
+      "miou": {
+        "mean": -0.02889794706992863,
+        "ci95_low": -0.04515475452391846,
+        "ci95_high": -0.012291602763029841,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": -0.050916833150779106,
+        "ci95_low": -0.07611134197773532,
+        "ci95_high": -0.02459767891891784,
+        "bootstrap_resamples": 10000
+      }
+    },
+    "flip_minus_native": {
+      "miou": {
+        "mean": -0.06737650534960943,
+        "ci95_low": -0.08843975591821855,
+        "ci95_high": -0.0470301001174808,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": -0.11403803935223339,
+        "ci95_low": -0.1465835445138753,
+        "ci95_high": -0.08224531593784919,
+        "bootstrap_resamples": 10000
+      }
+    },
+    "flip_minus_pooled": {
+      "miou": {
+        "mean": -0.0384785582796808,
+        "ci95_low": -0.0590262138068937,
+        "ci95_high": -0.019385016390725963,
+        "bootstrap_resamples": 10000
+      },
+      "ari": {
+        "mean": -0.06312120620145428,
+        "ci95_low": -0.09440348603935032,
+        "ci95_high": -0.03352549954133425,
+        "bootstrap_resamples": 10000
+      }
+    }
+  }
+}

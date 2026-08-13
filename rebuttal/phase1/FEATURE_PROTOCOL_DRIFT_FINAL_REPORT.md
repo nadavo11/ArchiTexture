@@ -1,65 +1,52 @@
 # Feature protocol drift final report
 
-## A. What arXiv v1 actually specified
+## Historical fact
 
-arXiv v1 specifies coarse pooled `fpn_2` features, 3x3 average pooling with stride 3 to a 24x24 grid, two-way spherical k-means, and label upsampling only for visualization/scoring. It reports RWTD as approximately `0.86 mIoU / 0.75 ARI`. The paper is [arXiv:2606.14755v1](https://arxiv.org/html/2606.14755v1), Section 4, Figure 2, Section 8.1, Appendix C, and Appendix H.2.
+arXiv v1 specifies frozen SAM `fpn_2`, 3x3 average pooling with stride 3 to a 24x24 grid, two-way spherical k-means, and label upsampling only for visualization/scoring. [arXiv v1](https://arxiv.org/html/2606.14755v1) reports the rounded RWTD row `0.86 / 0.75`.
 
-The closest code match is the SAM3 candidate in `ARXIV_V1_FEATURE_PROTOCOL_RECOVERY.md`; it is **not proven to be the producing code** for the table row.
+Archived v1 feature summaries resolve that row: SAM2 coarse-only `0.8561 / 0.7472`; SAM3 coarse-only `0.8235 / 0.6984`; SAM2 flip-average `0.8278 / 0.7013`; SAM3 flip-average `0.8397 / 0.7258` (mIoU / ARI). Thus the headline is consistent with SAM2 coarse-only. The historical executable remains unrecoverable: v1 retained summaries, not the full per-image run, command, manifest, or table-assembly binding.
 
-## B. What current WACV uses
+## Current WACV protocol and drift
 
-The current fixed-253 runner is `scripts/feature_clustering/run_fixed253_feature_controls.py` (introduced in `b1e071de021398765186bc71a84213634706274b`). It imports the untracked `control_feature_probe.py` and runs:
+`scripts/feature_clustering/run_fixed253_feature_controls.py`, introduced in `b1e071de`, uses `facebook/sam2.1-hiera-small` `fpn_2`/`image_embed` `[256,64,64]`, per-location L2 normalization, deterministic cosine K=2, and nearest label upsampling. It has no pooling or flip averaging. Its retained final matched-253 result is `0.890140 / 0.809959`.
 
-`facebook/sam2.1-hiera-small` -> `fpn_2`/`image_embed` `[256,64,64]` -> identity bilinear operation to `[64,64]` -> per-location L2 -> deterministic cosine K=2 -> nearest label upsample -> permutation-invariant mIoU-then-ARI.
+Git establishes a sequence rather than intent: the pooled suite appeared in `845ab463` (2026-05-23); the native matched-control runner in `b1e071de` (2026-07-27); and the current Figure-1 generator was rebuilt around native code in `3bacc53b` (2026-08-13). No record documents an intentional replacement.
 
-It uses 253 common RWTD IDs. The retained output `outputs/rebuttal/feature_probe_controls_rwtd_fixed253/summary.json` gives `0.890140 / 0.809959` for SAM2.1-small. It has no average pooling or flip averaging.
+## Controlled WACV rerun
 
-| Property | arXiv-v1 candidate primary | arXiv flip candidate | Current WACV |
-| --- | --- | --- | --- |
-| Backbone | `facebook/sam3` | `facebook/sam3` | `facebook/sam2.1-hiera-small` |
-| Feature | `backbone_fpn/fpn_2` | same | `fpn_2` / `image_embed` |
-| Native grid | 256x72x72 | 256x72x72 | 256x64x64 |
-| Pooling | average 3x3, stride 3, padding 0 | same | none |
-| Cluster grid | 24x24 | 24x24 | 64x64 |
-| Flip | none evidenced | identity+hflip+vflip+hvflip feature average | none |
-| Normalization | L2 before and after pool | additionally after aligned feature average | L2 before clustering |
-| Clustering | deterministic cosine K=2 | same | deterministic cosine K=2 |
-| RWTD result | only rounded `0.86/0.75` | not retained at population level | `0.890140/0.809959`, n=253 |
+This is a **published-protocol reimplementation**, not a historical-executable reproduction. It fixes the current SAM2.1-small backbone, final matched RWTD-253 IDs, current label-symmetric evaluator, and deterministic K=2 clustering. Literal published pooling is `avg_pool2d(kernel=3, stride=3, padding=0)`: current `[256,64,64]` `fpn_2` becomes `[256,21,21]`; 24x24 was not forced. Features are L2-normalized across channels before pooling and after pooling. The auxiliary flip variant averages unflipped identity/hflip/vflip/hvflip feature maps before pooling, then L2-normalizes that mean.
 
-## C. How the drift occurred
+| Variant | mIoU [95% bootstrap CI] | ARI [95% bootstrap CI] |
+| --- | --- | --- |
+| Native grid | 0.890140 [0.871455, 0.907564] | 0.809959 [0.779511, 0.838357] |
+| Published pooling | 0.861242 [0.842844, 0.878268] | 0.759042 [0.729847, 0.785968] |
+| Published pooling + flip | 0.822764 [0.801276, 0.843332] | 0.695921 [0.662524, 0.728525] |
 
-Git establishes a sequence, not an intent: the pooled SAM3 suite was imported in the 2026-05-23 release commit `845ab463`; the native, matched-control fixed-253 runner was added in the 2026-07-27 commit `b1e071de`; Figure 1 was rebuilt around that runner in `3bacc53bbf9aab383beaf109e0f50df89a4f0bb8` on 2026-08-13. There is no commit message, manifest, or issue that records a deliberate replacement of the arXiv diagnostic. Thus the replacement is an observed protocol drift, not a documented decision.
+Paired 10,000-resample bootstrap differences:
 
-## D. Exact historical reproduction
+| Difference | mIoU [95% CI] | ARI [95% CI] |
+| --- | --- | --- |
+| pooled - native | -0.028898 [-0.045155, -0.012292] | -0.050917 [-0.076111, -0.024598] |
+| pooled+flip - pooled | -0.038479 [-0.059026, -0.019385] | -0.063121 [-0.094403, -0.033525] |
 
-**Not possible.** The v1 artifact inventory explicitly says retained summaries/no rerun. The repository has no full original RWTD feature output or table-binding manifest. The four-image flip fixture is insufficient.
+Pooling helps 48/253 images and hurts 205/253 (median mIoU change -0.0360). Flip helps 87, hurts 149, and ties 17 images, but lowers the aggregate result. Exact prediction masks and an exact help/hurt selection panel are retained.
 
-## E. Final-population controlled comparison
+## Pooling conclusion and controls
 
-Only the native result exists under a retained, population-level final protocol: `0.890140 / 0.809959`, n=253. Pooled, pooled+flip, paired differences, bootstrap CIs, and runtime were deliberately not generated, because the exact historical run cannot be bound to its published source artifact.
+The old claim **“coarse pooled > native” is NOT CONFIRMED UNDER THE FINAL PROTOCOL**. Under the same backbone, population, evaluator, and clustering, literal pooling worsens both metrics; flip adds further loss. Isolated coherence gains do not outweigh lost boundary detail in aggregate.
 
-## F. Cross-representation pooled controls
+Full pooled cross-representation controls are not currently needed: the same-backbone controlled comparison already supports retaining native grid as the WACV primary. Run them only if the manuscript will make pooling a separate scale-effect claim.
 
-Not run. A common pooled protocol would require a new implementation policy for disparate source grids and cannot be presented as a faithful historical reproduction before the provenance gate is met.
+## Figure provenance
 
-## G. Pooling ablation
+The closest v1 Figure-2 generator is `scripts/feature_clustering/repro_figure_2.py` at `845ab463`, but it is not the published five-panel generator. The current Figure-1 generator is `scripts/figures/build_figure1.py`, which explicitly uses native SAM2.1-small 64x64 features. It must not be represented as pooled computation.
 
-The old claim **“coarse pooled > finer native” is HISTORICAL ONLY / UNVERIFIED**. The retained sensitivity output uses a different SAM2.1 experiment (pool factors 1/2/4/8, MiniBatchKMeans and a spatial fit subsample) and does not establish the published SAM3 3x3 pooled result. It must not be used to reinstate or reject the claim.
+## Recommendation
 
-## H. Figure provenance
+**KEEP NATIVE**
 
-The closest v1 Figure-2 generator is `scripts/feature_clustering/repro_figure_2.py` at `845ab463`, but it is not the published five-panel generator and cannot reproduce Figure 2. The current Figure-1 generator is `scripts/figures/build_figure1.py` (`3bacc53b`, working-tree file), and explicitly uses the native SAM2.1-small 64x64 method (lines 2-18, 86-125). It must not be represented as a pooled visualization.
+The WACV paper may intentionally use the stronger native-grid diagnostic, but must explicitly document the change and present literal published pooling and pooled+flip as controlled historical-protocol variants. No manuscript edits were made in this task.
 
-## I. Scientific interpretation
+## Produced artifacts
 
-The repository presently supports a strong native-grid matched-control diagnostic, but it does not support either continuity with the paper's pooled diagnostic or a claim that pooling was empirically beneficial. Those are different scientific claims and must remain separate.
-
-## J. Recommendation
-
-**INSUFFICIENT EVIDENCE — STOP BEFORE WRITING**
-
-No manuscript number should change yet. Needed to resume: retrieve the original v1 full result directory (including per-image file and manifest), the table assembly source, and the Figure-2 source package, or obtain a signed archival statement that identifies the exact command/checkpoint/population. Then rerun the frozen recovered protocol on the WACV population and controls.
-
-## Files intentionally not created
-
-The requested `results/feature_protocol_recovery/*` files do not exist. Creating them now would violate the hard-stop rule by implicitly certifying an unbound code path as the published one.
+`results/feature_protocol_recovery/` contains per-image CSVs for all three variants, a combined comparison table, the 10,000-resample summary, 759 exact prediction masks, and a four-row pooling/flip help-hurt panel. The reproducible runner is `scripts/feature_clustering/run_published_protocol_reimplementation.py`.

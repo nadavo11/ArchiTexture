@@ -1,0 +1,30 @@
+[
+  {
+    "category": "Pooling helps",
+    "crop_name": "240",
+    "native_miou": 0.3415257522248857,
+    "pooled_miou": 0.9663237831275291,
+    "flip_miou": 0.41152994326705966
+  },
+  {
+    "category": "Pooling hurts",
+    "crop_name": "327",
+    "native_miou": 0.926433258864344,
+    "pooled_miou": 0.26277923583984375,
+    "flip_miou": 0.8780154347210423
+  },
+  {
+    "category": "Flip helps",
+    "crop_name": "327",
+    "native_miou": 0.926433258864344,
+    "pooled_miou": 0.26277923583984375,
+    "flip_miou": 0.8780154347210423
+  },
+  {
+    "category": "Flip hurts",
+    "crop_name": "207",
+    "native_miou": 0.9860382912051959,
+    "pooled_miou": 0.9882011385428918,
+    "flip_miou": 0.28960625866672496
+  }
+]

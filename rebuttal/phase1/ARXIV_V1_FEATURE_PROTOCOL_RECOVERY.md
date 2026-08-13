@@ -6,11 +6,13 @@ Status: **BLOCKED — the primary published result is not bound to a retained fu
 
 The v1 HTML says that the probe extracts frozen multiscale SAM features, average-pools the coarsest map, clusters pooled spatial features with fixed `K=2`, and upsamples labels only for visualization/scoring (Section 4, lines 140--145). Its settings table gives `fpn_2`, 3x3 average pooling with stride 3 to 24x24, and two-way spherical k-means (Appendix H.2, lines 483--493). Table 1 and Section 8.1 print the rounded RWTD row `0.86 / 0.75`.
 
+Archived v1 feature summaries resolve that rounded headline: SAM2 coarse-only is `0.8561 / 0.7472`; SAM3 coarse-only is `0.8235 / 0.6984`; SAM2 flip-average is `0.8278 / 0.7013`; and SAM3 flip-average is `0.8397 / 0.7258` (mIoU / ARI). The headline is consequently consistent with **SAM2 coarse-only**, not SAM3. These summary values do not include the producing executable, per-image output, or result-to-table binding.
+
 The v1 audit appendix simultaneously says the feature route is reproducible only at **retained-summary** level and its compute/artifact table says **"Retained summaries (no rerun)"**. This is decisive: no full RWTD per-image result, population manifest, command, or table-assembly mapping is in the v1 release.
 
 ## Candidate implementation recovered from the v1-era release
 
-The only code path matching the paper's exact spatial arithmetic is present in commit `845ab4632785d047369fda32c17bda1125ef5e28` (`release: publish reproducibility package`, 2026-05-23):
+The SAM3 code path matching the paper's exact 72x72 -> 24x24 spatial arithmetic is present in commit `845ab4632785d047369fda32c17bda1125ef5e28` (`release: publish reproducibility package`, 2026-05-23):
 
 | Field | Recovered candidate | Code evidence |
 | --- | --- | --- |
@@ -29,7 +31,7 @@ The only code path matching the paper's exact spatial arithmetic is present in c
 
 `Sam3FeatureClusterCoarseToFineGlobalPooledInitCoarseOnlyRunner.generate_feature_clusters` (`...runner.py:675-748`) is the candidate coarse-only primary: it has no SAM-mask refinement and clusters/returns the pooled label map directly.
 
-This is a strong code match, **not a verified producing-code claim**. The release was imported as one commit, has no prior repository history for the implementation, and no artifact ties this symbol/variant to the Table-1 row.
+This is a strong code match for a **SAM3 historical variant**, **not a verified producing-code claim**. The release was imported as one commit, has no prior repository history for the implementation, and no artifact ties this symbol/variant to the Table-1 row. It must not be identified as the SAM2 coarse-only headline executable.
 
 ## Flip treatment: recovered semantics, not headline status
 
