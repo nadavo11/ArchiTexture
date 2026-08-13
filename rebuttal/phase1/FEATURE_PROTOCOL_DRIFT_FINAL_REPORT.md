@@ -43,9 +43,29 @@ The closest v1 Figure-2 generator is `scripts/feature_clustering/repro_figure_2.
 
 ## Recommendation
 
-**KEEP NATIVE**
+**USE MEDIAN-FILTERED NATIVE FEATURES**
 
-The WACV paper may intentionally use the stronger native-grid diagnostic, but must explicitly document the change and present literal published pooling and pooled+flip as controlled historical-protocol variants. No manuscript edits were made in this task.
+The predefined channelwise 3x3 median filter improves the native-grid probe under the same backbone, IDs, evaluator, and clustering, with paired bootstrap intervals above zero for both metrics and gains on 168/253 images. Unlike average pooling, it preserves the 64x64 grid. The conditional 5x5 sensitivity check also beats unfiltered native, but its difference from 3x3 is inconclusive; therefore the fixed, predeclared 3x3 operation is the selected median variant. The WACV paper must document both the intentional native-grid change from arXiv v1 and the fixed feature-space median operation. No manuscript edits were made in this task.
+
+## Native-grid spatial median-filter ablation
+
+The implementation is channelwise feature filtering, not mask post-processing:
+
+`SAM2.1-small fpn_2 [256,64,64]` -> current per-location channel-L2 normalization -> `torch.nn.functional.pad(mode="reflect", pad=1)` -> independent stride-one 3x3 spatial median for every channel -> unchanged deterministic cosine K=2 clustering -> nearest label upsampling/evaluation.
+
+The boundary rule is deterministic reflection; the output remains `[256,64,64]`; no post-filter normalization, downsampling, label smoothing, or clustering change is used.
+
+| Variant | mIoU [95% bootstrap CI] | ARI [95% bootstrap CI] |
+| --- | --- | --- |
+| Native | 0.890140 [0.871455, 0.907564] | 0.809959 [0.779511, 0.838357] |
+| Median 3x3 | 0.904378 [0.886395, 0.920629] | 0.834353 [0.804976, 0.861130] |
+| Average pool 3x3/stride 3 | 0.861242 [0.842844, 0.878268] | 0.759042 [0.729847, 0.785968] |
+
+Median 3x3 minus native is `+0.014238` mIoU, 95% CI `[+0.002210, +0.026418]`, and `+0.024394` ARI, `[+0.005062, +0.044348]`. It helps 168 images, hurts 85, and ties 0. Median filtering is therefore better than average pooling both numerically and mechanistically: it smooths local feature outliers while retaining the native grid.
+
+Because the predefined 3x3 test was promising, one conditional 5x5 sensitivity check was run: `0.908914` mIoU / `0.840564` ARI, with median5-native paired mIoU `+0.018774 [0.005308, 0.033064]` and ARI `+0.030605 [0.009089, 0.053565]`. It does not justify selecting a larger kernel: median5-minus-median3 is `+0.004536` mIoU with CI `[-0.008885, +0.018881]`. No additional sweep was run.
+
+Exact median masks, per-image metrics, and a panel showing maximum help, maximum hurt, and near agreement are retained under `results/feature_protocol_recovery/median_filter/`.
 
 ## Produced artifacts
 

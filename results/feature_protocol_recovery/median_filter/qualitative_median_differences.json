@@ -1,0 +1,20 @@
+[
+  {
+    "category": "Median helps",
+    "crop_name": "77",
+    "native_miou": 0.3503250822650684,
+    "median_miou": 0.9362048720263075
+  },
+  {
+    "category": "Median hurts",
+    "crop_name": "474",
+    "native_miou": 0.9301995470006548,
+    "median_miou": 0.4124242873630937
+  },
+  {
+    "category": "Nearest agreement",
+    "crop_name": "263",
+    "native_miou": 0.9895943075268994,
+    "median_miou": 0.9895938301437601
+  }
+]

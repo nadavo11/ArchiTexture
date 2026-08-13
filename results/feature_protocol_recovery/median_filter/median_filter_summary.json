@@ -1,0 +1,74 @@
+{
+  "implementation": {
+    "operation": "per-channel spatial median",
+    "kernel": [
+      3,
+      3
+    ],
+    "stride": [
+      1,
+      1
+    ],
+    "boundary": "torch.nn.functional.pad(mode=reflect, pad=1)",
+    "input_shape_chw": [
+      256,
+      64,
+      64
+    ],
+    "output_shape_chw": [
+      256,
+      64,
+      64
+    ],
+    "ordering": "current FrozenSource per-location channel-L2 -> reflect-padded channelwise median -> unchanged deterministic cosine K=2; no post-filter normalization"
+  },
+  "population": "final matched RWTD-253",
+  "runtime_seconds": 45.22247934341431,
+  "native": {
+    "miou": {
+      "mean": 0.8901402499115835,
+      "ci95_low": 0.8714550501685386,
+      "ci95_high": 0.9075638095463413,
+      "bootstrap_resamples": 10000
+    },
+    "ari": {
+      "mean": 0.809958864110315,
+      "ci95_low": 0.7795109667505745,
+      "ci95_high": 0.8383568204330724,
+      "bootstrap_resamples": 10000
+    }
+  },
+  "median3": {
+    "miou": {
+      "mean": 0.9043777950765295,
+      "ci95_low": 0.886394784784026,
+      "ci95_high": 0.920629099532288,
+      "bootstrap_resamples": 10000
+    },
+    "ari": {
+      "mean": 0.8343532731296089,
+      "ci95_low": 0.8049756396973909,
+      "ci95_high": 0.8611301114605332,
+      "bootstrap_resamples": 10000
+    }
+  },
+  "paired_median_minus_native": {
+    "miou": {
+      "mean": 0.014237545164946123,
+      "ci95_low": 0.0022101890241737194,
+      "ci95_high": 0.026417983386527996,
+      "bootstrap_resamples": 10000
+    },
+    "ari": {
+      "mean": 0.02439440901929391,
+      "ci95_low": 0.0050615857964153,
+      "ci95_high": 0.04434784732588634,
+      "bootstrap_resamples": 10000
+    }
+  },
+  "help_hurt_tied": {
+    "helped": 168,
+    "hurt": 85,
+    "tied": 0
+  }
+}
