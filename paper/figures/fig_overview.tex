@@ -1,0 +1,18 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overview.png}
+\caption{The two diagnostic levels, on one RWTD image (id 15). \textbf{Level 1} is the primary
+test and is training-free: the frozen SAM2.1-small \texttt{fpn\_2} tensor
+$\in\mathbb{R}^{256\times64\times64}$ is L2-normalized per location and partitioned by
+deterministic cosine $K{=}2$ clustering on its native $64\times64$ grid; the integer cluster map is
+then resized to image resolution by nearest-neighbour interpolation. The two-cluster panel is shown
+at that native $64\times64$ resolution: the coarse frozen grid already exposes the texture
+partition. The feature panel is a three-channel PCA projection for display only --- clustering
+consumes the full 256-channel tensor. \textbf{Level 2} asks a different question of the same image:
+whether the frozen proposal bank contains a suitable mask, and whether the automatic method uses it.
+Ground truth enters Level 1 only to match cluster labels and score, and enters the availability
+readout only after proposals have been generated; the automatic output uses no RWTD ground truth at
+prediction time. Illustrative example; aggregate results are in \Cref{tab:feature_parity} and
+\Cref{tab:proposal_results}.}
+\label{fig:overview}
+\end{figure*}

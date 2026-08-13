@@ -5,17 +5,39 @@
 \input{tables/descriptor_ablation}
 \input{tables/practicality}
 
-\paragraph{Why include this appendix section?} The paper's main claim is scientific rather than systems-oriented, but two reviewer questions still matter: whether the gain depends mainly on a particular descriptor stack, and whether the decision layer is practical enough to deploy above a frozen bank. The tables in this section answer those questions directly. The descriptor ablation keeps the decision stack fixed while varying only the proposal descriptor in the descriptor-sensitive Stage-A layer; on RWTD, hybrid descriptors help clearly more than either single family, while STLD is noticeably less sensitive and sometimes slightly favors handcrafted cues on ARI. The practicality table then summarizes the actual bank sizes, rescue scale, and measured runtime profile of the deployed RWTD and STLD routes.
+\paragraph{Internal stage aliases.} For traceability only, the recovered release names the 10-D compatibility/component bundle \texttt{v3}; the 16-D set, 20-D coverage, and 26-D partition scorers \texttt{v4}, \texttt{v6}, and \texttt{v8}; and the 107-D safe-switch/gain layer \texttt{rescue}. These are not a strict linear chain: the latter three are complementary scorers over candidates built on the compatibility primitive. The internal \texttt{v9} alias denotes the precomputed Stage-A core-mask root, not a separate estimator. The proposal registry records \texttt{min\_area=24}; the recovered bank has 9,740 masks across 256 images.
 
-\section{Feature-Space Diagnostic Evidence}
+\paragraph{Model families.} The compatibility estimator is scikit-learn's histogram-gradient-boosting classifier and its component scorer is the corresponding regressor, both with 10 input features. The set scorer is a 16-D histogram-gradient-boosting classifier; coverage and partition views pair 20-D and 26-D classifiers with regressors. Safe repair uses a 107-D balanced logistic-regression classifier plus a 107-D histogram-gradient-boosting regressor. The exact registry class names are \nolinkurl{HistGradientBoostingClassifier}, \nolinkurl{HistGradientBoostingRegressor}, and \nolinkurl{LogisticRegression}. These identities and dimensions come from the recovered serialized models, not from source-level inference.
+
+\paragraph{Practicality.} The descriptor ablation keeps the decision stack fixed while varying only the proposal descriptor in the descriptor-sensitive Stage-A layer. The practicality table summarizes the exact deployed bank scale and measured route costs. Its layer-only timings should not be confused with the roughly 15-minute independent full-256 reproduction, which also loads the bank and extracts descriptors.
+
+\subsection{Recovered deployed inference reproduction}
+\label{app:recovered_reproduction}
+
+The exact inference assets were recovered from the original deployment handoff: the dense proposal bank, frozen Swin-B encoder, stage-specific learned bundles, precomputed Stage-A core masks, safe-repair models, and retained final masks. File and directory hashes were verified against the handoff registries. A validated isolated environment (Python 3.10, PyTorch 2.5.1+cu121, scikit-learn 1.7.2, timm 0.6.13) was reconstructed; it is behaviorally validated but is not claimed to be a provenance-proven snapshot of the literal historical interpreter. A fixed ten-image smoke test reproduced 10/10 masks byte-identically, and the full 256-image RWTD execution reproduced 256/256 retained predictions byte-identically, with zero missing or differing masks. The proposal bank and model bundles are checksum-registered.
+
+The two released entry points have different scopes:
+\begingroup\scriptsize
+\begin{verbatim}
+python reproduce_main.py --config configs/wacv_main.yaml
+
+python reproduce_deployed_rwtd.py \
+    --config configs/deployed_rwtd.yaml
+\end{verbatim}
+\endgroup
+The first regenerates retained paper tables, statistics, figures, and audit summaries from frozen artifacts. The second validates the recovered assets and independently executes the exact deployed RWTD proposal pipeline. Neither command retrains a historical model. Exact historical retraining remains partially unrecoverable because the exact Stage-A and repair scene/pair manifests and the deployed training seed were never found; consequently, bundle identity cannot be recreated from scratch even though checkpoint inference is exact.
+
+\section{Additional Frozen-Feature Evidence}
 \label{app:feature_provenance}
 
-The feature-space branch remains auxiliary. Its repository-backed artifacts come from the coarse-feature clustering bundles, the parity summaries, and the scale-probe study in the \texttt{research-site} tree. The key caveat is short and fixed throughout this appendix: the RWTD feature probe uses a 227-image public split rather than the official 256-image proposal-route evaluator, so this route is reported only as diagnostic evidence for where texture structure can already live inside frozen features.
+\paragraph{Exact primary feature diagnostic.} The fixed-253 rows in \Cref{tab:feature_parity} are produced by \nolinkurl{scripts/feature_clustering/run_fixed253_feature_controls.py}. For SAM2.1-small (\nolinkurl{facebook/sam2.1-hiera-small}) the adapter is \nolinkurl{Sam2FrozenPyramidFeatureExtractor}, which names the coarsest level of the official SAM-2 predictor features \texttt{fpn\_2}; for SAM-2 that level is the predictor's \texttt{image\_embed}, of shape $256\times64\times64$. The code path applies a bilinear alignment to a $64\times64$ grid for uniformity across sources; for SAM2.1-small this is bit-exactly the identity, so the SAM feature map is never resampled. Each location vector is L2-normalized over its 256 channels, and locations are clustered by \nolinkurl{deterministic_kmeans} with $K{=}2$, cosine assignment, deterministic farthest-point initialization, L2-renormalized centroid updates, at most 25 Lloyd iterations, tolerance $10^{-4}$, and no random restarts; an emptied cluster is repaired by reassigning the farthest point of the heaviest cluster. Cluster indices are canonically reordered by centroid lexsort and carry no semantic meaning. The $64\times64$ integer label map is upsampled to image resolution with nearest-neighbour interpolation, and the two cluster-to-region assignments are scored permutation-invariantly by mIoU then ARI. Both the figure and the table therefore come from one implementation.
+
+The main fixed-253 comparison uses the matched protocol in \Cref{tab:feature_parity}. This appendix adds earlier route-specific scale and qualitative diagnostics. Those older RWTD visual bundles use a 227-image public split and are not pooled numerically with the fixed-253 main table. They also use a \emph{different} implementation --- \nolinkurl{facebook/sam2-hiera-small} (not 2.1), the predictor \texttt{image\_embed} with $3\times3$ stride-3 average pooling and its own coarse-to-fine centroid loop --- and are reported here only as supporting context, never as a substitute for the matched main result.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/fig_feature_space_recovery.png}
-    \caption{Archived feature-probe summary from the repository parity bundles. Top: coarse-only and flip-averaged summaries across RWTD, STLD, and CAID. Bottom: representative RWTD holdouts showing that coarse clustering can recover plausible binary partitions while remaining sensitive to positional bias.}
+    \caption{Supporting feature-clustering summary from earlier route-specific bundles. Top: coarse-only and flip-averaged summaries across RWTD, STLD, and CAID. Bottom: representative RWTD holdouts illustrating both recovery and positional sensitivity. These values are not substituted for the matched fixed-253 main result.}
     \label{fig:feature_summary_app}
 \end{figure*}
 
@@ -33,14 +55,12 @@ The feature-space branch remains auxiliary. Its repository-backed artifacts come
     \label{fig:feature_scale_diag}
 \end{figure*}
 
-\paragraph{Interpretation.} The appendix diagnostics point in one direction. Coarse frozen features already recover much of the binary partition on the repository-backed probe, learned all-scale fusion still prefers the coarsest level, and the finest native grid is the least reliable setting. That is enough for the paper's narrower use of this route: frozen SAM features can contain texture-aware structure, but the feature probe remains a diagnostic instrument rather than a matched main-paper system.
-
-\input{tables/feature_parity}
+\paragraph{Interpretation.} Coarse frozen features recover much of the binary partition, learned all-scale fusion still prefers the coarsest level, and the finest native grid is the least reliable setting. These route-specific checks support the matched main finding but do not extend it to a universal architecture claim.
 
 \section{RWTD Oracle and Failure Details}
 \label{app:rwtd_diag}
 
-RWTD is where the recoverability claim is most demanding. The proposal bank is strong, but the deployed decision stack still leaves a large oracle gap. \Cref{fig:rwtd_case_gallery} shows four recurring patterns. First, top-1 proposal scoring can miss cases where conservative component commitment succeeds. Second, rescue can repair an under-covered core. Third, a strong singleton can already exist in the bank even when the deployed stack abstains from it. Fourth, the remaining wrong-partition failures are low-margin commitment mistakes rather than proposal-bank misses.
+The exact deployed proposal bank is strong, but the automatic decision stack still leaves a large diagnostic oracle gap. \Cref{fig:rwtd_case_gallery} illustrates selector, core, repair, and oracle outcomes without treating any one case type as universal.
 
 \begin{figure*}[t]
     \centering
@@ -56,7 +76,7 @@ RWTD is where the recoverability claim is most demanding. The proposal bank is s
     \label{fig:ambiguity_commitment}
 \end{figure*}
 
-\paragraph{How to read the oracle gap.} The bank upper bound is not a deployable method: it assumes access to the ground-truth partition when choosing among proposals, merged components, and rescue candidates. Its role is diagnostic. On RWTD, the gap between the deployed system and that bound shows that the frozen bank already contains more usable texture evidence than the current decision layer recovers. The learned single-selector baseline narrows only part of that gap, which is why RWTD still needs structured commitment above fragmented proposals.
+\paragraph{How to read the oracle gap.} The bank upper bound is not a deployable method: it assumes access to the ground-truth partition when choosing among proposals, merged components, and rescue candidates. Its role is diagnostic. The gap shows unrecovered value in this finite bank; it does not by itself identify a universally dominant error mechanism.
 
 \input{tables/rwtd_audit}
 \input{tables/proposal_swap}
@@ -66,7 +86,7 @@ RWTD is where the recoverability claim is most demanding. The proposal bank is s
 \section{STLD Supporting Oracle Analysis}
 \label{app:stld_support}
 
-STLD plays a different supporting role. The oracle analysis still shows extra headroom in the bank, but the learned top-1 selector is already close to the full system on the common-182 subset. In practice, many STLD images contain a coherent singleton answer, so the main remaining gain is modest coherence cleanup rather than large-scale fragment commitment.
+STLD plays a supporting role. The canonical cross-method population is common-182, where the learned one-proposal selector reaches 0.7196 mIoU / 0.7731 ARI. All-200 values below are labeled method-only or oracle diagnostics and are not compared with TextureSAM.
 
 \input{tables/stld_selector_contrast}
 
