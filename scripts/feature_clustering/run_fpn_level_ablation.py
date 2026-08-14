@@ -20,6 +20,7 @@ projection, no weight sweep, no mask post-processing.
 """
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
@@ -136,7 +137,125 @@ def _align_binary_to_reference(labels: np.ndarray, reference: np.ndarray) -> np.
     return labels if agree_identity >= agree_swapped else (1 - labels).astype(np.int32)
 
 
+def verify_existing() -> int:
+    """Non-destructive integrity check over the retained ablation artifacts.
+
+    Loads nothing from the model or the dataset images: it re-derives every
+    aggregate from the stored per-image files, re-checks the stored prediction
+    hashes against the stored label maps, and re-asserts the locked primary.
+    """
+    failures: list[str] = []
+
+    def check(condition: bool, message: str) -> None:
+        print(f"  [{'PASS' if condition else 'FAIL'}] {message}")
+        if not condition:
+            failures.append(message)
+
+    print("FPN ablation verification (non-destructive)\n")
+
+    summary = json.loads((OUT / "ablation_summary.json").read_text())
+    inventory = json.loads((OUT / "fpn_inventory.json").read_text())
+
+    print("pyramid inventory")
+    check(inventory["canonical_shapes_chw"] == {"fpn_0": [32, 256, 256], "fpn_1": [64, 128, 128],
+                                                "fpn_2": [256, 64, 64]},
+          f"measured shapes {inventory['canonical_shapes_chw']}")
+    check(bool(inventory["fpn_2_equals_image_embed_all_probe_images"]),
+          "fpn_2 is bit-exactly image_embed")
+    check(all(inventory["shapes_consistent_across_probe_images"].values()),
+          "level shapes consistent across inventory probe images")
+    check(all(summary["shapes_stable_across_all_253"].values()),
+          "level shapes stable across all 253 evaluation images")
+    check(all(v["identical"] for v in inventory["determinism_repeat_forward_pass"].values()),
+          "repeat forward pass reproduces all levels bit-exactly")
+
+    print("\nper-image files")
+    blocks = {"single_native": ["A0", "A1", "A2"], "single_matched64": ["B0", "B1", "B2"],
+              "concat": ["C01", "C02", "C12", "C012"], "late_consensus": ["E012"]}
+    per_arm: dict[str, list[dict]] = {}
+    for block, block_arms in blocks.items():
+        with (OUT / f"{block}_per_image.csv").open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                per_arm.setdefault(row["arm"], []).append(row)
+        for arm in block_arms:
+            check(len(per_arm.get(arm, [])) == 253, f"{arm}: 253 images")
+
+    print("\naggregates recomputed from per-image files")
+    for arm, arm_rows in sorted(per_arm.items()):
+        miou = float(np.mean([float(r["miou"]) for r in arm_rows]))
+        ari = float(np.mean([float(r["ari"]) for r in arm_rows]))
+        ok = (abs(miou - summary["arms"][arm]["mean_miou"]) < 1e-12
+              and abs(ari - summary["arms"][arm]["mean_ari"]) < 1e-12)
+        check(ok, f"{arm}: {miou:.6f} / {ari:.6f}")
+
+    print("\nlocked primary fpn_2")
+    b2 = {r["crop_name"]: (float(r["miou"]), float(r["ari"])) for r in per_arm["B2"]}
+    b2_miou = float(np.mean([v[0] for v in b2.values()]))
+    b2_ari = float(np.mean([v[1] for v in b2.values()]))
+    check(round(b2_miou, 6) == LOCKED_MIOU, f"aggregate mIoU {b2_miou:.6f} == {LOCKED_MIOU}")
+    check(round(b2_ari, 6) == LOCKED_ARI, f"aggregate ARI {b2_ari:.6f} == {LOCKED_ARI}")
+    with LOCKED_NATIVE.open(newline="") as handle:
+        locked = {r["crop_name"]: (float(r["miou"]), float(r["ari"])) for r in csv.DictReader(handle)}
+    check(set(locked) == set(b2), "population matches the canonical native artifact")
+    check(all(locked[k] == b2[k] for k in locked),
+          "per-image equality to the canonical native artifact (exact)")
+    a2 = {r["crop_name"]: float(r["miou"]) for r in per_arm["A2"]}
+    check(max(abs(a2[k] - b2[k][0]) for k in a2) == 0.0, "max|A2-B2| == 0 (same computation)")
+
+    print("\nstored prediction hashes")
+    store = np.load(OUT / "label_maps" / "label_maps_64_and_native.npz")
+    bad = [(r["crop_name"], arm) for arm, arm_rows in per_arm.items() for r in arm_rows
+           if _hash(np.asarray(store[f"{r['crop_name']}__{arm}"], dtype=np.int32)) != r["label_sha256"]]
+    check(not bad, f"all {sum(len(v) for v in per_arm.values())} label maps match their stored hash")
+
+    print("\nprimary-arm purity")
+    primary_source = (ROOT / "scripts" / "feature_clustering"
+                      / "run_published_protocol_reimplementation.py").read_text()
+    # The primary (native) arm must cluster the raw extracted feature directly:
+    # pooling and flip averaging exist in that file only for the separately
+    # reported published-protocol arms, and must not touch `native_feature`.
+    check('"native": _labels(native_feature)' in primary_source,
+          "primary arm clusters the raw native feature directly")
+    check("native_feature = _feature(source, sample.image)" in primary_source,
+          "primary native feature comes straight from FrozenSource.extract")
+    # The pooled/flip arms of that file are separate, separately-reported
+    # variants; what matters is that none of them feeds `native_feature`.
+    check("_pool(native_feature)" not in primary_source.replace(
+              "pooled_feature = _pool(native_feature)", ""),
+          "pooling of the native feature is confined to the separate pooled arm")
+
+    # Identifier-level scan (AST, so docstrings/comments/message strings cannot
+    # trigger or mask it): the ablation runner must reference no smoothing,
+    # pooling, or flip-averaging operation at all.
+    banned = {"medfilt", "median_filter", "median_filter2d", "avg_pool", "avg_pool2d",
+              "adaptive_avg_pool2d", "AvgPool2d", "uniform_filter", "gaussian_filter",
+              "_flip_variant", "hflip", "vflip", "fliplr", "flipud"}
+    tree = ast.parse(Path(__file__).read_text())
+    used: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            used.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            used.add(node.attr)
+        elif isinstance(node, ast.FunctionDef):
+            used.add(node.name)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            used.update(alias.name.split(".")[-1] for alias in node.names)
+    offending = sorted(used & banned)
+    check(not offending, f"ablation runner references no pooling/median/flip operation {offending or ''}".strip())
+    check("scipy" not in used, "ablation runner does not import scipy filtering")
+    check(summary["experiment_D_equal_weight_vector_fusion"]["status"] == "NOT APPLICABLE",
+          "experiment D recorded NOT APPLICABLE")
+
+    print(f"\n{'VERIFICATION PASSED' if not failures else f'VERIFICATION FAILED ({len(failures)})'}")
+    for message in failures:
+        print(f"  - {message}")
+    return 0 if not failures else 1
+
+
 def main() -> int:
+    if "--verify-existing" in sys.argv[1:]:
+        return verify_existing()
     started = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "label_maps").mkdir(parents=True, exist_ok=True)
