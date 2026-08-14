@@ -1,0 +1,157 @@
+{
+  "bundle": "artifact/results/fpn_ablation",
+  "experiment": "Frozen FPN level and multiscale fusion ablation",
+  "git_commit_science_closed_at": "cd24e6553469d56343363539b95a68ced082e0d0",
+  "git_commit_at_packaging": "cd24e6553469d56343363539b95a68ced082e0d0",
+  "timestamp_utc": "2026-08-14T13:35:17.600870+00:00",
+  "model_identifier": "facebook/sam2.1-hiera-small",
+  "hf_snapshot_hash": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+  "checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+  "checkpoint_file": "sam2.1_hiera_small.pt",
+  "adapter_class": "Sam2FrozenPyramidFeatureExtractor",
+  "adapter_module": "scripts/feature_clustering/src/rwtd_sam3/models/frozen_sam_pyramid_extractor.py",
+  "image_manifest_path": "outputs/rebuttal/feature_probe_controls_rwtd_fixed253/per_sample_metrics.csv",
+  "image_manifest_sha256": "cbeecc142904a3de88806d03d71b9bce35b7f6efdcc59c010cfcbd1db251d68f",
+  "image_manifest_count": 253,
+  "canonical_primary_runner": "scripts/feature_clustering/run_published_protocol_reimplementation.py",
+  "canonical_primary_artifact": "results/feature_protocol_recovery/native_grid_per_image.csv",
+  "canonical_primary_artifact_sha256": "99397fad1f86a9e4217dbea50ee5601db661bdb985eb58b651e11286640e5345",
+  "ablation_runner": "scripts/feature_clustering/run_fpn_level_ablation.py",
+  "inventory_probe": "scripts/feature_clustering/fpn_inventory_probe.py",
+  "figure_builder": "scripts/feature_clustering/build_fpn_ablation_figure.py",
+  "packaging_script": "scripts/feature_clustering/package_fpn_ablation.py",
+  "evaluator_implementation": "rwtd_sam3.models.sam3_coarse_vs_fine_scale_probe.evaluate_probe_partition (nearest-neighbour upscale + permutation-invariant mIoU-then-ARI)",
+  "clustering_implementation": "rwtd_sam3.utils.deterministic_clustering.deterministic_kmeans (K=2, cosine, farthest-point init, max_iter=25, tol=1e-4)",
+  "bootstrap_implementation": "numpy.random.default_rng(0), 10000 resamples, percentile 2.5/97.5 -- same implementation as run_published_protocol_reimplementation._bootstrap",
+  "seed_information": {
+    "clustering_seed": 0,
+    "bootstrap_seed": 0,
+    "bootstrap_resamples": 10000,
+    "note": "deterministic_kmeans uses farthest-point init and is seed-independent; the seed is recorded for provenance"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.7.0+cu118",
+    "numpy": "1.26.4",
+    "pillow": "12.1.1",
+    "gpu": "NVIDIA RTX A5000",
+    "device": "cuda"
+  },
+  "measured_pyramid_chw": {
+    "fpn_0": [
+      32,
+      256,
+      256
+    ],
+    "fpn_1": [
+      64,
+      128,
+      128
+    ],
+    "fpn_2": [
+      256,
+      64,
+      64
+    ]
+  },
+  "measured_pyramid_notes": {
+    "fpn_0": "high_res_feats[0], stride 4",
+    "fpn_1": "high_res_feats[1], stride 8",
+    "fpn_2": "image_embed, stride 16 -- bit-exactly equal to the predictor image_embed",
+    "fpn_2_equals_image_embed_bit_exact": true,
+    "label_policy": "exact keys and shapes only; never relabelled fine/mid/coarse"
+  },
+  "primary_result": {
+    "arm": "B2",
+    "level": "fpn_2",
+    "miou": 0.89014,
+    "ari": 0.809959,
+    "per_image_equality_to_canonical_artifact": true
+  },
+  "experiment_D": {
+    "status": "NOT APPLICABLE",
+    "reason": "channel dimensions differ 32/64/256",
+    "decision": "a projection would introduce a new learned/arbitrary component and was intentionally not added"
+  },
+  "qualitative_pdf_note": "raster-embedded PDF; the panel builder is PIL-based (pixel overlays on photographic inputs), so a true vector rendering is not supported by the visualization code",
+  "verification_command": "python scripts/feature_clustering/run_fpn_level_ablation.py --verify-existing",
+  "regeneration_command": "python scripts/feature_clustering/run_fpn_level_ablation.py",
+  "files": {
+    "README.md": {
+      "sha256": "06f8d1fa5508d754439a1220924237cdc6a1cf838e965801398c3c056a90b005",
+      "bytes": 4394
+    },
+    "ablation_summary.json": {
+      "sha256": "d226c25e93d69c005500329ee46e0b4340ecd6cf5ab599d290595f7c26e29da3",
+      "bytes": 9150
+    },
+    "concat_per_image.csv": {
+      "sha256": "9b718831e1c593c7c7d2f28e4d684c9ff25cfd558ddc7e6e106bc11ca78b0077",
+      "bytes": 237728
+    },
+    "concat_summary.csv": {
+      "sha256": "eacb955a678e7db088d9e32741ae2ec5d199a0e7345ffe127e79bdbfed3b1674",
+      "bytes": 764
+    },
+    "fpn_ablation_qualitative_panel.pdf": {
+      "sha256": "3b02023a358fb35e973562419d2d3a62223219c92ba78ff07d488bdd55084040",
+      "bytes": 205445
+    },
+    "fpn_ablation_qualitative_panel.png": {
+      "sha256": "77adbd95fecf4a0e9faf05516ca64ce827ce095bcd576b0f9fbf4dfb9d17bbe4",
+      "bytes": 911034
+    },
+    "fpn_inventory.json": {
+      "sha256": "31937d203b6e565b9efbf6def94f9db4c3244c7db18d6ba43f10a31779e7ff97",
+      "bytes": 11439
+    },
+    "help_hurt_counts.csv": {
+      "sha256": "b448bdf95a668bc59daa086266a451c93216fedd7daf94e61cc6ec7fa4723c22",
+      "bytes": 1030
+    },
+    "late_consensus_per_image.csv": {
+      "sha256": "050c984d6e85a73883427cebb80d035f9a6df8f98157b859f7a2704e67fe04cc",
+      "bytes": 65109
+    },
+    "late_consensus_summary.csv": {
+      "sha256": "3a13718cecbb9d7b7b93bd2e5aff9447fd1a49c81f68075b32085e98f5c61827",
+      "bytes": 290
+    },
+    "paired_statistics.csv": {
+      "sha256": "1eb84847e9224c9c14f8ae0126721e324d053abc71b41774635d6a579ac0efc0",
+      "bytes": 2276
+    },
+    "paper_fpn_ablation_table.csv": {
+      "sha256": "0632d8c2ec21277b951102616615c66635adec402aec403c05d6c7aecad74b1b",
+      "bytes": 224
+    },
+    "paper_fpn_fusion_table.csv": {
+      "sha256": "48e9421daf00e091e95e6f29b2dd5112b558e0c38902b6f786b23840499494f7",
+      "bytes": 1038
+    },
+    "qualitative_manifest.json": {
+      "sha256": "75adf2dba9ce1d007fd629bbf1a106312cf79d0a936d84c64efbb34916884a56",
+      "bytes": 2569
+    },
+    "resolution_control_summary.md": {
+      "sha256": "063f7d82ccf3981e5f46b8f8252931c108434b478fb8816f33013bed3abbd425",
+      "bytes": 2744
+    },
+    "single_matched64_per_image.csv": {
+      "sha256": "20308b7a2b9582ec7fad664dd7b4f5d3692577528ce3d84ee79bc6a972e18527",
+      "bytes": 158999
+    },
+    "single_matched64_summary.csv": {
+      "sha256": "40014f240bf7643508b28d6f093b5018c24793caa8b339316b3bd4a34271180b",
+      "bytes": 576
+    },
+    "single_native_per_image.csv": {
+      "sha256": "9f4deddea03bfb6f5d4c9cf12b2ba4f77f6ac2b0fbbb80f2d8fc550b745d37b0",
+      "bytes": 149448
+    },
+    "single_native_summary.csv": {
+      "sha256": "277febd649ee7d109d629d34e5c70ac41a422ecfb768cfbbff8e87c18a20d865",
+      "bytes": 560
+    }
+  }
+}

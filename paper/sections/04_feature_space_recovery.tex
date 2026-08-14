@@ -5,7 +5,9 @@
 Can a simple, fixed clustering procedure recover the two texture regions from frozen SAM spatial features? The primary experiment uses SAM 2.1 small. A larger SAM model tests scale sensitivity. DINOv3 and DINOv2 test self-supervised non-SAM features, CLIP tests a vision--language representation, and Mask2Former tests another segmentation-oriented representation. Color and texture descriptors test ordinary image appearance; random features establish chance behavior.
 
 \paragraph{Procedure.}
-For each image, we extract the frozen encoder's coarse spatial feature map, resize it by bilinear interpolation to a \(64\times64\) grid, and L2-normalize every spatial vector. Horizontal-flip features are not used and no segmentation decoder is trained. The resulting 4096 vectors are clustered into \(K=2\) groups by deterministic cosine-based Lloyd updates. Initialization chooses the location farthest from the mean normalized vector, followed by the location farthest from that first centroid. There are no random restarts. Each iteration assigns locations by maximum cosine similarity, averages each group, and renormalizes its centroid. Iteration stops when assignments are unchanged, when the joint centroid update is at most \(10^{-4}\), or after 25 iterations. An empty cluster receives the point farthest from the largest non-singleton cluster's centroid. Lexicographic centroid ordering fixes numeric cluster labels.
+For SAM2.1-small, we use the frozen pyramid output \texttt{fpn\_2}, a 256-channel \(64\times64\) representation (stride 16 for the 1024-pixel input). This level is also the model's image embedding exposed to the downstream mask decoder. Each 256-dimensional spatial vector is L2-normalized and clustered with the fixed deterministic cosine \(K=2\) procedure described below. Because \texttt{fpn\_2} is natively \(64\times64\), no spatial resampling is applied to the primary SAM2.1-small representation before clustering. We ablate all three frozen pyramid outputs, both at their native grids and after matching their spatial resolution; \texttt{fpn\_2} is the strongest single level in both comparisons, and simple multiscale fusion provides no supported improvement (Appendix~\ref{app:fpn_ablation}).
+
+Horizontal-flip features are not used and no segmentation decoder is trained. The resulting 4096 primary-representation vectors are clustered into \(K=2\) groups by deterministic cosine-based Lloyd updates. Initialization chooses the location farthest from the mean normalized vector, followed by the location farthest from that first centroid. There are no random restarts. Each iteration assigns locations by maximum cosine similarity, averages each group, and renormalizes its centroid. Iteration stops when assignments are unchanged, when the joint centroid update is at most \(10^{-4}\), or after 25 iterations. An empty cluster receives the point farthest from the largest non-singleton cluster's centroid. Lexicographic centroid ordering fixes numeric cluster labels.
 
 The integer cluster map is resized to the image by nearest-neighbor interpolation. Evaluation scores both assignments to the two ground-truth regions and retains the lexicographically larger \((\mathrm{mIoU},\mathrm{ARI})\) pair. Ground truth is used only for this final label assignment and scoring. Repository model identifiers, internal feature keys, input tensor shapes, and control-specific adapters are recorded once in Appendix~\ref{app:feature_details}.
 
@@ -14,8 +16,7 @@ The integer cluster map is resized to the image by nearest-neighbor interpolatio
 \small
 \textbf{Algorithm 1: Frozen-feature clustering for one image}
 \begin{enumerate}[leftmargin=1.5em,itemsep=0.08em,topsep=0.2em]
-\item \textbf{Extract} the frozen coarse spatial feature map.
-\item \textbf{Resize} features to the fixed \(64\times64\) grid.
+\item \textbf{Extract} frozen SAM2.1-small \texttt{fpn\_2} at its native \(64\times64\) grid.
 \item \textbf{Normalize} each spatial vector.
 \item \textbf{Cluster} locations into two groups with deterministic cosine Lloyd updates.
 \item \textbf{Resize} integer labels with nearest-neighbor interpolation.
@@ -30,3 +31,8 @@ The integer cluster map is resized to the image by nearest-neighbor interpolatio
 
 \paragraph{Interpretation.}
 SAM 2.1 small is strongest under this diagnostic. DINOv3, Mask2Former, DINOv2, and CLIP remain well above the random control, so texture-aligned accessibility is not unique to SAM. The larger tested SAM model is weaker than the smaller one, so accessibility is not monotonic in model scale. All paired mIoU and ARI differences from the primary row exclude zero at 95\%; Appendix~\ref{app:paired_stats} reports the paired intervals and effect sizes. These results compare specific representations under one clustering probe, not general model-family quality.
+
+\paragraph{Frozen SAM pyramid-level ablation.}
+\input{tables/fpn_level_ablation}
+
+The selected level is not simply favored by its lower spatial resolution. Aligning \texttt{fpn\_0} and \texttt{fpn\_1} to the same \(64\times64\) grid raises their mIoU by approximately 0.094 and 0.113, respectively, but leaves them well below \texttt{fpn\_2}. The ordering therefore survives resolution matching. Simple pairwise and three-level feature fusion also fails to improve on \texttt{fpn\_2} alone (Appendix~\ref{app:fpn_ablation}).

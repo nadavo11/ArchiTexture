@@ -1,0 +1,11 @@
+arm,representation,reference,n,helped,hurt,tied,mean_delta_miou,supported_improvement
+A0,fpn_0 native,"fpn_2 (B2, locked primary)",253,10,243,0,-0.412586824973424,False
+A1,fpn_1 native,"fpn_2 (B2, locked primary)",253,17,236,0,-0.32600979764402904,False
+A2,fpn_2 native,"fpn_2 (B2, locked primary)",253,0,0,253,0.0,False
+B0,fpn_0 -> 64x64,"fpn_2 (B2, locked primary)",253,12,241,0,-0.31822337026610586,False
+B1,fpn_1 -> 64x64,"fpn_2 (B2, locked primary)",253,29,224,0,-0.21289005743837033,False
+C01,"concat(fpn_0, fpn_1) @64","fpn_2 (B2, locked primary)",253,34,219,0,-0.21011000833325977,False
+C02,"concat(fpn_0, fpn_2) @64","fpn_2 (B2, locked primary)",253,58,195,0,-0.09167985927166503,False
+C12,"concat(fpn_1, fpn_2) @64","fpn_2 (B2, locked primary)",253,92,161,0,-0.01051817787834176,False
+C012,"concat(fpn_0, fpn_1, fpn_2) @64","fpn_2 (B2, locked primary)",253,64,189,0,-0.06448654538290556,False
+E012,"late consensus(fpn_0, fpn_1, fpn_2) @64","fpn_2 (B2, locked primary)",253,36,217,0,-0.08610011114229442,False

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{\textbf{Frozen SAM pyramid-level ablation on RWTD.} Single frozen levels under the fixed diagnostic.}
+\label{tab:fpn_level_ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Level & Native grid & Native mIoU & Matched-64 mIoU \\
+\midrule
+\texttt{fpn\_0} & \(256\times256\) & 0.4776 & 0.5719 \\
+\texttt{fpn\_1} & \(128\times128\) & 0.5641 & 0.6773 \\
+\textbf{\texttt{fpn\_2}} & \(64\times64\) & 0.8901 & 0.8901 \\
+\bottomrule
+\end{tabular}
+\end{table}
