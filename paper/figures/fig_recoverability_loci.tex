@@ -6,9 +6,9 @@
 \fbox{%
 \begin{minipage}[t][4.3cm][t]{0.31\textwidth}
 \textbf{Feature-space recovery} \\
-\textbf{Frozen evidence:} multiscale SAM \texttt{backbone\_fpn} features. \\
+\textbf{Frozen evidence:} selected SAM2.1-small \texttt{fpn\_2} representation. \\
 \textbf{Question:} Is texture partition structure already latent in the representation? \\
-\textbf{Readout:} pooled coarsest clustering, flip-averaging, positionality diagnostics. \\
+\textbf{Readout:} per-location L2 normalization and deterministic cosine \(K=2\) clustering. \\
 \textbf{Role in paper:} diagnostic probe only.
 \end{minipage}}
 &

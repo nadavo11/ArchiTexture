@@ -16,7 +16,7 @@ The integer cluster map is resized to the image by nearest-neighbor interpolatio
 \small
 \textbf{Algorithm 1: Frozen-feature clustering for one image}
 \begin{enumerate}[leftmargin=1.5em,itemsep=0.08em,topsep=0.2em]
-\item \textbf{Extract} frozen SAM2.1-small \texttt{fpn\_2} at its native \(64\times64\) grid.
+\item \textbf{Extract} the selected frozen pyramid feature map. For SAM2.1-small, \texttt{fpn\_2} is already \(256\times64\times64\); other representation controls are spatially aligned to the common grid where required.
 \item \textbf{Normalize} each spatial vector.
 \item \textbf{Cluster} locations into two groups with deterministic cosine Lloyd updates.
 \item \textbf{Resize} integer labels with nearest-neighbor interpolation.
