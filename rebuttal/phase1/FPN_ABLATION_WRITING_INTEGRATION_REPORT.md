@@ -69,6 +69,6 @@ does not change the locked primary predictions or scientific outputs.
 | Figure 1 predictions changed | NO |
 | Build | PASS (5/5) |
 | Science provenance commit | `cd24e6553469d56343363539b95a68ced082e0d0` |
-| Writing-integration commit | Pending at report creation |
+| Writing-integration commit | `85526eec7ae5b02d80cf67601d735583b284a15e` |
 
 **FPN ABLATION INTEGRATED AT WACV QUALITY: YES**
