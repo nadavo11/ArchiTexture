@@ -23,6 +23,7 @@ dist/
 kaggle.json
 .netrc
 .codex
+/secrets/
 
 # LaTeX build products
 paper/*.aux
