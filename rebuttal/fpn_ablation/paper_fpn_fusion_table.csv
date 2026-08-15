@@ -1,0 +1,8 @@
+Arm,Representation,mIoU,ARI,delta_mIoU_vs_fpn2,delta_mIoU_ci95_low,delta_mIoU_ci95_high,delta_ARI_vs_fpn2,delta_ARI_ci95_low,delta_ARI_ci95_high,helped,hurt,tied,supported_improvement
+C01,"concat(fpn_0, fpn_1) @64",0.680030,0.461852,-0.210110,-0.238157,-0.182021,-0.348107,-0.392347,-0.303583,34,219,0,False
+C02,"concat(fpn_0, fpn_2) @64",0.798460,0.657307,-0.091680,-0.115955,-0.067852,-0.152652,-0.191699,-0.114633,58,195,0,False
+C12,"concat(fpn_1, fpn_2) @64",0.879622,0.790737,-0.010518,-0.026405,0.005306,-0.019222,-0.044863,0.006687,92,161,0,False
+C012,"concat(fpn_0, fpn_1, fpn_2) @64",0.825654,0.702507,-0.064487,-0.086287,-0.042447,-0.107452,-0.142262,-0.072014,64,189,0,False
+E012,"late consensus(fpn_0, fpn_1, fpn_2) @64",0.804040,0.652569,-0.086100,-0.099912,-0.072150,-0.157390,-0.182057,-0.132799,36,217,0,False
+
+D*,equal-weight vector addition,NOT APPLICABLE,NOT APPLICABLE,,,,,,,,,,channel dimensions differ 32/64/256; a projection would introduce a new learned/arbitrary component and was intentionally not added

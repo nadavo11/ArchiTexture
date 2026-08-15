@@ -1,0 +1,2 @@
+arm,representation,grid,feature_channels,n,mean_miou,miou_ci95_low,miou_ci95_high,mean_ari,ari_ci95_low,ari_ci95_high
+E012,"late consensus(fpn_0, fpn_1, fpn_2) @64",64x64,0,253,0.804040138769289,0.783476014973682,0.823157027067103,0.6525686692394038,0.6185621300661349,0.6847611033915535

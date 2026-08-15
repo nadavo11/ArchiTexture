@@ -1,0 +1,62 @@
+{
+  "selection_rule": "deterministic argmax/argmin over matched-64 per-image mIoU; no hand picking",
+  "best_predeclared_fusion_by_mean_miou": "C12",
+  "cases": [
+    {
+      "criterion": "A: largest fpn_2 - fpn_0 gain",
+      "crop_name": "436",
+      "B0_miou": 0.30655101200610246,
+      "B1_miou": 0.3885889469332704,
+      "B2_miou": 0.976631033370464,
+      "C12_miou": 0.9766786933033634,
+      "label_sha256": {
+        "B0": "1b9583b4b3f0c40f4966927e3f93b7f0c1b14af3d1699dd86817a5f2faa7250d",
+        "B1": "f477c05a010dc96177f735645601d514f9bdc5d2f6e42f5db7d4250d0b763c2a",
+        "B2": "5c4900af98d0d1f8b1302eb7fa7053ec008fe1856f20224d408f54865707e927",
+        "C12": "d4c6e39110d99497a4a9adb340e61710a715627e149114996949dbf0ee39e79e"
+      }
+    },
+    {
+      "criterion": "B: largest fpn_0 - fpn_2 gain",
+      "crop_name": "319",
+      "B0_miou": 0.9041184308714796,
+      "B1_miou": 0.7276246133850377,
+      "B2_miou": 0.5305431343545126,
+      "C12_miou": 0.9788296882414149,
+      "label_sha256": {
+        "B0": "c5e78907b860d40cb4f54278358d70df9886514ffd77baf6d7771145110ff21e",
+        "B1": "5f4492fae53902ddd1fc03b36040cd607c7fac593feeceda07f916884085b8bd",
+        "B2": "df63ba42de2305c25d674af8063eee1c034967c1282584aea805b6e1e5a6b6de",
+        "C12": "b3efc75d2a57e6cd586d3784903727dbdc637d1c4315a01273badf94cfa9eed2"
+      }
+    },
+    {
+      "criterion": "C: largest C12 - fpn_2 gain",
+      "crop_name": "265",
+      "B0_miou": 0.4077372939054163,
+      "B1_miou": 0.2907505861489961,
+      "B2_miou": 0.28661718842424555,
+      "C12_miou": 0.9530747834258726,
+      "label_sha256": {
+        "B0": "12db89743ff0dd34c3dbc188986883fb0174ac375e2fc2494d18e1f75bb726f7",
+        "B1": "54a41b05c83257ac3fce98d05d3b9dc14d1eafc474518ba2b6128c4fb364ffca",
+        "B2": "dd90633a944040cdac56f88ff1b6878ddd9f6257f18d83bcc33c3d83f83a6e0f",
+        "C12": "0b7bcf80c5076d388efeb2b3b3add6592a1f5669e5841a0bf9d8e1e004992261"
+      }
+    },
+    {
+      "criterion": "D: near-identical across levels",
+      "crop_name": "448",
+      "B0_miou": 0.9591793753395321,
+      "B1_miou": 0.9599397530708417,
+      "B2_miou": 0.9579795301844911,
+      "C12_miou": 0.9690442488176088,
+      "label_sha256": {
+        "B0": "a54dabe7d3315b03a040d86ff8ba3eb6d9bdf64212f09dfec63e8e8d02fa2598",
+        "B1": "c74d778439badc06c7a472027fcc142cc71c11942468d6d6390904eabc925244",
+        "B2": "4c72376168182d6870c262c132eba4c3c0bde6352026be4273671e3067f4225e",
+        "C12": "6a25674921f13ba4f07ce3204fd5b9884b918f2bd87d23a345c35284a014b4f5"
+      }
+    }
+  ]
+}

@@ -31,11 +31,12 @@ The primary row loads \path{facebook/sam2.1-hiera-small} through
 \texttt{Sam2FrozenPyramidFeatureExtractor}. The implementation accesses \texttt{fpn\_2},
 the same \(256\times64\times64\) array exposed as \texttt{image\_embed}; the upstream
 revision is not pinned. The matched runner is
-\path{scripts/feature_clustering/run_fixed253_feature_controls.py}. It places every
-representation on a \(64\times64\) grid by bilinear interpolation with
-\texttt{align\_corners=False}, applies per-location L2 normalization, and performs the
-deterministic clustering, nearest-neighbor label resize, label matching, and aggregation
-specified in Algorithm~1. Horizontal flips are not used.
+\path{scripts/feature_clustering/run_fixed253_feature_controls.py}. The primary
+\texttt{fpn\_2} representation is used directly at its native \(64\times64\) grid;
+control representations are placed on that grid by bilinear interpolation with
+\texttt{align\_corners=False}. The runner then applies per-location L2 normalization and
+performs the deterministic clustering, nearest-neighbor label resize, label matching, and
+aggregation specified in Algorithm~1. Horizontal flips are not used.
 
 The scale control loads \path{facebook/sam2.1-hiera-large}. DINOv3 uses
 \path{facebook/dinov3-vits16-pretrain-lvd1689m}; the adapter removes the class token and
@@ -48,10 +49,98 @@ resized to \(64\times64\). No segmentation logits are used. The low-level contro
 concatenates RGB, Lab, and Gabor responses into 15 channels. The chance control uses
 32-channel Gaussian features at \(64\times64\) with seed 0.
 
-Figure~\ref{fig:analysis_overview} uses a tracked illustrative feature visualization from
-the preceding SAM2-small adapter. It illustrates the extract--resize--normalize--cluster
-sequence but is not the source of Table~\ref{tab:feature_clustering_rwtd}; the table is
-bound to the matched outputs above.
+Figure~\ref{fig:analysis_overview} shows the locked primary sequence,
+\texttt{fpn\_2} \(\rightarrow\) L2 normalization \(\rightarrow\) deterministic cosine
+\(K=2\) clustering. It is not regenerated for the pyramid ablation; the table is bound to
+the matched outputs above.
+
+\subsection{Frozen Pyramid Level and Multiscale Fusion Ablation}
+\label{app:fpn_ablation}
+
+This ablation uses the verified package produced from commit
+\texttt{cd24e6553469d56343363539b95a68ced082e0d0}. The measured SAM2.1-small frozen
+pyramid inventory is \texttt{fpn\_0}: \([32,256,256]\), \texttt{fpn\_1}:
+\([64,128,128]\), and \texttt{fpn\_2}: \([256,64,64]\), in \([C,H,W]\) order.
+The shapes were measured from the extractor; \texttt{fpn\_2} equals \texttt{image\_embed}
+bit-exactly and is naturally \(64\times64\). Every arm uses the same 253-image RWTD
+manifest and fixed readout: per-location L2 normalization, deterministic cosine \(K=2\)
+clustering, nearest-neighbor label upscale, and permutation-invariant mIoU-then-ARI
+evaluation.
+
+\begin{table}[H]
+\caption{Single frozen pyramid levels on RWTD. Native and matched rows report mean mIoU / ARI over 253 images.}
+\label{tab:fpn_single_levels}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Level & Native grid & Native mIoU / ARI & Matched-64 mIoU / ARI \\
+\midrule
+\texttt{fpn\_0} & \(256\times256\) & 0.4776 / 0.1552 & 0.5719 / 0.2908 \\
+\texttt{fpn\_1} & \(128\times128\) & 0.5641 / 0.2737 & 0.6773 / 0.4477 \\
+\texttt{fpn\_2} & \(64\times64\) & 0.8901 / 0.8100 & 0.8901 / 0.8100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Matching the finer levels to \(64\times64\) improves both metrics, but \texttt{fpn\_2}
+remains the strongest single level. The native and matched \texttt{fpn\_2} rows are the
+same computation, not two independent confirmations, because that representation is
+already \(64\times64\).
+
+For fusion, all inputs are first matched to \(64\times64\), then concatenated before the
+same fixed readout. Equal-weight vector addition is not applicable: the levels have
+different channel dimensions (32, 64, and 256), and a learned or arbitrary projection
+would change the fixed-probe question.
+
+\begin{table}[H]
+\caption{Predeclared multiscale fusions on RWTD (mean mIoU / ARI).}
+\label{tab:fpn_fusions}
+\centering
+\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+Fusion & mIoU / ARI \\
+\midrule
+\texttt{fpn\_0}+\texttt{fpn\_1} & 0.6800 / 0.4619 \\
+\texttt{fpn\_0}+\texttt{fpn\_2} & 0.7985 / 0.6573 \\
+\texttt{fpn\_1}+\texttt{fpn\_2} (C12) & 0.8796 / 0.7907 \\
+all three & 0.8257 / 0.7025 \\
+late consensus & 0.8040 / 0.6526 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Paired mIoU differences versus \texttt{fpn\_2}; 10,000 bootstrap resamples.}
+\label{tab:fpn_paired_stats}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Comparison & \(\Delta\) mIoU & 95\% CI \\
+\midrule
+\texttt{fpn\_1}--\texttt{fpn\_2}, native & -0.326010 & [-0.351420, -0.300194] \\
+\texttt{fpn\_1}--\texttt{fpn\_2}, matched & -0.212890 & [-0.237504, -0.187244] \\
+\texttt{fpn\_0}--\texttt{fpn\_2}, native & -0.412587 & [-0.437025, -0.388213] \\
+\texttt{fpn\_0}--\texttt{fpn\_2}, matched & -0.318223 & [-0.345530, -0.291158] \\
+C12--\texttt{fpn\_2} & -0.010518 & [-0.026405, +0.005306] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The best fusion, C12, has \(\Delta\mathrm{mIoU}=-0.010518\) with 95\% CI
+\([-0.026405,+0.005306]\). Thus no predeclared fusion provides a statistically supported
+improvement over \texttt{fpn\_2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../rebuttal/fpn_ablation/fpn_ablation_qualitative_panel.pdf}
+    \caption{Frozen pyramid-level and fusion examples. The panel deliberately includes image 319, a counterexample in which the finer \texttt{fpn\_0} representation substantially outperforms \texttt{fpn\_2}; the aggregate result is not universal per image.}
+    \label{fig:fpn_ablation_examples}
+\end{figure}
 
 \section{Paired Statistical Support}
 \label{app:paired_stats}
