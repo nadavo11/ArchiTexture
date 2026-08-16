@@ -13,16 +13,16 @@ runner: ${handoff_root}/code/run_texturesam2_acute_learned_rescue.py
 code_pythonpath: ${handoff_root}/code
 
 assets:                            # path : expected_sha256 (file) or content-digest (dir)
-  encoder:      {path: ${handoff_root}/encoder/ptd_encoder_swinb_pre_ring.pt,               sha256: b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c}
-  v3_bundle:    {path: ${handoff_root}/bundles/v3/ptd_v3_graph_bundle_sanitized.pkl,         sha256: 39a0421feaebf6d43d789b2e1c2bfab09556121636b06f2f589904465591082c}
-  v4_bundle:    {path: ${handoff_root}/bundles/v4/ptd_v4_set_bundle_sanitized.pkl,           sha256: ae7b6cf59632d8c999677690b56fcb56f2c4f5bde51835b4bcb87046c07660e1}
-  v6_bundle:    {path: ${handoff_root}/bundles/v6/ptd_v6_coverage_bundle_sanitized.pkl,      sha256: 5eae5a3b34c22fceae76837aa8983e0954d9663c8854eabf639c9d51acf90966}
-  v8_bundle:    {path: ${handoff_root}/bundles/v8/ptd_v8_partition_bundle_sanitized_cuda.pkl, sha256: ae8bfebf47d3a7e7c2f9a7cdb8dc050753d226a8fe56d3273273e83f4730262c}
-  rescue_bundle:{path: ${handoff_root}/bundles/rescue/ptd_acute_rescue_repairmix_s256_safe_logreg_candidate.pkl, sha256: 24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd}
-  rescue_metrics:{path: ${handoff_root}/bundles/rescue/ptd_acute_rescue_repairmix_s256_safe_logreg_candidate_metrics.json}
-  bank:         {path: ${handoff_root}/proposal_bank/payload,   content_digest: bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c}
-  v9_masks:     {path: ${handoff_root}/v9_masks/masks}
-  expected_predictions: {path: ${handoff_root}/predictions/masks}
+  encoder:      {path: "${handoff_root}/encoder/ptd_encoder_swinb_pre_ring.pt",               sha256: b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c}
+  v3_bundle:    {path: "${handoff_root}/bundles/v3/ptd_v3_graph_bundle_sanitized.pkl",         sha256: 39a0421feaebf6d43d789b2e1c2bfab09556121636b06f2f589904465591082c}
+  v4_bundle:    {path: "${handoff_root}/bundles/v4/ptd_v4_set_bundle_sanitized.pkl",           sha256: ae7b6cf59632d8c999677690b56fcb56f2c4f5bde51835b4bcb87046c07660e1}
+  v6_bundle:    {path: "${handoff_root}/bundles/v6/ptd_v6_coverage_bundle_sanitized.pkl",      sha256: 5eae5a3b34c22fceae76837aa8983e0954d9663c8854eabf639c9d51acf90966}
+  v8_bundle:    {path: "${handoff_root}/bundles/v8/ptd_v8_partition_bundle_sanitized_cuda.pkl", sha256: ae8bfebf47d3a7e7c2f9a7cdb8dc050753d226a8fe56d3273273e83f4730262c}
+  rescue_bundle: {path: "${handoff_root}/bundles/rescue/ptd_acute_rescue_repairmix_s256_safe_logreg_candidate.pkl", sha256: 24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd}
+  rescue_metrics: {path: "${handoff_root}/bundles/rescue/ptd_acute_rescue_repairmix_s256_safe_logreg_candidate_metrics.json"}
+  bank:         {path: "${handoff_root}/proposal_bank/payload",   content_digest: bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c}
+  v9_masks:     {path: "${handoff_root}/v9_masks/masks"}
+  expected_predictions: {path: "${handoff_root}/predictions/masks"}
 
 # NOTE: the working-copy v4/v6/v8/rescue pickles must have their embedded v3_bundle_path repointed to
 # the handoff v3 bundle (they store Gal's absolute /home/galoren path). See reproduce_deployed_rwtd.py --repath.

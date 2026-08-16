@@ -1,0 +1,139 @@
+{
+  "audit_date_utc": "2026-08-16",
+  "branch": "gal-artifact-verification",
+  "base_commit": "10be60aa",
+  "verdicts": {
+    "analysis_reproduction": "EXACT",
+    "deployed_inference_reproduction": "EXACT",
+    "historical_retraining_reproduction": "PARTIAL"
+  },
+  "level1": {
+    "verdict": "EXACT",
+    "command": "python reproduce_main.py --config configs/wacv_main.yaml",
+    "exit_code": 0,
+    "checks_passed": 18,
+    "checks_total": 18,
+    "checks_failed": 0,
+    "blocked_recorded_not_synthesized": [
+      "supervision scaling (outside the frozen final campaign; no values synthesized)",
+      "exact historical retraining (Stage-A/repair scene-pair manifests and deployed seed unavailable)"
+    ],
+    "report": "artifact/REPRODUCTION_REPORT.md",
+    "note_on_prior_claim": "A previously circulated '21/21 PASS' is not what this repository produces; both the committed and the regenerated report say 18/18.",
+    "fpn_ablation_side_check": {
+      "command": "python scripts/feature_clustering/run_fpn_level_ablation.py --verify-existing",
+      "failures": 0,
+      "checks": 28,
+      "prediction_hashes_verified": 2783
+    },
+    "additional_blocked_in_source_artifacts": [
+      "results/proposal_baselines F1/F2/F3/F5/F6 (never run)",
+      "results/proposal_availability topk_curve k in {1,3,5,10} (ranked per-proposal scores not retained)"
+    ]
+  },
+  "level2": {
+    "verdict": "EXACT",
+    "command": "python reproduce_deployed_rwtd.py --config configs/deployed_rwtd.yaml --repath --compare",
+    "exit_code": 0,
+    "images_compared": 256,
+    "byte_identical": 256,
+    "differing": 0,
+    "missing": 0,
+    "headline": "256 / 256 byte-identical PASS",
+    "recomputed_metrics": {
+      "acute_miou": 0.7641839986254058,
+      "v9_core_miou": 0.7457527132045461,
+      "delta_miou_vs_v9": 0.018431285420859787
+    },
+    "expected_metrics_from_config": {
+      "acute_miou": 0.7641839986254058,
+      "official_noagg_iou_full256": 0.46110414433944885
+    },
+    "metrics_match": true,
+    "asset_gates": {
+      "total": 8,
+      "matched": 8,
+      "hashes": {
+        "encoder_ptd_encoder_swinb_pre_ring.pt": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+        "v3_graph_bundle": "39a0421feaebf6d43d789b2e1c2bfab09556121636b06f2f589904465591082c",
+        "v4_set_bundle": "ae7b6cf59632d8c999677690b56fcb56f2c4f5bde51835b4bcb87046c07660e1",
+        "v6_coverage_bundle": "5eae5a3b34c22fceae76837aa8983e0954d9663c8854eabf639c9d51acf90966",
+        "v8_partition_bundle": "ae8bfebf47d3a7e7c2f9a7cdb8dc050753d226a8fe56d3273273e83f4730262c",
+        "rescue_bundle_safe_switch_plus_gain": "24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd",
+        "proposal_bank_payload_content_digest": "bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c",
+        "v9_masks": "present (no pinned hash)"
+      }
+    },
+    "components_exercised": {
+      "images": 256,
+      "proposal_bank_masks": 9740,
+      "proposal_bank_mean_per_image": 38.05,
+      "proposal_bank_min_per_image": 29,
+      "proposal_bank_max_per_image": 51,
+      "encoder": "timm:swin_base_patch4_window7_224, 512-D, 56 classes",
+      "learned_bundles": [
+        "v3",
+        "v4",
+        "v6",
+        "v8"
+      ],
+      "repair_models": [
+        "logreg_balanced safe-switch",
+        "HistGradientBoostingRegressor gain"
+      ],
+      "core_masks": "v9_masks/masks"
+    },
+    "environment": {
+      "python": "external/gal_env/openworldsam_reproducer/bin/python",
+      "torch": "2.5.1+cu121",
+      "scikit_learn": "1.7.2",
+      "timm": "0.6.13",
+      "pythonnousersite": true
+    },
+    "defects_found": [
+      {
+        "id": "D1",
+        "severity": "blocking",
+        "summary": "configs/deployed_rwtd.yaml is not parseable YAML as shipped.",
+        "detail": "Unquoted ${handoff_root} inside flow mappings, plus two keys with no space after the colon (rescue_bundle:, rescue_metrics:). yaml.safe_load raises ParserError. Present in the committed version at HEAD, so the advertised one-command deployed reproduction has never run from a clean checkout.",
+        "status": "FIXED in this audit by quoting ten path values and adding two spaces; no hash, path, or expected value changed"
+      },
+      {
+        "id": "D2",
+        "severity": "high",
+        "summary": "--repath mutates four bundle pickles in place, permanently breaking the hash gate.",
+        "detail": "repath() rewrites v4/v6/v8/rescue to repoint an embedded absolute path, changing their SHA-256. validate() then fails and the script exits 2 before doing any work, so a user gets exactly one successful run. Pristine copies in GAL_DEPLOYED_BINARY_HANDOFF.zip hash to exactly the four config values, confirming the config is right and the working copies were mutated.",
+        "status": "NOT FIXED - needs a design decision (write to a copy, or record a post-repath hash). Workaround: restore the four pickles from the zip."
+      }
+    ]
+  },
+  "level3": {
+    "verdict": "PARTIAL",
+    "retained": [
+      "training code (run_strict_ptd_* and rescue trainer), six scripts SHA-256-pinned in configs/no_leakage_lock_manifest.json",
+      "generated training-scene counts (480 / 900 / 270 / 1800 / 160 / 256)",
+      "exact training configs: pair_threshold 0.44, selector thresholds 0.30 / 0.35 / 0.41, coverage_tau_area, coverage_tau_cov, separation_tau, repair_core_prob 0.85, oracle_slack 0.01",
+      "dependency versions (environment_deployed.yml, requirements_deployed_lock.txt, package_versions.tsv, conda history)",
+      "model initialization for the encoder (timm ImageNet-pretrained swin_base_patch4_window7_224)",
+      "learner versions (feature_version strings in every bundle)",
+      "the trained weights themselves, all hash-pinned"
+    ],
+    "reconstructable": [
+      "the training procedure end to end: same code, same hyperparameters, same generator, same scene counts, same dependency versions can be re-executed today"
+    ],
+    "missing": [
+      "generated training-scene manifests (which scenes)",
+      "source pair manifests (which texture pair per scene)",
+      "split membership (train vs val assignment)",
+      "sample ordering",
+      "global seed",
+      "per-library seeds (numpy / torch / scikit-learn)"
+    ],
+    "ambiguous": [
+      "model initialization for the tree and linear learners - not applicable rather than missing, but not explicitly recorded either"
+    ],
+    "what_cannot_be_made_historically_identical": "The specific trained bundles. Without scene manifests, split membership, sample ordering, and seeds, a rerun draws a different sample of synthetic scenes and a different train/val partition, so the weights differ and the reported inference numbers are not reproduced bit-for-bit. This is a retention gap, not a methodological one.",
+    "seed1337_note": "The string seed1337 appears only in secondary prose (rebuttal/ALGORITHM_*.md), never in a training artifact. It must not be presented as the recorded deployed seed."
+  },
+  "paper_ready_wording": "The released artifact supports two levels of reproduction exactly. A single analysis command regenerates every reported table, statistic, and figure from frozen per-image outputs (18/18 checks pass), and a second command re-executes the recovered deployed RWTD inference pipeline from hash-verified assets, reproducing all 256 retained prediction masks byte-for-byte. Historical retraining is only partially reproducible: the training code, hyperparameters, scene counts, and dependency versions are archived, but the generated training-scene manifests, split membership, sample ordering, and random seeds are not, so the learned bundles can be retrained by the same procedure without being recreated bit-identically. We therefore claim exact analysis and exact deployed-inference reproducibility, and explicitly not exact historical retraining reproducibility."
+}
