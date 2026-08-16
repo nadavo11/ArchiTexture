@@ -51,8 +51,8 @@
     },
     "metrics_match": true,
     "asset_gates": {
-      "total": 8,
-      "matched": 8,
+      "total": 7,
+      "matched": 7,
       "hashes": {
         "encoder_ptd_encoder_swinb_pre_ring.pt": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
         "v3_graph_bundle": "39a0421feaebf6d43d789b2e1c2bfab09556121636b06f2f589904465591082c",
@@ -62,7 +62,8 @@
         "rescue_bundle_safe_switch_plus_gain": "24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd",
         "proposal_bank_payload_content_digest": "bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c",
         "v9_masks": "present (no pinned hash)"
-      }
+      },
+      "note": "7 checksum gates (6 file SHA-256 + 1 directory content digest) all MATCH; 3 further assets (rescue_metrics, v9_masks, expected_predictions) are presence-checked only."
     },
     "components_exercised": {
       "images": 256,

@@ -67,7 +67,7 @@ rule, never in which images are scored.
 
 **S06.** Under Family A on the matched 253, a ground-truth-selected best single proposal from the
 frozen bank reaches **0.889871 / 0.810135**, while the automatic pipeline on the identical bank reaches
-**0.768235 / 0.684167** — a **0.1217 mIoU** selection-and-grouping shortfall.
+**0.768235 / 0.684167** — a **0.1216 mIoU** selection-and-grouping shortfall (0.889871 - 0.768235 = 0.121636; quoting it as 0.122 avoids the rounding mismatch against the printed 4-dp values).
 *(`results/proposal_availability/per_image_availability.csv`, recomputed this audit)*
 
 **S07.** The full-256 Family-A equivalents are **0.887980 / 0.808329** (oracle) and
@@ -108,7 +108,7 @@ and `rwtd_label_hparam_search: false` with SHA-256 pins on six training/eval scr
 exits 0 with **18/18 checks passed**, regenerating Tables 1-3, bootstrap intervals, and failure audits
 from frozen per-image artifacts. *(executed this audit)*
 
-**S16.** Deployed-inference reproduction is exact: all eight hash gates MATCH and the pipeline
+**S16.** Deployed-inference reproduction is exact: all seven checksum gates MATCH (6 file hashes plus the proposal-bank content digest) and the pipeline
 regenerates the retained predictions **byte-for-byte on all 256 images**. *(executed this audit; see
 `artifact/audits/reproducibility_three_levels.json`)*
 
@@ -147,7 +147,7 @@ run — `results/proposal_baselines/summary.csv` records `F3_texture_homogeneity
 **N02.** Do **not** cite `0.9197 / 0.8416` as the finite-family oracle. The artifact says
 0.9319/0.8609 (matched-253) or 0.9317/0.8597 (full-256).
 
-**N03.** Do **not** cite a `0.0854` mIoU gap. The supported gaps are **0.1217** (matched-253) and
+**N03.** Do **not** cite a `0.0854` mIoU gap. The supported gaps are **0.1216** (matched-253) and
 **0.1238** (full-256).
 
 **N04.** Do **not** make any cross-family numerical comparison. 0.7642 (Family A) and 0.4611

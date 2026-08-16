@@ -73,7 +73,7 @@ before submission.
 > On the same 253 images and under the same partition-invariant evaluator, a ground-truth-selected
 > best single proposal from the frozen deployed bank reaches 0.8899 mIoU / 0.8101 ARI, while the
 > automatic pipeline operating on that identical bank reaches 0.7682 mIoU / 0.6842 ARI. The
-> 0.1217 mIoU shortfall is therefore a selection-and-grouping loss, not a proposal-availability
+> 0.1216 mIoU shortfall is therefore a selection-and-grouping loss, not a proposal-availability
 > loss: the bank already contains a mask that scores far higher than the one the method commits to.
 
 The same sentence on full-256, if the paper prefers to stay on that population throughout:
@@ -94,6 +94,6 @@ Both variants are fully supported. **Pick one population and state it.**
 - **"a good proposal is available on 95.7% of images, so selection is the only problem"** — the
   `>=0.5` coverage figure (245/256) and the mean-mIoU figure measure different things, and 2/256
   images have no suitable finite-family candidate at all.
-- **"the automatic method underuses the bank by 0.0854/0.1217/0.1238"** without naming the
+- **"the automatic method underuses the bank by 0.0854/0.1216/0.1238"** without naming the
   population — the three numbers differ only by population and are easy to mix up.
 - Anything that compares these Family-A values to the Family-B values (0.4645, 0.4684, 0.1630).
