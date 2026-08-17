@@ -1,3 +1,9 @@
+> **SUPERSEDED for paper use — see `rwtd_unified_complete_partitions.md`.**
+> The open confound flagged in this file's closing section has since been resolved: methods whose
+> defined output is a binary partition are now evaluated with their mask *and* its complement, which
+> takes all seven of them to full 506/506 coverage. This file remains valid as the denominator-only
+> view and as the decomposition of the two effects. Do not quote its numbers as current.
+
 # Fixed-denominator RWTD evaluation of automatic methods
 
 **Same images, same ground-truth regions, same scoring rule, same denominator.**
