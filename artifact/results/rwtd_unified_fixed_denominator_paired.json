@@ -1,0 +1,73 @@
+{
+  "seed": 0,
+  "draws": 20000,
+  "n_regions": 506,
+  "comparisons": {
+    "Learned grouping with safe repair minus TextureSAM public checkpoint [miou]": {
+      "n": 506,
+      "mean_diff": -0.06534761291540822,
+      "ci_lo": -0.10451280202558612,
+      "ci_hi": -0.026823433905181496,
+      "median_diff": 0.0,
+      "p_permutation": 0.000999950002499875,
+      "wins": 245,
+      "ties": 13,
+      "losses": 248
+    },
+    "Learned grouping with safe repair minus TextureSAM public checkpoint [ari]": {
+      "n": 506,
+      "mean_diff": -0.010031157041772864,
+      "ci_lo": -0.04437196234526189,
+      "ci_hi": 0.023323230037806605,
+      "median_diff": 0.024903603923429413,
+      "p_permutation": 0.5750212489375531,
+      "wins": 324,
+      "ties": 13,
+      "losses": 169
+    },
+    "Learned grouping with safe repair minus Default SAM2.1-small [miou]": {
+      "n": 506,
+      "mean_diff": 0.22806468413248196,
+      "ci_lo": 0.18794074717195725,
+      "ci_hi": 0.26836088183971424,
+      "median_diff": 0.007406650200936331,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 256,
+      "ties": 0,
+      "losses": 250
+    },
+    "Learned grouping with safe repair minus Default SAM2.1-small [ari]": {
+      "n": 506,
+      "mean_diff": 0.3697985968761653,
+      "ci_lo": 0.3284622029141099,
+      "ci_hi": 0.4098232068007921,
+      "median_diff": 0.49654169462371717,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 352,
+      "ties": 0,
+      "losses": 154
+    },
+    "TextureSAM public checkpoint minus Default SAM2.1-small [miou]": {
+      "n": 506,
+      "mean_diff": 0.2934122970478901,
+      "ci_lo": 0.2676062301890593,
+      "ci_hi": 0.31909939586072394,
+      "median_diff": 0.260236439817057,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 426,
+      "ties": 0,
+      "losses": 80
+    },
+    "TextureSAM public checkpoint minus Default SAM2.1-small [ari]": {
+      "n": 506,
+      "mean_diff": 0.3798297539179381,
+      "ci_lo": 0.35089773237518496,
+      "ci_hi": 0.40911519693318626,
+      "median_diff": 0.36661371577107676,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 436,
+      "ties": 0,
+      "losses": 70
+    }
+  }
+}

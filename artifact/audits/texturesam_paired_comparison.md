@@ -1,5 +1,12 @@
 # Paired comparison against TextureSAM
 
+> **SUPERSEDED for paper use — see `artifact/results/rwtd_unified_fixed_denominator.md`.**
+> The analysis below is correct as an account of the *released* evaluator, whose denominator is
+> method-dependent. The fixed-denominator evaluation scores all methods on all 506 regions and finds
+> the ARI difference **not** distinguishable from zero (−0.0100, 95% CI [−0.0444, +0.0233], p = 0.58)
+> and the mIoU difference significantly negative (−0.0653, p = 0.001). Convention B in §4 below
+> anticipated this. Do not quote the +0.0995 figure as a current claim.
+
 # ARI DIFFERENCE STATISTICALLY SUPPORTED
 
 ...under the released evaluator's own aggregation rule, on the ground-truth regions both methods
