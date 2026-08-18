@@ -1,0 +1,50 @@
+{
+  "sam2.1-small": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/sam2_1-small"
+  },
+  "dinov2": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/dinov2"
+  },
+  "clip": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/clip"
+  },
+  "rgb-lab-gabor": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/rgb-lab-gabor"
+  },
+  "random": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/random"
+  },
+  "sam2.1-large": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/sam2_1-large"
+  },
+  "dinov3": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/dinov3"
+  },
+  "mask2former": {
+    "n": 253,
+    "n_exact_match": 253,
+    "max_abs_delta": 0.0,
+    "export_dir": "artifact/results/feature_probe_masks/mask2former"
+  }
+}

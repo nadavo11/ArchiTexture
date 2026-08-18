@@ -1,0 +1,24 @@
+experiment,analysis,output_type,gt_used_to_build_prediction,n_images,n_gt_regions,n_regions_with_eligible_prediction,miou,ari,prediction_artifact
+SAM2.1-small,feature,partition,no,253,506,506,0.46760056375283354,0.8099588641103149,artifact/results/feature_probe_masks/sam2_1-small
+DINOv3-ViT-S/16,feature,partition,no,253,506,506,0.4733684135242557,0.763227704105018,artifact/results/feature_probe_masks/dinov3
+SAM2.1-large,feature,partition,no,253,506,506,0.4481844947044414,0.7254983560811678,artifact/results/feature_probe_masks/sam2_1-large
+Mask2Former-Swin-S,feature,partition,no,253,506,506,0.4511221937332332,0.7109453886446144,artifact/results/feature_probe_masks/mask2former
+DINOv2-small,feature,partition,no,253,506,506,0.47517814330340474,0.5524956688840309,artifact/results/feature_probe_masks/dinov2
+CLIP ViT-B/32,feature,partition,no,253,506,506,0.4301637988363575,0.48362169820091677,artifact/results/feature_probe_masks/clip
+RGB/Lab/Gabor,feature,partition,no,253,506,506,0.38922012847686793,0.40373250226397456,artifact/results/feature_probe_masks/rgb-lab-gabor
+Random features,feature,partition,no,253,506,506,0.3234298446320819,0.0003092211791489055,artifact/results/feature_probe_masks/random
+Best single proposal,availability,partition,yes,253,506,506,0.517771930033758,0.8101352723691422,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/single_proposal_oracle/official_export_common253
+Best grouped candidate,availability,partition,yes,253,506,506,0.34900013156616,0.2562563024186723,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/compatible_component_oracle/official_export_common253
+Best top-k union,availability,partition,yes,253,506,506,0.5004071056825206,0.6995667821849999,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/topk_union_oracle/official_export_common253
+Best repair candidate,availability,partition,yes,253,506,506,0.49089507138020644,0.7432030893962658,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/rescue_candidate_oracle/official_export_common253
+Best finite-family candidate,availability,partition,yes,253,506,506,0.5137240930123718,0.8609258150230745,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/bank_upper_bound_oracle/official_export_common253
+Learned grouping with safe repair,automatic,partition,no,253,506,506,0.4935245158947115,0.6841667111208448,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/release_swinb_full256_audit/official_export_common253
+"Learned grouping, no repair",automatic,partition,no,253,506,506,0.490458002841451,0.6610766836359884,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_oracles_rwtd_full256/core_v9/official_export_common253
+Learned one-proposal selector,automatic,partition,no,253,506,506,0.48365584725602384,0.5447718187627182,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/final_round_learned_single_selector_rwtd/official_export_common253
+Medoid single proposal,automatic,partition,no,253,506,506,0.47011033736047764,0.5214457195293679,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_generic_bank_baselines_rwtd/proposal_medoid_single/official_export_common253
+Agglomerative grouping,automatic,partition,no,253,506,506,0.42677993078781845,0.5901648099702905,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_generic_bank_baselines_rwtd/agglomerative_bipartition/official_export_common253
+Spectral bipartition,automatic,partition,no,253,506,506,0.4308900480459244,0.5932673659523425,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_generic_bank_baselines_rwtd/spectral_bipartition/official_export_common253
+Greedy similarity merge,automatic,partition,no,253,506,506,0.4287116069574743,0.5224069436273205,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_generic_bank_baselines_rwtd/greedy_similarity_merge/official_export_common253
+Affinity-threshold connected components,automatic,partition,no,253,506,506,0.352686477018262,0.3127508850471099,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/reviewer_generic_bank_baselines_rwtd/affinity_threshold_cc/official_export_common253
+TextureSAM public checkpoint,automatic,mask_set,no,253,506,493,0.4563827197554645,0.6004584873164492,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/repro_upstream_eval/official_0p3_masks
+Default SAM2.1-small,automatic,mask_set,no,253,506,506,0.16297042270757434,0.2206287333985111,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/sam2_original_baselines_20260313/rwtd/masks

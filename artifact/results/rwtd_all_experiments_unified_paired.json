@@ -1,0 +1,67 @@
+{
+  "seed": 0,
+  "draws": 20000,
+  "n_regions": 506,
+  "comparisons": {
+    "Learned grouping with safe repair minus TextureSAM public checkpoint [miou]": {
+      "n": 506,
+      "mean_diff": 0.03714179613924704,
+      "ci_lo": 0.011674072357415138,
+      "ci_hi": 0.06265879020754449,
+      "p_permutation": 0.004849757512124394,
+      "wins": 347,
+      "ties": 0,
+      "losses": 159
+    },
+    "Learned grouping with safe repair minus TextureSAM public checkpoint [ari]": {
+      "n": 506,
+      "mean_diff": 0.08370822380439544,
+      "ci_lo": 0.0543954358074276,
+      "ci_hi": 0.11288064402272542,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 362,
+      "ties": 0,
+      "losses": 144
+    },
+    "Learned grouping with safe repair minus Default SAM2.1-small [miou]": {
+      "n": 506,
+      "mean_diff": 0.33055409318713724,
+      "ci_lo": 0.3109279756166443,
+      "ci_hi": 0.35001177234071584,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 469,
+      "ties": 0,
+      "losses": 37
+    },
+    "Learned grouping with safe repair minus Default SAM2.1-small [ari]": {
+      "n": 506,
+      "mean_diff": 0.46353797772233357,
+      "ci_lo": 0.4297606954800826,
+      "ci_hi": 0.49764747214237137,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 400,
+      "ties": 0,
+      "losses": 106
+    },
+    "Learned grouping with safe repair minus Learned grouping, no repair [miou]": {
+      "n": 506,
+      "mean_diff": 0.0030665130532605326,
+      "ci_lo": -0.0023684724013723815,
+      "ci_hi": 0.008504035090209845,
+      "p_permutation": 0.28028598570071495,
+      "wins": 23,
+      "ties": 466,
+      "losses": 17
+    },
+    "Learned grouping with safe repair minus Learned grouping, no repair [ari]": {
+      "n": 506,
+      "mean_diff": 0.023090027484856356,
+      "ci_lo": 0.009156076734983642,
+      "ci_hi": 0.03823747127694214,
+      "p_permutation": 0.0015999200039998,
+      "wins": 28,
+      "ties": 466,
+      "losses": 12
+    }
+  }
+}
