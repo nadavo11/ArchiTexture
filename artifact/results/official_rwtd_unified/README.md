@@ -46,6 +46,16 @@ of the 2,024 masks is checksummed in `feature_mask_checksums.json`.
 | `LEGACY_TO_OFFICIAL_RECONCILIATION.md` | Every legacy value, classified |
 | `rwtd_old_to_unified_reconciliation.md` | Old → unified per-row reconciliation |
 | `OFFICIAL_RESULTS_FOR_WRITER.md` | The short sheet the writing agent should use |
+| `FPN_UNIFIED_RESULTS.md` | FPN level/fusion results, paired statistics, qualitative panel |
+| `fpn_unified_levels_and_fusion.csv` | All 11 FPN arms, six decimals |
+| `fpn_unified_paired_statistics.json` | FPN paired comparisons vs `fpn_2` |
+| `fpn_unified_per_image.csv` | FPN per-image scores (mean of the image's two region rows) |
+| `fpn_unified_meta.json` | Per-image aggregation definition; `fpn_2` native≡matched flag |
+| `fpn_unified_qualitative_panel.{pdf,png}` | Panel from unified exports, unified annotations only |
+| `fpn_unified_qualitative_manifest.json` | Deterministic case selection; image-319 verdict |
+| `FEATURE_CONTROL_PAIRED_STATISTICS.md` | SAM2.1-small vs every feature control |
+| `feature_control_paired_statistics.{json,csv}` | The same, machine-readable |
+| `PROPOSAL_SOURCE_SWAP_STATUS.md` | Original-bank artifact mapping; SAM2.1-large swap not available |
 
 ## Headline numbers
 

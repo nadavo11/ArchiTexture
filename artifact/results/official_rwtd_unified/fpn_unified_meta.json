@@ -1,0 +1,4 @@
+{
+  "per_image_aggregation": "mean over the image's two annotated-region rows",
+  "fpn2_native_equals_matched": true
+}

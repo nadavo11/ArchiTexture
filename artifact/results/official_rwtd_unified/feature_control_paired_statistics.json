@@ -1,0 +1,152 @@
+{
+  "seed": 0,
+  "draws": 20000,
+  "n_regions": 506,
+  "unit": "annotated ground-truth region",
+  "test": "paired bootstrap percentile CI + paired sign-flip permutation",
+  "reference": "SAM2.1-small",
+  "commit": "42b3ce8aea87a08fb36655dc2180c81905618bd6",
+  "source": "artifact/results/official_rwtd_unified/rwtd_all_experiments_unified_per_region.csv",
+  "comparisons": {
+    "SAM2.1-small minus DINOv3-ViT-S/16 [ari]": {
+      "n": 506,
+      "mean_diff": 0.04673116000632411,
+      "ci_lo": 0.02460628355840909,
+      "ci_hi": 0.06843436441913535,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 396,
+      "ties": 0,
+      "losses": 110
+    },
+    "SAM2.1-small minus DINOv3-ViT-S/16 [miou]": {
+      "n": 506,
+      "mean_diff": -0.005767849769762844,
+      "ci_lo": -0.015336652465573123,
+      "ci_hi": 0.003444040542154143,
+      "p_permutation": 0.22353882305884706,
+      "wins": 368,
+      "ties": 0,
+      "losses": 138
+    },
+    "SAM2.1-small minus SAM2.1-large [ari]": {
+      "n": 506,
+      "mean_diff": 0.08446050802885377,
+      "ci_lo": 0.055615153743606725,
+      "ci_hi": 0.11389703910624996,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 220,
+      "ties": 0,
+      "losses": 286
+    },
+    "SAM2.1-small minus SAM2.1-large [miou]": {
+      "n": 506,
+      "mean_diff": 0.019416069050988145,
+      "ci_lo": 0.010326267057653165,
+      "ci_hi": 0.02855283804925394,
+      "p_permutation": 0.00014999250037498125,
+      "wins": 223,
+      "ties": 0,
+      "losses": 283
+    },
+    "SAM2.1-small minus Mask2Former-Swin-S [ari]": {
+      "n": 506,
+      "mean_diff": 0.09901347546403162,
+      "ci_lo": 0.06836442512358695,
+      "ci_hi": 0.13055781018552373,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 334,
+      "ties": 0,
+      "losses": 172
+    },
+    "SAM2.1-small minus Mask2Former-Swin-S [miou]": {
+      "n": 506,
+      "mean_diff": 0.01647837001916996,
+      "ci_lo": 0.006871133020335969,
+      "ci_hi": 0.02608063442238142,
+      "p_permutation": 0.0007499625018749063,
+      "wins": 308,
+      "ties": 0,
+      "losses": 198
+    },
+    "SAM2.1-small minus DINOv2-small [ari]": {
+      "n": 506,
+      "mean_diff": 0.2574631952225296,
+      "ci_lo": 0.2296981520640267,
+      "ci_hi": 0.28458238573923417,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 438,
+      "ties": 0,
+      "losses": 68
+    },
+    "SAM2.1-small minus DINOv2-small [miou]": {
+      "n": 506,
+      "mean_diff": -0.007577579550988142,
+      "ci_lo": -0.020142369941235177,
+      "ci_hi": 0.004840726743967388,
+      "p_permutation": 0.2351882405879706,
+      "wins": 358,
+      "ties": 0,
+      "losses": 148
+    },
+    "SAM2.1-small minus CLIP ViT-B/32 [ari]": {
+      "n": 506,
+      "mean_diff": 0.32633716590592887,
+      "ci_lo": 0.29809460388326586,
+      "ci_hi": 0.35380300870697623,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 456,
+      "ties": 0,
+      "losses": 50
+    },
+    "SAM2.1-small minus CLIP ViT-B/32 [miou]": {
+      "n": 506,
+      "mean_diff": 0.03743676491679842,
+      "ci_lo": 0.027237796793883398,
+      "ci_hi": 0.047420296205385376,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 413,
+      "ties": 0,
+      "losses": 93
+    },
+    "SAM2.1-small minus RGB/Lab/Gabor [ari]": {
+      "n": 506,
+      "mean_diff": 0.4062263618470356,
+      "ci_lo": 0.3768935237792046,
+      "ci_hi": 0.43472385782005923,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 466,
+      "ties": 0,
+      "losses": 40
+    },
+    "SAM2.1-small minus RGB/Lab/Gabor [miou]": {
+      "n": 506,
+      "mean_diff": 0.0783804352770751,
+      "ci_lo": 0.06983127860301384,
+      "ci_hi": 0.08701105762424408,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 463,
+      "ties": 0,
+      "losses": 43
+    },
+    "SAM2.1-small minus Random features [ari]": {
+      "n": 506,
+      "mean_diff": 0.8096496429304348,
+      "ci_lo": 0.7880708910257115,
+      "ci_hi": 0.8299478772886018,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 500,
+      "ties": 0,
+      "losses": 6
+    },
+    "SAM2.1-small minus Random features [miou]": {
+      "n": 506,
+      "mean_diff": 0.1441707191237154,
+      "ci_lo": 0.13633919255834487,
+      "ci_hi": 0.15219835724995553,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 485,
+      "ties": 0,
+      "losses": 21
+    }
+  }
+}

@@ -2,8 +2,8 @@
   "package": "official_rwtd_unified",
   "version": "1.0.0",
   "status": "OFFICIAL",
-  "created_utc": "2026-08-18T09:52:22Z",
-  "git_commit": "6ac5c03255e6adb83e5cf2360204ff09b0bfea7b",
+  "created_utc": "2026-08-18T11:51:06Z",
+  "git_commit": "42b3ce8aea87a08fb36655dc2180c81905618bd6",
   "git_branch": "gal-artifact-verification",
   "scorer": {
     "path": "scripts/eval_rwtd_unified.py",

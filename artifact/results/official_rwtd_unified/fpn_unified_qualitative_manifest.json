@@ -1,0 +1,73 @@
+{
+  "selection_rule": "deterministic argmax/argmin on unified per-image ARI",
+  "per_image_aggregation": "mean over the image's two annotated-region rows",
+  "annotations": "unified ARI / mIoU only",
+  "commit": "42b3ce8aea87a08fb36655dc2180c81905618bd6",
+  "cases": [
+    {
+      "image_id": 268,
+      "reason": "fpn_2 best",
+      "B0_ari": 0.1219115555,
+      "B0_miou": 0.3508904002,
+      "B1_ari": 0.2773479017,
+      "B1_miou": 0.3692551506,
+      "B2_ari": 0.9851626418,
+      "B2_miou": 0.4972212256
+    },
+    {
+      "image_id": 319,
+      "reason": "largest fpn_0 advantage",
+      "B0_ari": 0.8097622322,
+      "B0_miou": 0.4647225372,
+      "B1_ari": 0.4687022067,
+      "B1_miou": 0.4044131277,
+      "B2_ari": 0.1578413471,
+      "B2_miou": 0.3415989322
+    },
+    {
+      "image_id": 451,
+      "reason": "largest fpn_2 advantage",
+      "B0_ari": -0.0782782815,
+      "B0_miou": 0.2790431732,
+      "B1_ari": 0.5196330987,
+      "B1_miou": 0.3921247373,
+      "B2_ari": 0.9323917469,
+      "B2_miou": 0.4836101254
+    },
+    {
+      "image_id": 391,
+      "reason": "median case",
+      "B0_ari": 0.1406040765,
+      "B0_miou": 0.3105337687,
+      "B1_ari": 0.2001594331,
+      "B1_miou": 0.3409722799,
+      "B2_ari": 0.9112549943,
+      "B2_miou": 0.4766256182
+    }
+  ],
+  "image_319_counterexample": {
+    "image_id": 319,
+    "unified_per_image": {
+      "B0": {
+        "ari": 0.8097622322,
+        "miou": 0.4647225372
+      },
+      "B1": {
+        "ari": 0.4687022067,
+        "miou": 0.4044131277
+      },
+      "B2": {
+        "ari": 0.1578413471,
+        "miou": 0.3415989322
+      },
+      "A0": {
+        "ari": 0.0868932291,
+        "miou": 0.3451691362
+      }
+    },
+    "fpn0_matched_beats_fpn2_ari": true,
+    "fpn0_matched_beats_fpn2_miou": true,
+    "fpn0_native_beats_fpn2_ari": false,
+    "rank_of_319_by_fpn0_matched_advantage": 1
+  }
+}

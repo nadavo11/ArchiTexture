@@ -1,0 +1,110 @@
+{
+  "seed": 0,
+  "draws": 20000,
+  "n_regions": 506,
+  "unit": "annotated ground-truth region",
+  "test": "paired bootstrap percentile CI + paired sign-flip permutation",
+  "commit": "42b3ce8aea87a08fb36655dc2180c81905618bd6",
+  "comparisons": {
+    "fpn_1 - fpn_2, native [ari]": {
+      "n": 506,
+      "mean_diff": -0.5362481999113645,
+      "ci_lo": -0.5649830756536499,
+      "ci_hi": -0.5072592345177772,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 36,
+      "ties": 0,
+      "losses": 470
+    },
+    "fpn_1 - fpn_2, native [miou]": {
+      "n": 506,
+      "mean_diff": -0.10283883446366883,
+      "ci_lo": -0.11101529698371718,
+      "ci_hi": -0.09502286142518494,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 33,
+      "ties": 0,
+      "losses": 473
+    },
+    "fpn_1 - fpn_2, matched [ari]": {
+      "n": 506,
+      "mean_diff": -0.36227779151230316,
+      "ci_lo": -0.3901523779065944,
+      "ci_hi": -0.3342185535293019,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 54,
+      "ties": 0,
+      "losses": 452
+    },
+    "fpn_1 - fpn_2, matched [miou]": {
+      "n": 506,
+      "mean_diff": -0.07269194575126149,
+      "ci_lo": -0.0805242064999283,
+      "ci_hi": -0.06530805129722787,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 52,
+      "ties": 0,
+      "losses": 454
+    },
+    "fpn_0 - fpn_2, native [ari]": {
+      "n": 506,
+      "mean_diff": -0.654737554697591,
+      "ci_lo": -0.680993939141556,
+      "ci_hi": -0.6271949925502988,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 20,
+      "ties": 0,
+      "losses": 486
+    },
+    "fpn_0 - fpn_2, native [miou]": {
+      "n": 506,
+      "mean_diff": -0.12681049288775598,
+      "ci_lo": -0.1350816978252922,
+      "ci_hi": -0.11885509448800888,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 20,
+      "ties": 0,
+      "losses": 486
+    },
+    "fpn_0 - fpn_2, matched [ari]": {
+      "n": 506,
+      "mean_diff": -0.519204868372472,
+      "ci_lo": -0.5489986778120867,
+      "ci_hi": -0.48864443394124757,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 26,
+      "ties": 0,
+      "losses": 480
+    },
+    "fpn_0 - fpn_2, matched [miou]": {
+      "n": 506,
+      "mean_diff": -0.10348482225784553,
+      "ci_lo": -0.11197103493695003,
+      "ci_hi": -0.09534336876125557,
+      "p_permutation": 4.999750012499375e-05,
+      "wins": 25,
+      "ties": 0,
+      "losses": 481
+    },
+    "C12 - fpn_2 [ari]": {
+      "n": 506,
+      "mean_diff": -0.01922201887843902,
+      "ci_lo": -0.03727753723272534,
+      "ci_hi": -0.000753985274357435,
+      "p_permutation": 0.04279786010699465,
+      "wins": 186,
+      "ties": 0,
+      "losses": 320
+    },
+    "C12 - fpn_2 [miou]": {
+      "n": 506,
+      "mean_diff": -0.007724009388520011,
+      "ci_lo": -0.012840101970446265,
+      "ci_hi": -0.002916616736177396,
+      "p_permutation": 0.0018499075046247689,
+      "wins": 187,
+      "ties": 0,
+      "losses": 319
+    }
+  }
+}
