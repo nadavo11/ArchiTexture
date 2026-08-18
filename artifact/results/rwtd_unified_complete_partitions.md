@@ -166,3 +166,34 @@ that sensitivity cannot be removed without changing the scoring rule itself. The
 - **TextureSAM is structurally different and unchanged.** It genuinely emits a mask set, so no
   complement applies. Its numbers move only from the denominator correction.
 - **Default SAM is unchanged in every view**, since it already covered all 506 regions.
+
+## 8. Where the TextureSAM margin comes from — read before writing the mIoU claim
+
+After serialization, **TextureSAM is the only method with zero-filled regions** (13 of 506); all seven
+partition methods reach full coverage by construction. Charging zero for a region a method never
+addresses is correct and is the whole point of a fixed denominator — but it means the comparison
+against TextureSAM mixes two different things: better scores where both methods predict, and credit
+for regions TextureSAM leaves empty.
+
+Decomposing the paired difference (same seed 0, 20,000 draws):
+
+| Metric | All 506 regions | Restricted to the 493 TextureSAM covers | Share of margin from the 13 misses |
+| --- | --- | --- | ---: |
+| mIoU | +0.037142, CI [+0.011674, +0.062659], p = 0.005 | **+0.015128, CI [−0.008238, +0.038884], p = 0.209** | **59%** |
+| ARI | +0.083708, CI [+0.054395, +0.112881], p < 0.001 | **+0.065524, CI [+0.036958, +0.094000], p < 0.001** | 22% |
+
+**The ARI advantage is robust.** It survives restriction to the shared regions with a comfortable
+margin and an unchanged p-value, so it reflects genuinely more coherent partitions where both methods
+predict.
+
+**The mIoU advantage is not robust.** On the 493 regions TextureSAM actually covers, the difference is
++0.0151 with a confidence interval that **includes zero** (p = 0.21). Roughly 59% of the headline
++0.0371 comes from 13 regions — 2.6% of the data — where TextureSAM emitted nothing.
+
+This does not make the headline number wrong: full coverage is a real property of a method that
+commits to a partition, and a system that returns nothing for a region should score zero there. But
+the mIoU margin is a **coverage** advantage, not evidence that our masks overlap regions better. The
+paper must not present it as the latter.
+
+Recommended framing: lead on ARI, state the mIoU difference with the coverage decomposition attached,
+and do not describe the mIoU result as improved region overlap.

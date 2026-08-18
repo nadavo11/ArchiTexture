@@ -76,6 +76,20 @@ Seed 0, 20,000 bootstrap resamples, 20,000 permutations, over all 506 regions:
 > paired differences are +0.0371 mIoU (95% CI [+0.0117, +0.0627], p = 0.005) and +0.0837 ARI
 > (95% CI [+0.0544, +0.1129], p < 0.001).
 
+**Important qualification on the mIoU claim.** After serialization, TextureSAM is the only method
+with unscored regions (13 of 506). Restricting the paired test to the 493 regions it does cover:
+
+| Metric | All 506 | Shared 493 only | Share of margin from the 13 misses |
+| --- | --- | --- | ---: |
+| mIoU | +0.0371, p = 0.005 | **+0.0151, CI [−0.0082, +0.0389], p = 0.21** | **59%** |
+| ARI | +0.0837, p < 0.001 | **+0.0655, CI [+0.0370, +0.0940], p < 0.001** | 22% |
+
+So the **ARI advantage is robust** — it survives restriction with a comfortable margin. The **mIoU
+advantage is a coverage advantage**: on regions both methods address it is not distinguishable from
+zero. Charging zero for an unaddressed region is correct and the headline number stands, but the paper
+must not describe the mIoU result as better region overlap. Lead on ARI; report mIoU with this
+decomposition attached.
+
 Required companion sentence (do not drop it — see §G):
 
 > This per-region rule averages each region's score over every overlapping mask, so it is sensitive to
@@ -137,7 +151,11 @@ Technically true, and cleared for use:
 3. **Coverage is still not identical.** Partition methods reach 506/506 by construction; TextureSAM
    reaches 493/506 and is charged zero on the other 13. That is the intended behaviour of the fixed
    denominator, not a defect.
-4. **Non-automatic analyses still use a different evaluator** and should not be folded in: the
+4. **The zero-fill rule now binds on exactly one method.** All seven partition methods reach 506/506
+   by construction, so in practice the "missed regions receive zero" clause only ever charges
+   TextureSAM. That is the correct behaviour, but a reviewer will notice it applies asymmetrically, and
+   it accounts for 59% of the mIoU margin (§C). Disclose rather than wait to be asked.
+5. **Non-automatic analyses still use a different evaluator** and should not be folded in: the
    frozen-feature diagnostic, both ground-truth-aided availability ceilings, and the failure audit.
    Do not write "all analyses in the paper use the same evaluator" — that remains false.
 
