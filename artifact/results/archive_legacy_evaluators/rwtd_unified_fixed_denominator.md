@@ -1,3 +1,5 @@
+> **ARCHIVED — NOT FOR CURRENT PAPER RESULTS.** Superseded evaluator convention; retained for audit only. Current results: `artifact/results/official_rwtd_unified/`.
+
 > **SUPERSEDED for paper use — see `rwtd_unified_complete_partitions.md`.**
 > The open confound flagged in this file's closing section has since been resolved: methods whose
 > defined output is a binary partition are now evaluated with their mask *and* its complement, which

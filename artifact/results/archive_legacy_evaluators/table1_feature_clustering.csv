@@ -1,0 +1,9 @@
+source,miou,ari,status
+sam2.1-small,0.8901,0.81,VERIFIED
+dinov3,0.866,0.7632,VERIFIED
+sam2.1-large,0.8353,0.7255,VERIFIED
+mask2former,0.8223,0.7109,VERIFIED
+dinov2,0.7487,0.5525,VERIFIED
+clip,0.7068,0.4836,VERIFIED
+rgb-lab-gabor,0.6547,0.4037,VERIFIED
+random,0.33,0.0003,VERIFIED

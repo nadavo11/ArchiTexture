@@ -1,0 +1,68 @@
+{
+  "seed": 0,
+  "draws": 20000,
+  "unit": "annotated ground-truth region",
+  "test": "paired bootstrap percentile CI + paired sign-flip permutation",
+  "comparisons": {
+    "ours_minus_texturesam_miou_full506": {
+      "n": 506,
+      "mean_diff": 0.03714179613992095,
+      "ci_lo": 0.011674072358552374,
+      "ci_hi": 0.06265879020734189,
+      "p": 0.004849757512124394,
+      "wins": 347,
+      "ties": 0,
+      "losses": 159
+    },
+    "ours_minus_texturesam_miou_shared493": {
+      "n": 493,
+      "mean_diff": 0.01512808000020284,
+      "ci_lo": -0.008237607964188636,
+      "ci_hi": 0.038883647344898555,
+      "p": 0.20913954302284885,
+      "wins": 334,
+      "ties": 0,
+      "losses": 159
+    },
+    "repair_minus_norepair_miou_full506": {
+      "n": 506,
+      "mean_diff": 0.0030665130539525693,
+      "ci_lo": -0.002368472400222332,
+      "ci_hi": 0.008504035091571143,
+      "p": 0.28028598570071495,
+      "wins": 23,
+      "ties": 466,
+      "losses": 17
+    },
+    "ours_minus_texturesam_ari_full506": {
+      "n": 506,
+      "mean_diff": 0.08370822380079052,
+      "ci_lo": 0.054395435801526684,
+      "ci_hi": 0.1128806440193083,
+      "p": 4.999750012499375e-05,
+      "wins": 362,
+      "ties": 0,
+      "losses": 144
+    },
+    "ours_minus_texturesam_ari_shared493": {
+      "n": 493,
+      "mean_diff": 0.06552445522697768,
+      "ci_lo": 0.0369581853308215,
+      "ci_hi": 0.09399970626577585,
+      "p": 4.999750012499375e-05,
+      "wins": 349,
+      "ties": 0,
+      "losses": 144
+    },
+    "repair_minus_norepair_ari_full506": {
+      "n": 506,
+      "mean_diff": 0.023090027484584982,
+      "ci_lo": 0.009156076734570157,
+      "ci_hi": 0.03823747127630435,
+      "p": 0.0015999200039998,
+      "wins": 28,
+      "ties": 466,
+      "losses": 12
+    }
+  }
+}

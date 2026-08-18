@@ -21,10 +21,12 @@ Ground-truth privilege affects only how a row is *interpreted*, never how it is 
 oracle rows use ground truth to CONSTRUCT/SELECT their prediction, then go through the
 identical scoring function as everything else.
 
-Usage:  python scripts/eval_rwtd_unified.py
+Usage:
+    python scripts/eval_rwtd_unified.py                       # write beside artifact/results/
+    python scripts/eval_rwtd_unified.py --output <dir>        # write into the official package
 """
 from __future__ import annotations
-import csv, json, re, sys
+import argparse, csv, json, re, sys
 from pathlib import Path
 import numpy as np, cv2
 
@@ -159,6 +161,12 @@ def paired(a, b, seed=SEED, draws=DRAWS) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Canonical RWTD scorer for all 23 experiments.")
+    ap.add_argument("--output", type=Path, default=OUT,
+                    help="directory for the result files (default: artifact/results)")
+    args = ap.parse_args()
+    out_dir = args.output; out_dir.mkdir(parents=True, exist_ok=True)
+
     keep = population_253(); gt = load_gt(keep)
     assert len(gt) == 253 and sum(len(v) for v in gt.values()) == 506
     print(f"images={len(gt)}  regions={sum(len(v) for v in gt.values())}\n")
@@ -180,11 +188,11 @@ def main() -> None:
         s = summary[-1]
         print(f"  [{analysis:12s}] {row:40s} {elig:3d}/506  mIoU {s['miou']:.6f}  ARI {s['ari']:.6f}")
 
-    with open(OUT/"rwtd_all_experiments_unified.csv", "w", newline="") as f:
+    with open(out_dir/"rwtd_all_experiments_unified.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0])); w.writeheader(); w.writerows(summary)
 
     names = list(per)
-    with open(OUT/"rwtd_all_experiments_unified_per_region.csv", "w", newline="") as f:
+    with open(out_dir/"rwtd_all_experiments_unified_per_region.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["image_id", "gt_label"] + [f"{n}::{m}" for n in names for m in ("eligible", "miou", "ari")])
         for i in range(506):
@@ -201,7 +209,7 @@ def main() -> None:
     for comp in ("TextureSAM public checkpoint", "Default SAM2.1-small", "Learned grouping, no repair"):
         for metric in ("miou", "ari"):
             stats["comparisons"][f"{ours} minus {comp} [{metric}]"] = paired(vec(ours, metric), vec(comp, metric))
-    (OUT/"rwtd_all_experiments_unified_paired.json").write_text(json.dumps(stats, indent=2)+"\n")
+    (out_dir/"rwtd_all_experiments_unified_paired.json").write_text(json.dumps(stats, indent=2)+"\n")
     print()
     for k, v in stats["comparisons"].items():
         print(f"  {k:72s} d={v['mean_diff']:+.6f} CI[{v['ci_lo']:+.6f},{v['ci_hi']:+.6f}] p={v['p_permutation']:.5f}")

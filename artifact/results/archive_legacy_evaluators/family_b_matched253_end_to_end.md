@@ -1,3 +1,5 @@
+> **ARCHIVED — NOT FOR CURRENT PAPER RESULTS.** Superseded evaluator convention; retained for audit only. Current results: `artifact/results/official_rwtd_unified/`.
+
 # Family-B matched-253 end-to-end comparison
 
 Every row below was **re-scored from retained predictions in this audit** by importing the

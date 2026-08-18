@@ -1,3 +1,5 @@
+> **ARCHIVED — NOT FOR CURRENT PAPER RESULTS.** Superseded evaluator convention; retained for audit only. Current results: `artifact/results/official_rwtd_unified/`.
+
 # Fixed-denominator RWTD evaluation with explicit binary-partition serialization
 
 253 images · 506 annotated regions · released per-region scoring · fixed denominator.

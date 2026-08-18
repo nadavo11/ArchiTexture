@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fixed-denominator RWTD evaluation with explicit binary-partition serialization.
+"""SUPERSEDED SCRIPT — retained for audit reproduction only.
+
+The current RWTD scorer is scripts/eval_rwtd_unified.py; official results live in
+artifact/results/official_rwtd_unified/. This script writes into
+artifact/results/archive_legacy_evaluators/ so its output cannot be mistaken for current.
+
+Fixed-denominator RWTD evaluation with explicit binary-partition serialization.
 
 Motivation
 ----------
@@ -53,7 +59,7 @@ import eval_no_agg_masks as released  # noqa: E402  released evaluator, unmodifi
 
 GT_DIR = UPSTREAM / "Kaust256" / "labeles"
 PSR = ROOT / "ArchiTexture_NeurIPS_ED_submission_20260502" / "proposal-space-route"
-OUT = ROOT / "artifact" / "results"
+OUT = ROOT / "artifact" / "results" / "archive_legacy_evaluators"
 SAMPLE_DIR = OUT / "complete_partition_samples"
 
 SEED, DRAWS = 0, 20000

@@ -1,0 +1,8 @@
+method,common253_miou,common253_ari
+final_release,0.4645,0.7013
+core_v9,0.4558,0.6812
+single_proposal_oracle,0.5142,0.8146
+compatible_component_oracle,0.4748,0.2497
+topk_union_oracle,0.4964,0.7107
+rescue_candidate_oracle,0.5093,0.7352
+bank_upper_bound_oracle,0.5183,0.858

@@ -1,0 +1,4 @@
+candidate_source,mean_miou,frac_ge_0.5,frac_ge_0.7,frac_ge_0.9
+best_single,0.888,0.957,0.9062,0.6992
+best_graph_group,0.6862,0.8945,0.4219,0.207
+best_finite_family,0.9317,0.9922,0.9727,0.8398

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fixed-denominator RWTD evaluation.
+"""SUPERSEDED SCRIPT — retained for audit reproduction only.
+
+The current RWTD scorer is scripts/eval_rwtd_unified.py; official results live in
+artifact/results/official_rwtd_unified/. This script writes into
+artifact/results/archive_legacy_evaluators/ so its output cannot be mistaken for current.
+
+Fixed-denominator RWTD evaluation.
 
 This is the released TextureSAM evaluation with exactly one behavioural change.
 
@@ -54,7 +60,7 @@ import eval_no_agg_masks as released  # noqa: E402  the released evaluator, unmo
 
 GT_DIR = UPSTREAM / "Kaust256" / "labeles"
 PSR = ROOT / "ArchiTexture_NeurIPS_ED_submission_20260502" / "proposal-space-route"
-OUT = ROOT / "artifact" / "results"
+OUT = ROOT / "artifact" / "results" / "archive_legacy_evaluators"
 
 SEED = 0
 DRAWS = 20000
