@@ -131,6 +131,45 @@ def main() -> int:
                     "dataset: its code was never captured, its source repo has no git provenance, "
                     "and its prompts were LLM-generated per image."
                 ),
+                "author_determination": {
+                    "source": "rebuttal/AUTHOR_RESPONSE_Q001-Q026.md, Q011",
+                    "status": "BLOCKED",
+                    "known": "frozen SAM2.1-small family; merge code build_promptstyle_multibank.py "
+                             "(filters <16px, dedups, optional per-image cap)",
+                    "not_recoverable": "the bank directory is empty on disk, and the extraction "
+                                       "command / AMG settings / source-root list / bank checksum "
+                                       "are not in the ledger",
+                    "note": "This is the authors' own determination, predating the binary handoff. "
+                            "The handoff later recovered the RWTD bank itself, but not the generator.",
+                },
+                "partial_recovery_found": {
+                    "artifact": "external/gal_recovery_original/RECOVERED_ASSETS/code/scripts/run_v11_overnight.sh",
+                    "what_it_shows": (
+                        "An EARLIER multibank build with fully explicit, reproducible SAM2.1 AMG "
+                        "settings: two passes (points_per_side 96 / pred_iou 0.70 / stability 0.05, "
+                        "and 64 / 0.60 / 0.00, mask_threshold 0.0) merged with --min-area 16 via "
+                        "build_promptstyle_multibank.py, model cfg sam2.1_hiera_s.yaml."
+                    ),
+                    "why_it_does_not_unblock": (
+                        "It builds 'overnight_multibank_promptstyle' from four SAM/prompt roots. The "
+                        "DEPLOYED bank is 'overnight_multibank_promptstyle_fixed', whose recorded "
+                        "composition is the five VLM/OpenWorldSAM runs. No command that builds the "
+                        "_fixed variant was found anywhere."
+                    ),
+                },
+                "prior_reconstruction_attempt": {
+                    "source": "rebuttal/phase1/RWTD_DEPLOYED_BANK_REPORT.md",
+                    "label": "rebuilt B_mid (Path B)",
+                    "result": "~42 masks/image, wide 6-53, versus the deployed 38.05 bimodal 29-51",
+                    "verdict": "aggregate-close but NOT per-image identical",
+                },
+                "stld_prompt_bank": {
+                    "root_name_known": "experiments/khan_synthetic_gallery_20260312/promptstyle",
+                    "directory_exists": True,
+                    "payload": "EMPTY (0 files)",
+                    "contrast": "sibling promptstyle banks retain payload (perlin 6,689 files; "
+                                "detexture-ade20k 185), so the STLD bank was specifically not retained",
+                },
             },
             "stld_assets_in_handoff": {
                 "status": "NONE",

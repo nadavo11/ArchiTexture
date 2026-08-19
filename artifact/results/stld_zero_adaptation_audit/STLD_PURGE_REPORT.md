@@ -47,8 +47,61 @@ Applying this generator to STLD is impossible, for four independent reasons:
    deterministic function of the dataset.
 
 The only in-repo builder, `build_promptstyle_multibank.py`, merely *merges* existing
-prompt-mask roots. It cannot generate them. No STLD prompt-mask root exists anywhere on
-disk.
+prompt-mask roots. It cannot generate them.
+
+### 1.1 Result of an exhaustive filesystem search
+
+A full-disk search was run specifically to try to recover the generator — prompts,
+prompt-generation rule, model/checkpoint/config, and commands. It did not recover it, but
+it did change three things, recorded here for accuracy.
+
+**Correction to an earlier statement in this audit.** An STLD prompt-mask root *does*
+exist: `experiments/khan_synthetic_gallery_20260312/promptstyle`. An earlier draft said no
+such root existed anywhere on disk; that was wrong — it was missed because the directory is
+not named `*stld*`. **The directory is empty (0 files.)** Sibling banks retain payload
+(`perlin_controlnet_eval_20260312/.../promptstyle_0p3` = 6,689 files;
+`detexture_ade20k_eval_20260317/.../promptstyle_0p3` = 185), so the STLD bank was
+specifically not retained. The conclusion is unchanged, and the correction makes the
+evidence sharper: the STLD bank once existed and is now gone, rather than never having been
+built.
+
+**The authors already determined this is unrecoverable.**
+`rebuttal/AUTHOR_RESPONSE_Q001-Q026.md`, **Q011 — "frozen proposal generator, checkpoint,
+settings, bank hash — BLOCKED"**:
+
+> Known: frozen **SAM2.1-small** family; merge code `build_promptstyle_multibank.py`
+> (filters <16px, dedups, optional per-image cap); retained roots named
+> `overnight_multibank_promptstyle_fixed` (RWTD) and
+> `khan_synthetic_gallery_20260312/promptstyle` (STLD). **Not recoverable:** the bank
+> directory is empty on disk, and the extraction command / AMG settings / source-root list
+> / bank checksum are not in the ledger.
+
+This predates the binary handoff. The handoff later recovered the RWTD *bank*, but never
+the generator. The recovery effort's own open questions (`QUESTIONS_FOR_GAL.md` Q1–Q5) do
+not even ask for the generator — it was out of scope precisely because, for RWTD, the bank
+itself had been recovered.
+
+**A partial recovery exists but does not unblock STLD.**
+`external/gal_recovery_original/RECOVERED_ASSETS/code/scripts/run_v11_overnight.sh` is a
+real launch script with fully explicit, reproducible SAM2.1 AMG settings: two passes
+(`points_per_side 96 / pred_iou_thresh 0.70 / stability 0.05` and `64 / 0.60 / 0.00`,
+`mask_threshold 0.0`, cfg `sam2.1_hiera_s.yaml`), merged with `--min-area 16`. But it builds
+`overnight_multibank_promptstyle` — **not** the deployed `overnight_multibank_promptstyle_fixed`,
+whose recorded composition is the five VLM/OpenWorldSAM runs. No command building the
+`_fixed` variant was found in any repo, archive, log, shell history, or agent transcript.
+
+**Reconstruction was already tried and failed.** `rebuttal/phase1/RWTD_DEPLOYED_BANK_REPORT.md`
+records a rebuild ("B_mid", Path B) yielding ~42 masks/image with a wide 6–53 distribution,
+against the deployed bank's 38.05 mean and bimodal 29–51 shape: **aggregate-close but not
+per-image identical**. So even a best-effort reconstruction is known not to reproduce the
+frozen generator.
+
+Search scope: every mount (`/`, excluding pseudo-filesystems); all repo copies and release
+stagings; `GAL_MACHINE_RECOVERY_SANITIZED` (71 files) and both `GAL_DEPLOYED_BINARY_HANDOFF`
+zips (byte-identical, md5 `56847e22…`); all `.cache` archive extractions; installed
+site-packages and console entry points; and 15 Codex agent transcripts. The generator's
+distinctive identifiers (`infer_vlm_freeform`, `run_rwtd`, `vlm_freeform_*`,
+`ow_calibrated_dtd_run1`) appear **only** in retained *logs*, never in code.
 
 **Consequence.** Every proposal-dependent row is unobtainable under the admission rule:
 the automatic learned readout (with and without repair), the learned one-proposal
