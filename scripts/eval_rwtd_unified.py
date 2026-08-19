@@ -127,7 +127,12 @@ def serialize_partition(by: dict[int, list[np.ndarray]]) -> dict[int, list[np.nd
 
 
 def score_method(folder: Path, output_type: str, gt: dict, keep: set[int]) -> list[dict]:
-    """THE scoring function. Returns one row per annotated region, always 506 of them."""
+    """THE scoring function. Returns one row per annotated region of `gt`.
+
+    Dataset-agnostic: the population and its region count are whatever `gt` and `keep`
+    define. For RWTD that is 253 images / 506 regions, asserted by the caller in main().
+    The scoring rule itself is unchanged and is never parameterized by dataset.
+    """
     fed = load_masks(folder, keep)
     if output_type == "partition":
         fed = serialize_partition(fed)
@@ -143,7 +148,7 @@ def score_method(folder: Path, output_type: str, gt: dict, keep: set[int]) -> li
                 rows.append({"image_id": iid, "gt_label": int(gt_id), "eligible": 1,
                              "miou": float(e["average_iou"]), "ari": float(e["average_rand_index"])})
     rows.sort(key=lambda r: (r["image_id"], r["gt_label"]))
-    assert len(rows) == 506
+    assert len(rows) == sum(len(v) for v in gt.values())
     return rows
 
 

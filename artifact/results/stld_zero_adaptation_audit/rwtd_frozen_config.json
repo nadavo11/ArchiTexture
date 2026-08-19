@@ -1,0 +1,142 @@
+{
+  "purpose": "Frozen RWTD source of truth, resolved from retained artifacts, recorded before any STLD evaluation. Used to decide whether STLD can be run with zero adaptation.",
+  "rwtd_official_package": "artifact/results/official_rwtd_unified",
+  "rwtd_package_commit": "6ac5c03255e6adb83e5cf2360204ff09b0bfea7b",
+  "rwtd_population": {
+    "n_images": 253,
+    "n_gt_regions": 506,
+    "manifest": "artifact/results/official_rwtd_unified/rwtd_253_manifest.txt"
+  },
+  "evaluator": {
+    "entry_point": "scripts/eval_rwtd_unified.py::score_method",
+    "released_metric_implementation": "eval_no_agg_masks.calculate_metrics_per_gt (called unmodified)",
+    "files": [
+      {
+        "role": "unified scorer",
+        "path": "scripts/eval_rwtd_unified.py",
+        "exists": true,
+        "sha256": "fc463d0b7b88b1bb488a3ec3206a23ca157ad8a6525a0c15ac628f000dc3ab15"
+      },
+      {
+        "role": "released metric implementation",
+        "path": "ArchiTexture_NeurIPS_ED_submission_20260502/TextureSAM_upstream_20260303/eval_no_agg_masks.py",
+        "exists": true,
+        "sha256": "b5605facaf6098f93c1e67f795c9ca453a2d415608c982d39a7567c2dd56ffc4"
+      }
+    ],
+    "eligibility_rule": "predicted mask scored against a region iff overlap >= 1 pixel",
+    "partition_serialization": "saved mask + its exact complement over the full image domain",
+    "missing_output_policy": "region with no eligible prediction contributes 0 (fixed denominator)",
+    "aggregation": "unweighted mean over all annotated regions",
+    "gt_inside_scorer": false
+  },
+  "frozen_feature_diagnostic": {
+    "grid": [
+      64,
+      64
+    ],
+    "seed": 0,
+    "metric": "cosine",
+    "clustering": "deterministic k=2, farthest-point init, 25 iterations, tol 1e-4, no restarts",
+    "upsampling": "upsample_label_map_to_image to native image size",
+    "empty_cluster_handling": "probe raises unless exactly 2 clusters are present",
+    "flip_handling": "none in this probe path",
+    "representations": [
+      "sam2.1-small",
+      "dinov3",
+      "sam2.1-large",
+      "mask2former",
+      "dinov2",
+      "clip",
+      "rgb-lab-gabor",
+      "random"
+    ],
+    "files": [
+      {
+        "role": "FrozenSource: extraction/pooling/normalization",
+        "path": "scripts/feature_clustering/control_feature_probe.py",
+        "exists": true,
+        "sha256": "9d62c0ec48abae21ebeb1768ee153cdf6de5dce6831dbc3890e2b8a9e4bdc9dd"
+      },
+      {
+        "role": "ExtendedSource, GRID/SEED/METRIC",
+        "path": "scripts/feature_clustering/run_fixed253_feature_controls.py",
+        "exists": true,
+        "sha256": "f375e66a54fa50e8a3d05494aefb7c0acef2484a81cc310c123b9292c5880930"
+      },
+      {
+        "role": "k-means + upsample + partition readout",
+        "path": "scripts/feature_clustering/src/rwtd_sam3/models/sam3_coarse_vs_fine_scale_probe.py",
+        "exists": true,
+        "sha256": "2839436fe39f8a40d0564280f0a54f02908c09fe31c946a9bbf9d4a3e035909e"
+      },
+      {
+        "role": "RWTD mask export driver",
+        "path": "scripts/export_feature_probe_masks.py",
+        "exists": true,
+        "sha256": "e31f3a6386d502584d4315dde5332b6b04037e555f73f0f0c78bb5faf74b9af4"
+      }
+    ],
+    "provenance_note": "control_feature_probe.py is NOT tracked in git at any commit; it exists only as an untracked working-tree file. Vendored into this branch so the STLD run is reproducible."
+  },
+  "proposal_route": {
+    "core_readout_checkpoints": [
+      {
+        "role": "Swin-B PTD encoder",
+        "path": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_encoder_swinb_pre_ring.pt",
+        "exists": true,
+        "sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+        "expected_sha256": "b0247179a34c57c5dfb4cdd7536bc582965eb344955bb2efefc5e85c4dfdde3c",
+        "hash_matches_release_manifest": true
+      },
+      {
+        "role": "Stage-A learned selector bundle",
+        "path": "external/gal_binary_handoff_working/gal_deployed_binary_handoff/encoder/ptd_learned_swinb_pre_ring.pkl",
+        "exists": true,
+        "sha256": "a7cbaf62e359f432a104750936db7ad805e992dfc0112fd5d2f6b526b05e0aed",
+        "expected_sha256": "a7cbaf62e359f432a104750936db7ad805e992dfc0112fd5d2f6b526b05e0aed",
+        "hash_matches_release_manifest": true
+      },
+      {
+        "role": "acute repair bundle: safe-switch classifier + gain regressor",
+        "path": "external/gal_binary_handoff_working/gal_deployed_binary_handoff/bundles/rescue/ptd_acute_rescue_repairmix_s256_safe_logreg_candidate.pkl",
+        "exists": true,
+        "sha256": "24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd",
+        "expected_sha256": "24855a18aac55271fd6dbc9e3da96784e09a0222fe44d5a10793ee479add13cd",
+        "hash_matches_release_manifest": true
+      }
+    ],
+    "proposal_generation": {
+      "status": "UNRECOVERABLE",
+      "what_the_rwtd_bank_actually_is": "A 9,740-mask prompt-style multibank formed by unioning FIVE heterogeneous VLM/OpenWorldSAM referring-segmentation runs, not SAM automatic mask generation.",
+      "source_runs": {
+        "ow_calibrated_dtd_run1": 1533,
+        "vlm_freeform_rwtd_v2": 524,
+        "vlm_freeform_rwtd_v3_scan": 505,
+        "vlm_freeform_rwtd_v4_qwen3": 554,
+        "vlm_freeform_rwtd_v5_qwen3_multiscale_attr": 6624
+      },
+      "external_origin": [
+        "/home/galoren/TextureSAM-v2 (not a git repo; exact commit status NEVER FOUND)",
+        "/home/galoren/repo/outputs/rwtd_runs/* (generation outputs, not retained)"
+      ],
+      "generator_code_present_in_repo": false,
+      "generator_code_present_in_handoff": false,
+      "blocking_reason": "The proposal-generation chain (VLM free-form prompt synthesis with Qwen3 + EVF-SAM2/OpenWorldSAM referring segmentation) cannot be re-run on any new dataset: its code was never captured, its source repo has no git provenance, and its prompts were LLM-generated per image."
+    },
+    "stld_assets_in_handoff": {
+      "status": "NONE",
+      "evidence": "grep -ri stld over the deployed binary handoff returns zero matches"
+    }
+  },
+  "raw_sam_baseline": {
+    "rwtd_masks": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/sam2_original_baselines_20260313/rwtd/masks",
+    "stld_masks": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/sam2_original_baselines_20260313/stld/masks",
+    "note": "Both datasets were produced in the same dated generation batch with the same manifest schema, so this row is comparable across datasets."
+  },
+  "comparator_textureSAM": {
+    "rwtd_masks": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/reports/repro_upstream_eval/official_0p3_masks",
+    "stld_status": "UNAVAILABLE",
+    "reason": "No TextureSAM STLD prediction bank is retained, and the repo records that regenerating it would require running the TextureSAM STLD inference pipeline, which is not present."
+  }
+}

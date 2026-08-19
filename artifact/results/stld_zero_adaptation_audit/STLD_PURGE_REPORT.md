@@ -1,0 +1,190 @@
+# STLD PURGE REPORT
+
+**Verdict: `FAIL — PURGE STLD`**
+
+This report is the output of the zero-adaptation admission audit. It records why STLD
+cannot enter the paper under the stated rule, what was nevertheless verified, and every
+manuscript, artifact, and documentation location that must be removed or archived.
+
+The verdict is **methodological, not numerical**. The rows that *could* be run cleanly
+came out reasonable — see `README.md`. STLD fails because a required stage of the frozen
+method cannot be applied to it at all, not because the answer was inconvenient.
+
+---
+
+## 1. The blocking failure
+
+**Requirement 5 — "same frozen proposal-generation method" — is unsatisfiable.**
+
+The RWTD proposal bank is not SAM automatic mask generation. It is a 9,740-mask
+prompt-style *multibank* assembled by unioning five heterogeneous VLM / OpenWorldSAM
+referring-segmentation runs:
+
+| Source run | Masks contributed |
+| --- | ---: |
+| `vlm_freeform_rwtd_v5_qwen3_multiscale_attr` | 6,624 |
+| `ow_calibrated_dtd_run1` | 1,533 |
+| `vlm_freeform_rwtd_v4_qwen3` | 554 |
+| `vlm_freeform_rwtd_v2` | 524 |
+| `vlm_freeform_rwtd_v3_scan` | 505 |
+| **Total** | **9,740** |
+
+Recorded in `proposal_bank/SOURCE_COUNTS.tsv` and
+`proposal_bank/ORIGINAL_SYMLINK_TARGETS.tsv` of the deployed binary handoff.
+
+Applying this generator to STLD is impossible, for four independent reasons:
+
+1. **The generation code was never captured.** It lived in `/home/galoren/repo` and
+   `/home/galoren/TextureSAM-v2`. Neither is present in this repository nor in the
+   deployed handoff, whose `code/` directory contains only the acute-rescue runner and
+   the `texturesam_v2` package — no VLM prompting, no OpenWorldSAM driver.
+2. **The source repo has no git provenance.** `configs/MISSING_ASSETS.md` records
+   `/home/galoren/TextureSAM-v2` as *not a git repo*, exact commit status **`NEVER FOUND`**.
+3. **The handoff is RWTD-only.** `grep -ri stld` over the entire deployed binary handoff
+   returns **zero** matches — no STLD manifest, bundle, proposal source, or predictions.
+   (Independently recorded in `rebuttal/phase1/STLD_FINAL_CANONICALIZATION_REPORT.md`.)
+4. **The prompts were LLM-generated per image.** Even with the code, the bank is not a
+   deterministic function of the dataset.
+
+The only in-repo builder, `build_promptstyle_multibank.py`, merely *merges* existing
+prompt-mask roots. It cannot generate them. No STLD prompt-mask root exists anywhere on
+disk.
+
+**Consequence.** Every proposal-dependent row is unobtainable under the admission rule:
+the automatic learned readout (with and without repair), the learned one-proposal
+selector, and all five GT-aided availability ceilings. Substituting a different proposal
+source — e.g. SAM automatic mask generation — would be an STLD-specific candidate
+construction, which the rule forbids outright. It was not done.
+
+## 2. Independent secondary failures
+
+These would each independently block admission even if §1 were solved.
+
+| # | Requirement | Status |
+| --- | --- | --- |
+| 2.1 | No STLD-specific training | **Violated by the historical route.** `paper/tables/compact_repro.tex` states the STLD route used *"Brodatz-native synthetic supervision"*. |
+| 2.2 | No historical model whose training cannot be reproduced | **Violated.** `results/stld/config.yaml` records `encoder_ckpt: REDACTED/off-disk (MIQ-06)` and `learned_bundle: REDACTED/off-disk (MIQ-06)`. The STLD models do not exist. |
+| 2.3 | No alternate evaluator | **Violated by every reported number.** The historical STLD evaluator is `direct_foreground_iou_ari`, not the binary-partition scorer. |
+| 2.4 | Full fixed population | **Violated by every headline.** All cross-method STLD comparisons use `common-182`, not the canonical 200. |
+| 2.5 | No removed stage | **Violated.** `results/stld/config.yaml`: `repair_stage: none (direct foreground)`. RWTD's deployed method includes safe repair. |
+| 2.6 | No comparator special-casing | **Unavailable.** No TextureSAM STLD prediction bank is retained; the repo records that regenerating it needs an inference pipeline that is not present. |
+
+## 3. A provenance gap found in passing (affects RWTD, not only STLD)
+
+`scripts/feature_clustering/control_feature_probe.py` defines `FrozenSource` — the feature
+extraction, pooling, and normalization for the **entire frozen-feature diagnostic, RWTD
+included**. It is **not tracked in git at any commit**; it existed only as an untracked
+working-tree file. It has been vendored onto this audit branch
+(SHA-256 `9d62c0ec48abae21ebeb1768ee153cdf6de5dce6831dbc3890e2b8a9e4bdc9dd`) so the probe
+remains reproducible.
+
+This is reported as a finding, not fixed beyond vendoring. It should be resolved
+regardless of the STLD decision.
+
+## 4. Manuscript locations to remove or archive
+
+### 4.1 Tables — delete outright (STLD-only, all on the legacy evaluator)
+
+| File | Note |
+| --- | --- |
+| `paper/tables/stld_oracles.tex` | STLD all-200 + common-182 oracle table, direct-foreground evaluator |
+| `paper/tables/stld_selector_contrast.tex` | STLD common-182 selector contrast |
+
+### 4.2 Tables — remove the STLD rows, keep the table
+
+| File | Rows to remove |
+| --- | --- |
+| `paper/tables/proposal_ablation.tex` | lines 15–19, all four `STLD common-182` rows |
+| `paper/tables/descriptor_ablation.tex` | lines 14–15, `STLD common-182` and `STLD all-200` |
+| `paper/tables/route_protocol.tex` | line 12, the STLD route row |
+| `paper/tables/practicality.tex` | line 12, `STLD supporting route` |
+| `paper/tables/bootstrap_support.tex` | line 11, `STLD common-182, sys − TextureSAM` |
+| `paper/tables/compact_repro.tex` | line 8, drop the Brodatz/STLD supervision clause |
+
+Each of these captions also references STLD or "each route's native evaluator" and must be
+rewritten to describe a single-dataset result.
+
+### 4.3 Prose
+
+| File | Location |
+| --- | --- |
+| `paper/sections/07_results.tex` | line 12, the entire `\paragraph{STLD.}` |
+| `paper/sections/01_intro.tex` | line 24, the "canonical common-182 STLD comparison" contribution claim |
+| `paper/sections/03_problem_formulation.tex` | line 24, the STLD dataset sentence |
+| `paper/sections/02_related_work.tex` | STLD mentions |
+| `paper/sections/08_discussion_limitations.tex` | route-specific limitation wording that presumes the STLD route |
+| `paper/appendix.tex` | lines 86–100, `\section{STLD Supporting Oracle Analysis}` and `\label{app:stld_support}` entire; plus the STLD clause in the line-40 caption |
+
+Removing `app:stld_support` requires clearing the `\ref` to it in `paper/appendix.tex:89`
+and the results-section pointer.
+
+### 4.4 Figures
+
+| Asset | Action |
+| --- | --- |
+| `paper/figures/fig_stld_case_gallery.png` | remove; referenced only at `paper/appendix.tex:95` |
+| `appendix_assets/fig_stld_case_gallery.png` | archive |
+| `paper/scripts/build_appendix_assets.py` | drop the STLD gallery build step |
+
+### 4.5 Documentation
+
+| File | Action |
+| --- | --- |
+| `docs/ARTIFACT_MAP.md` | line 12, remove the `STLD covered-182 mIoU=0.7195 / ARI=0.7791` claim |
+| `docs/reproducibility_verification.md` | line 18, remove the STLD verification row |
+| `docs/README.md` | lines 28–29, remove the `0.6705 / 0.7249` check |
+| `docs/contradiction_resolution.md` | remove STLD entries |
+| `docs/experimental_settings_hyperparameters.md` | remove the STLD route settings |
+| `notebooks/reproducibility.ipynb` | remove STLD cells |
+| `README.md`, `REPRODUCIBILITY.md` | remove STLD claims |
+
+### 4.6 Result artifacts — archive, never delete
+
+Move under an explicitly legacy path (e.g. `artifact/results/archive_legacy_stld/`) so the
+paper-generation pipeline cannot read them, while provenance is preserved:
+
+- `results/stld/` (`verified_summary.json`, `verified_manifest.csv`, `config.yaml`, `provenance.md`)
+- `outputs/stld_direct_eval_bundle_rerun/`
+- `results/unified_stage_a_4datasets/stld/`
+- `scripts/eval_stld_direct.py`, `scripts/eval_stld_maskbank.py`, `scripts/build_stld_proposal_oracles.py`
+- the corresponding `release_staging/` copies
+- `rebuttal/phase1/STLD_FINAL_CANONICALIZATION_REPORT.md` (keep as the historical record)
+
+## 5. Legacy number classification
+
+Every historical STLD value found in the repository is **legacy / superseded**. None was
+reproduced under the zero-adaptation unified route, because the route that produced them
+cannot be run.
+
+| Value | Meaning | Locations | Class |
+| --- | --- | --- | --- |
+| `0.7196 / 0.7731` | learned one-proposal selector, common-182, direct-foreground | `appendix.tex:89`, `proposal_ablation.tex:18`, `stld_oracles.tex:11`, `stld_selector_contrast.tex:9`, `07_results.tex:12` | **LEGACY** |
+| `0.7195 / 0.7791` | system final, common-182, direct-foreground | `proposal_ablation.tex:19`, `stld_oracles.tex:10`, `stld_selector_contrast.tex:9`, `descriptor_ablation.tex:14`, `docs/reproducibility_verification.md:18`, `docs/ARTIFACT_MAP.md:12` | **LEGACY** |
+| `0.6548 / 0.7036` | learned selector, all-200, direct-foreground | `stld_oracles.tex:11`, `results/stld/verified_summary.json`, `results/stld/provenance.md` | **LEGACY** |
+| `0.6705 / 0.7249` | system final, all-200, direct-foreground | `stld_oracles.tex:10`, `descriptor_ablation.tex:15`, `docs/README.md:28-29` | **LEGACY** |
+| `0.5140 / 0.7526` | TextureSAM comparator, common-182 | `07_results.tex:12` | **LEGACY** |
+| all-200 / common-182 tables | dual-population presentation | `stld_oracles.tex`, `descriptor_ablation.tex` | **LEGACY** |
+
+Additional legacy STLD values found and classified the same way:
+`0.2543 / 0.1731` (proposal union), `0.3680 / 0.3987` (handcrafted consolidation),
+`0.3757 / 0.4085` (PTD heuristic) in `proposal_ablation.tex:15-17`;
+`0.7045 / 0.7808` and `0.6698 / 0.7740` in `descriptor_ablation.tex:14`;
+`0.6570 / 0.7265` and `0.6253 / 0.7203` in `descriptor_ablation.tex:15`;
+`+0.2055` / `+0.0265` paired intervals in `bootstrap_support.tex:11`;
+`1.78 / 2.32` runtime figures in `practicality.tex:12`.
+
+Matches for these numeric strings inside unrelated per-image CSVs (e.g.
+`artifact/figure_campaign*/**/candidates.csv`, `results/**/per_image.csv`) are coincidental
+float substrings, not STLD results, and require no action.
+
+## 6. What was verified and may be reused
+
+The audit is not wasted. These are established facts, independent of the STLD decision:
+
+- The unified evaluator is **dataset-agnostic after a one-line change** and reproduces
+  every official RWTD row **byte-identically**.
+- STLD ground truth is structurally identical to RWTD ground truth and needs **no**
+  conversion — the released `load_gt_masks_as_instances` reads it directly.
+- The frozen-feature diagnostic runs on STLD unchanged, and the resulting numbers are in
+  `README.md`. They are recorded as an audit finding and are **not paper-facing** under
+  this verdict.

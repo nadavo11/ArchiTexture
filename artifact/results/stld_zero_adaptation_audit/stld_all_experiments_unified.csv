@@ -1,0 +1,10 @@
+experiment,analysis,output_type,gt_used_to_build_prediction,n_images,n_gt_regions,n_regions_with_eligible_prediction,miou,ari,prediction_artifact
+SAM2.1-small,feature,partition,no,200,400,400,0.4374045937012413,0.749970754689687,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/sam2_1-small
+DINOv3-ViT-S/16,feature,partition,no,200,400,400,0.4182924516009598,0.6286488362926775,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/dinov3
+SAM2.1-large,feature,partition,no,200,400,400,0.39041587274908585,0.5235122597209274,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/sam2_1-large
+Mask2Former-Swin-S,feature,partition,no,200,400,400,0.42113191624049406,0.6842182677573456,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/mask2former
+DINOv2-small,feature,partition,no,200,400,400,0.41287268184169096,0.3848518641441553,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/dinov2
+CLIP ViT-B/32,feature,partition,no,200,400,400,0.35269299033084667,0.2107280817769513,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/clip
+RGB/Lab/Gabor,feature,partition,no,200,400,400,0.30669800246295603,0.08473541679849053,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/rgb-lab-gabor
+Random features,feature,partition,no,200,400,400,0.29334740711609475,0.00011133076389988908,artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/random
+Default SAM2.1-small,automatic,mask_set,no,200,400,394,0.2866296739769214,0.44016440280511726,ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/sam2_original_baselines_20260313/stld/masks

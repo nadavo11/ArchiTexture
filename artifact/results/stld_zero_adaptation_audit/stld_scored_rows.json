@@ -1,0 +1,110 @@
+[
+  {
+    "experiment": "SAM2.1-small",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.4374045937012413,
+    "ari": 0.749970754689687,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/sam2_1-small"
+  },
+  {
+    "experiment": "DINOv3-ViT-S/16",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.4182924516009598,
+    "ari": 0.6286488362926775,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/dinov3"
+  },
+  {
+    "experiment": "SAM2.1-large",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.39041587274908585,
+    "ari": 0.5235122597209274,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/sam2_1-large"
+  },
+  {
+    "experiment": "Mask2Former-Swin-S",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.42113191624049406,
+    "ari": 0.6842182677573456,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/mask2former"
+  },
+  {
+    "experiment": "DINOv2-small",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.41287268184169096,
+    "ari": 0.3848518641441553,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/dinov2"
+  },
+  {
+    "experiment": "CLIP ViT-B/32",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.35269299033084667,
+    "ari": 0.2107280817769513,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/clip"
+  },
+  {
+    "experiment": "RGB/Lab/Gabor",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.30669800246295603,
+    "ari": 0.08473541679849053,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/rgb-lab-gabor"
+  },
+  {
+    "experiment": "Random features",
+    "analysis": "feature",
+    "output_type": "partition",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 400,
+    "miou": 0.29334740711609475,
+    "ari": 0.00011133076389988908,
+    "prediction_artifact": "artifact/results/stld_zero_adaptation_audit/stld_feature_probe_masks/random"
+  },
+  {
+    "experiment": "Default SAM2.1-small",
+    "analysis": "automatic",
+    "output_type": "mask_set",
+    "gt_used_to_build_prediction": "no",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "n_regions_with_eligible_prediction": 394,
+    "miou": 0.2866296739769214,
+    "ari": 0.44016440280511726,
+    "prediction_artifact": "ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/sam2_original_baselines_20260313/stld/masks"
+  }
+]

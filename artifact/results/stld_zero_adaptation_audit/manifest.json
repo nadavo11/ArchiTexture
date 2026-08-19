@@ -1,0 +1,65 @@
+{
+  "package": "stld_zero_adaptation_audit",
+  "paper_facing": false,
+  "admission_verdict": "FAIL - PURGE STLD",
+  "verdict_basis": "Requirement 5 (same frozen proposal-generation method) is unsatisfiable: the RWTD proposal bank was built by a VLM/OpenWorldSAM referring-segmentation chain whose code was never captured and whose source repo has no git provenance.",
+  "verdict_is_methodological_not_numerical": true,
+  "population": {
+    "dataset": "STLD",
+    "n_images": 200,
+    "n_gt_regions": 400,
+    "subset_used": "none - full canonical population",
+    "population_digest_sha256": "da2d83235ea80164265d59481ba9f38f597e17dc7fd0d7346993314b3dfc3301",
+    "manifest": "STLD_population_manifest.csv"
+  },
+  "evaluator": {
+    "entry_point": "scripts/eval_rwtd_unified.py::score_method",
+    "same_function_object_as_rwtd": true,
+    "second_implementation_exists": false,
+    "refactor": "one line: hardcoded 506 replaced by sum(len(v) for v in gt.values())",
+    "rwtd_regression": "EXACT - all 23 rows and all 506x23 per-region values byte-identical"
+  },
+  "stld_supervision": {
+    "training": "none",
+    "learned_weights": "none",
+    "thresholds": "none",
+    "proposal_filtering": "none",
+    "candidate_construction": "none",
+    "parameters_chosen_after_seeing_stld": "none",
+    "only_stld_specific_code": "scripts/stld_zero_adaptation/stld_adapter.py (dataset adapter only)"
+  },
+  "rows_produced": [
+    {"row": "SAM2.1-small", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.437405, "ari": 0.749971},
+    {"row": "Mask2Former-Swin-S", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.421132, "ari": 0.684218},
+    {"row": "DINOv3-ViT-S/16", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.418292, "ari": 0.628649},
+    {"row": "SAM2.1-large", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.390416, "ari": 0.523512},
+    {"row": "DINOv2-small", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.412873, "ari": 0.384852},
+    {"row": "CLIP ViT-B/32", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.352693, "ari": 0.210728},
+    {"row": "RGB/Lab/Gabor", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.306698, "ari": 0.084735},
+    {"row": "Random features", "analysis": "feature", "gt_aided": false, "n": 400, "miou": 0.293347, "ari": 0.000111},
+    {"row": "Default SAM2.1-small", "analysis": "automatic", "gt_aided": false, "n": 394, "miou": 0.286630, "ari": 0.440164}
+  ],
+  "rows_unobtainable": [
+    "Learned grouping with safe repair",
+    "Learned grouping, no repair",
+    "Learned one-proposal selector",
+    "Best single proposal",
+    "Best top-k union",
+    "Best finite-family candidate",
+    "Best repair candidate",
+    "Best grouped candidate",
+    "TextureSAM public checkpoint"
+  ],
+  "effect_sizes": {
+    "ari_headroom_over_random_stld": 0.749860,
+    "ari_headroom_over_random_rwtd": 0.809650,
+    "spearman_rho_stld_vs_rwtd_ari_8_representations": 0.9286,
+    "spearman_p_ari": 0.00086,
+    "spearman_rho_stld_vs_rwtd_miou_8_representations": 0.7857,
+    "spearman_p_miou": 0.02082,
+    "default_sam_stld_minus_rwtd_miou": 0.123660,
+    "default_sam_stld_minus_rwtd_ari": 0.219535
+  },
+  "reproduction_command": "python scripts/reproduce_stld_zero_adaptation.py",
+  "validation_command": "python scripts/stld_zero_adaptation/validate_stld_package.py"
+}
