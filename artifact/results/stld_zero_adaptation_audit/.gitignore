@@ -1,3 +1,4 @@
 # The 8 x 200 prediction bank is a large artifact: keep it out of git.
 # Every prediction is checksummed in stld_feature_mask_checksums.json, which IS committed.
 stld_feature_probe_masks/*/
+gal_handoff_20260819/stld_prompt_bank/promptstyle/

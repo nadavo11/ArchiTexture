@@ -1,0 +1,103 @@
+paths:
+  rwtd_root: /home/galoren/rwtd_partition_nonsam/data/rwtd_kaust256
+  dtd_root: /home/galoren/repo/data/dtd/dtd/dtd
+  ptd_root: /home/galoren/repo/data/ptd
+  cache_dir: /home/galoren/repo/data/cache_run1
+  out_dir: /home/galoren/repo/outputs
+
+openworldsam:
+  repo_submodule_or_path: /home/galoren/OpenWorldSAM
+  demo_config_file: /home/galoren/OpenWorldSAM/configs/refcoco/Open-World-SAM2-CrossAttention.yaml
+  weights_path: /home/galoren/OpenWorldSAM/checkpoints/model_final_refcocog.pth
+  device: cuda
+  precision: fp16
+  batch_size: 1
+  infer_cmd_template: ''
+  command_timeout_sec: 180
+
+prompt_bank:
+  templates:
+    - areas with {w} texture
+    - region with {w} pattern
+    - pixels exhibiting {w} surface texture
+  use_dtd_terms: true
+  use_ptd_terms: true
+  include_synonyms: false
+  max_bank_size: 60
+  min_word_chars: 3
+
+calibration:
+  n_images_per_class: 4
+  augmentations:
+    flips: true
+    crop_scale_range:
+      - 0.95
+      - 1.0
+    color_jitter:
+      - 0.02
+      - 0.02
+      - 0.02
+      - 0.01
+  scoring:
+    coverage_target_min: 0.05
+    coverage_target_max: 0.95
+    stability_iou_min: 0.4
+    failure_rate_max: 0.40
+    keep_topk_per_word: 1
+  debug:
+    log_failures: true
+    max_logged_failures: 20
+
+inference:
+  prompts_per_image:
+    strategy: bank_topk_global
+    k: 6
+  vlm_freeform:
+    model_name: Salesforce/blip2-opt-2.7b
+    device: cuda
+    min_regions: 2
+    max_regions: 5
+    fallback_topk: 4
+    max_instances: 2
+  binary:
+    strategy: ranked_coverage
+    target_area_ratio: 0.60
+    max_labels: null
+  merging:
+    allow_overlap: true
+    overlap_resolution: max_confidence
+    min_component_area: 150
+    smooth_kernel: 3
+    fill_unassigned: nearest
+  edges:
+    thin: true
+  save_prompt_masks: true
+
+baseline:
+  enabled: true
+  superpixels:
+    n_segments: 700
+    compactness: 10.0
+    sigma: 1.0
+  multik:
+    k_min: 2
+    k_max: 5
+    edge_threshold: 0.45
+
+rwtd:
+  images_dir: images
+  masks_dir: masks
+  image_exts:
+    - .jpg
+    - .png
+    - .jpeg
+    - .bmp
+
+eval:
+  robust_inversion: true
+  aggregation_greedy: true
+  save_csv: true
+
+runtime:
+  seed: 42
+  deterministic: true

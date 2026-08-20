@@ -1,0 +1,7 @@
+{
+  "run_id": "ow_calibrated_dtd_run1",
+  "mode": "openworldsam",
+  "prompt_strategy": "bank_topk_global",
+  "num_images": 256,
+  "out_dir": "/home/galoren/repo/outputs/rwtd_runs/ow_calibrated_dtd_run1"
+}

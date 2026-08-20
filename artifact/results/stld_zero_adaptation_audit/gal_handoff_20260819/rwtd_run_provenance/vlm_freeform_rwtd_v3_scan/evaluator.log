@@ -1,0 +1,5 @@
+2026-03-01 19:35:44 | INFO | eval_rwtd | [vlm_freeform_rwtd_v3_scan] mean robust IoU (pred mask): 0.5158
+2026-03-01 19:35:44 | INFO | eval_rwtd | [vlm_freeform_rwtd_v3_scan] mean robust Dice (pred mask): 0.6170
+2026-03-01 19:35:44 | INFO | eval_rwtd | [vlm_freeform_rwtd_v3_scan] mean boundary F1@2px: 0.2003
+2026-03-01 19:35:44 | INFO | eval_rwtd | [vlm_freeform_rwtd_v3_scan] mean robust IoU (oracle aggregation upper-bound): 0.7843
+

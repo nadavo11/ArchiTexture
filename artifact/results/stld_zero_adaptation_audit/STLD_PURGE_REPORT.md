@@ -103,6 +103,66 @@ site-packages and console entry points; and 15 Codex agent transcripts. The gene
 distinctive identifiers (`infer_vlm_freeform`, `run_rwtd`, `vlm_freeform_*`,
 `ow_calibrated_dtd_run1`) appear **only** in retained *logs*, never in code.
 
+### 1.2 Author handoff of 2026-08-19 — the gap narrowed, but did not close
+
+`STLD_RWTD_RETAINED_HANDOFF_20260819.tar.gz`, SHA-256
+`a74f7ee4b825abccbfd6728e73b46a238788bce87f9155718151d4abf1508dca`. All 491 files verify
+against its own `SHA256SUMS`. Text provenance is preserved under `gal_handoff_20260819/`;
+the 355 STLD PNGs are gitignored and checksummed.
+
+**The generator was recovered.** The working tree previously recorded `NEVER FOUND` is
+present: `repo/scripts/run_rwtd.py`, `repo/src/texow_sam/`, and the configs. Three of the
+four originally-missing items are now in hand.
+
+- **Prompt-generation rule — recovered, and it is not free-form.** `prompt_bank.templates:
+  ["areas with {w} texture"]`, words drawn from DTD + PTD vocabularies,
+  `max_bank_size: 60`, `min_word_chars: 3`; inference `strategy: bank_topk_global, k: 6`.
+  An earlier statement in this audit that the prompts were per-image LLM hallucinations was
+  **wrong**: prompts are template-filled from a fixed calibrated word bank.
+- **Models — recovered.** `Qwen/Qwen3-VL-2B-Instruct`; OpenWorldSAM
+  `Open-World-SAM2-CrossAttention.yaml` + `checkpoints/model_final_refcocog.pth`.
+- **Determinism — better than assumed.** `runtime.seed: 42`, `deterministic: true`,
+  `qwen.temperature: 0.0`; the run logs confirm sampling flags were ignored, i.e. greedy
+  decoding.
+- **The `_fixed` build command — recovered and verified.** Seven source roots (the five
+  known plus `vlm_freeform_rwtd_v1` and `ow_calibrated_dtd_run1_cov60`, which contributed
+  zero surviving masks), default `--min-area 16`, `--max-per-image 120`, cap pruned zero.
+  Its recorded result matches our bank in every statistic: 13,185 seen → **9,740 written**,
+  256 images, mean **38.046875**, median 36, min 29, max 51. The deployed manifest digest
+  recomputes to `bbee5007889dd274855a63be33c52a561cbae9152e4e766750458acd0530224c`, exactly
+  our value. (The cover message quoted "…214c"; that is a typo in the message, not the
+  artifact.)
+
+**What still blocks a matched STLD run — precisely one thing.**
+`--run_id` is only a label; `run_rwtd.py` has no run-id branching. So `vlm_freeform_rwtd_v2`,
+`v3_scan`, `v4_qwen3`, and `v5_qwen3_multiscale_attr` all executed the *same* code against
+the *same* config path, `configs/local_vlm_freeform.yaml`, differing only by **edits made to
+that file between runs**. Only its final state survives. No per-run resolved config was
+dumped (`run_summary.json` carries only `run_id`, `mode`, `prompt_strategy`, `num_images`,
+`out_dir`), and the generator logs do not echo settings.
+
+Therefore the configurations for **v2 (524 masks), v3_scan (505), and v4_qwen3 (554)** are
+lost — **1,583 of 9,740 masks, 16.3% of the bank**. Also absent is the calibrated prompt-bank
+output itself (`cache_dir: .../data/cache_vlm_freeform`), so even the surviving config does
+not fully determine the word list without re-running calibration against DTD/PTD.
+
+Running only the reproducible subset on STLD would produce a bank of different composition
+from RWTD's — a route-specific candidate construction, which the admission rule forbids.
+**Verdict unchanged: FAIL.**
+
+### 1.3 `common-182` is a method-failure artifact, not a matched population
+
+The handoff's STLD bank is 355 masks over **182** images, from `infer_official_0p3_p24` — a
+single weak AMG pass, not the seven-run multibank, at ~1.95 masks/image against RWTD's
+38.05. Its manifest (`infer_official_0p3_p24_manifest.csv`) covers all **200** images and
+records **18 with `num_masks = 0`**; the remaining **182** are exactly the paper's
+`common-182`.
+
+So the population the manuscript calls the "canonical matched STLD comparison" is precisely
+the set of images on which this proposal pass happened not to fail. That is a selection on
+method success, and it is an independent reason the historical STLD headline should not be
+retained even on its own terms.
+
 **Consequence.** Every proposal-dependent row is unobtainable under the admission rule:
 the automatic learned readout (with and without repair), the learned one-proposal
 selector, and all five GT-aided availability ceilings. Substituting a different proposal

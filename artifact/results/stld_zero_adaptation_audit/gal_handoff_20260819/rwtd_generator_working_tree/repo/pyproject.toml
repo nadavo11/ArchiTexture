@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texow-sam"
+version = "0.1.0"
+description = "Training-free texture region segmentation and boundary extraction with calibrated OpenWorldSAM prompts"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "OpenAI Codex"}]
+dependencies = [
+  "numpy>=1.23",
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "opencv-python>=4.8",
+  "scikit-image>=0.21",
+  "scikit-learn>=1.2",
+  "scipy>=1.10",
+  "tqdm>=4.65",
+  "pillow>=9.0",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+  "hdbscan>=0.8.33"
+]
+
+[project.optional-dependencies]
+vlm = ["transformers>=4.39", "accelerate>=0.26"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["texow_sam*"]

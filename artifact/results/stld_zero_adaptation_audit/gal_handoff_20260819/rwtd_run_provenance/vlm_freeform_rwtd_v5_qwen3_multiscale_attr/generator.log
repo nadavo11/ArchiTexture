@@ -1,0 +1,9 @@
+2026-03-01 21:04:27 | INFO | run_rwtd | Python: 3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]
+2026-03-01 21:04:27 | INFO | run_rwtd | Platform: Linux-5.15.0-170-generic-x86_64-with-glibc2.35
+2026-03-01 21:04:27 | INFO | run_rwtd | NumPy: 1.26.4
+2026-03-01 21:04:27 | INFO | run_rwtd | Torch: 2.5.1+cu121
+2026-03-01 21:04:27 | INFO | run_rwtd | CUDA available: True
+2026-03-01 21:04:27 | INFO | run_rwtd | CUDA device: NVIDIA GeForce RTX 3090
+2026-03-01 21:04:36 | INFO | run_rwtd | OpenWorldSAM backend: owsam_demo_referring (Using demo referring API cfg=Open-World-SAM2-CrossAttention.yaml weights=model_final_refcocog.pth)
+2026-03-01 21:04:40 | INFO | run_rwtd | VLM helper backend: qwen3_vl available=True
+2026-03-01 22:25:28 | INFO | run_rwtd | Run completed: {'run_id': 'vlm_freeform_rwtd_v5_qwen3_multiscale_attr', 'mode': 'vlm_freeform', 'prompt_strategy': 'bank_topk_global', 'num_images': 256, 'out_dir': '/home/galoren/repo/outputs/rwtd_runs/vlm_freeform_rwtd_v5_qwen3_multiscale_attr'}

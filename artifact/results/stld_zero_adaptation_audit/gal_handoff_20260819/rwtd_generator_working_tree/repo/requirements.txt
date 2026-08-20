@@ -1,0 +1,15 @@
+numpy>=1.23
+torch>=2.0
+torchvision>=0.15
+opencv-python>=4.8
+scikit-image>=0.21
+scikit-learn>=1.2
+scipy>=1.10
+tqdm>=4.65
+pillow>=9.0
+matplotlib>=3.7
+pyyaml>=6.0
+hdbscan>=0.8.33
+# Optional for VLM/CLIP helpers:
+# transformers>=4.39
+# accelerate>=0.26
