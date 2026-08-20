@@ -1,0 +1,38 @@
+{
+  "rwtd": {
+    "out_root": "/home/nada/shared_gen_control/banks/rwtd",
+    "sources": [
+      "/home/nada/shared_gen_control/runs/rwtd/prompt_masks"
+    ],
+    "total_seen": 6885,
+    "total_written": 6629,
+    "skipped_name": 256,
+    "skipped_area": 0,
+    "skipped_dup": 0,
+    "pruned_by_cap": 0,
+    "max_per_image": 120,
+    "num_images": 256,
+    "masks_per_image_mean": 25.89453125,
+    "masks_per_image_median": 24.0,
+    "masks_per_image_min": 18,
+    "masks_per_image_max": 36
+  },
+  "stld": {
+    "out_root": "/home/nada/shared_gen_control/banks/stld",
+    "sources": [
+      "/home/nada/shared_gen_control/runs/stld/prompt_masks"
+    ],
+    "total_seen": 5140,
+    "total_written": 4940,
+    "skipped_name": 200,
+    "skipped_area": 0,
+    "skipped_dup": 0,
+    "pruned_by_cap": 0,
+    "max_per_image": 120,
+    "num_images": 200,
+    "masks_per_image_mean": 24.7,
+    "masks_per_image_median": 24.0,
+    "masks_per_image_min": 22,
+    "masks_per_image_max": 36
+  }
+}

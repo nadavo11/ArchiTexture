@@ -1,0 +1,70 @@
+{
+  "rwtd": {
+    "miou": {
+      "raw": 0.36814116593505936,
+      "core": 0.3838857524842768,
+      "automatic": 0.39069882146798723,
+      "best_single": 0.5062971895430116,
+      "family_ceiling": 0.4814024344626227,
+      "topk_union": 0.4670881001107152,
+      "grouped": 0.3737456581065905,
+      "repair_candidate": 0.46389984168976045,
+      "best_single_minus_raw": 0.13815602360795226,
+      "automatic_minus_raw": 0.02255765553292788,
+      "best_single_minus_automatic": 0.11559836807502438,
+      "family_minus_automatic": 0.09070361299463547,
+      "family_minus_best_single": -0.02489475508038891,
+      "repair_gain_over_core": 0.006813068983710424
+    },
+    "ari": {
+      "raw": 0.29855974352202996,
+      "core": 0.3881902431486262,
+      "automatic": 0.4108819653820228,
+      "best_single": 0.6087457416688036,
+      "family_ceiling": 0.7390052792867748,
+      "topk_union": 0.594153649194836,
+      "grouped": 0.3346347567669958,
+      "repair_candidate": 0.6458793122889104,
+      "best_single_minus_raw": 0.3101859981467736,
+      "automatic_minus_raw": 0.11232222185999285,
+      "best_single_minus_automatic": 0.19786377628678076,
+      "family_minus_automatic": 0.328123313904752,
+      "family_minus_best_single": 0.13025953761797127,
+      "repair_gain_over_core": 0.022691722233396605
+    }
+  },
+  "stld": {
+    "miou": {
+      "raw": 0.34857709846929746,
+      "core": 0.2931785080403494,
+      "automatic": 0.29483897062975173,
+      "best_single": 0.41190683557696245,
+      "family_ceiling": 0.3836400974729686,
+      "topk_union": 0.3743413840412475,
+      "grouped": 0.2925448960866398,
+      "repair_candidate": 0.35999469751568824,
+      "best_single_minus_raw": 0.06332973710766499,
+      "automatic_minus_raw": -0.053738127839545735,
+      "best_single_minus_automatic": 0.11706786494721072,
+      "family_minus_automatic": 0.0888011268432169,
+      "family_minus_best_single": -0.028266738103993827,
+      "repair_gain_over_core": 0.001660462589402334
+    },
+    "ari": {
+      "raw": 0.2361117818743223,
+      "core": 0.032328674397469205,
+      "automatic": 0.04211037526916267,
+      "best_single": 0.5983464455862318,
+      "family_ceiling": 0.4869680378349095,
+      "topk_union": 0.4330266970170003,
+      "grouped": 0.030232902956834673,
+      "repair_candidate": 0.3960060572342624,
+      "best_single_minus_raw": 0.36223466371190954,
+      "automatic_minus_raw": -0.19400140660515963,
+      "best_single_minus_automatic": 0.5562360703170692,
+      "family_minus_automatic": 0.4448576625657468,
+      "family_minus_best_single": -0.11137840775132235,
+      "repair_gain_over_core": 0.009781700871693465
+    }
+  }
+}

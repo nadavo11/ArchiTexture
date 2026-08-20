@@ -1,0 +1,3 @@
+# SHA256SUMS is computed over the exact bytes these files are written with (csv module
+# emits CRLF). Disable end-of-line normalization so a fresh checkout still verifies.
+*.csv -text

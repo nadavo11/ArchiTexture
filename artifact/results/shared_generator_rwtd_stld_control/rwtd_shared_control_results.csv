@@ -1,0 +1,9 @@
+dataset,experiment,analysis,output_type,gt_used_to_build_prediction,n_images,n_gt_regions,n_regions_with_eligible_prediction,miou,ari,prediction_artifact
+rwtd,Raw generator output (default merge),automatic,partition,no,253,506,506,0.36814116593505936,0.29855974352202996,/home/nada/shared_gen_control/runs/rwtd/official_masks
+rwtd,Frozen readout: Stage-A core,automatic,partition,no,253,506,506,0.3838857524842768,0.3881902431486262,/home/nada/shared_gen_control/readout/rwtd/stagea/strict_ptd_learned/official_masks
+rwtd,Frozen readout: Stage-A + safe repair,automatic,partition,no,253,506,506,0.39069882146798723,0.4108819653820228,/home/nada/shared_gen_control/readout/rwtd/acute/texturesam2_acute_learned_rescue/official_masks
+rwtd,Best single proposal,availability,partition,yes,253,506,506,0.5062971895430116,0.6087457416688036,/home/nada/shared_gen_control/oracles/rwtd/single_proposal_oracle/official_export
+rwtd,Best grouped candidate,availability,partition,yes,253,506,506,0.3737456581065905,0.3346347567669958,/home/nada/shared_gen_control/oracles/rwtd/compatible_component_oracle/official_export
+rwtd,Best top-k union,availability,partition,yes,253,506,506,0.4670881001107152,0.594153649194836,/home/nada/shared_gen_control/oracles/rwtd/topk_union_oracle/official_export
+rwtd,Best repair candidate,availability,partition,yes,253,506,506,0.46389984168976045,0.6458793122889104,/home/nada/shared_gen_control/oracles/rwtd/rescue_candidate_oracle/official_export
+rwtd,Best finite-family candidate,availability,partition,yes,253,506,506,0.4814024344626227,0.7390052792867748,/home/nada/shared_gen_control/oracles/rwtd/bank_upper_bound_oracle/official_export
