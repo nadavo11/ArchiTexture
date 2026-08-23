@@ -80,27 +80,6 @@ RWTD_AUDIT_CASES = (
     / "audit_cases"
 )
 
-STLD_ORACLES = (
-    TEXTURESAM_ROOT / "reports" / "reviewer_oracles_stld" / "stld_proposal_oracles_per_image.csv"
-)
-STLD_SELECTOR = (
-    TEXTURESAM_ROOT
-    / "reports"
-    / "final_round_learned_single_selector_stld"
-    / "stld_learned_single_selector_per_image.csv"
-)
-STLD_SELECTOR_MASKS = TEXTURESAM_ROOT / "reports" / "final_round_learned_single_selector_stld" / "masks"
-STLD_FINAL_MASKS = (
-    TEXTURESAM_ROOT
-    / "experiments"
-    / "khan_synthetic_gallery_20260312"
-    / "eval"
-    / "strict_ptd_learned"
-    / "masks"
-)
-STLD_BENCHMARK = TEXTURESAM_ROOT / "experiments" / "khan_synthetic_gallery_20260312" / "benchmark"
-STLD_PROMPTS = TEXTURESAM_ROOT / "experiments" / "khan_synthetic_gallery_20260312" / "promptstyle"
-
 CONTROLNET_FIG = WORKSPACE_ROOT / "paper_main" / "figures" / "fig_controlnet_bridge_examples.png"
 CAID_FIG = WORKSPACE_ROOT / "paper_main" / "figures" / "fig_caid_audit.png"
 
@@ -155,32 +134,6 @@ def _load_rwtd_oracle_mask(image_id: int, index: int, expected_shape: tuple[int,
     return proposals[index]
 
 
-def _load_stld_oracle_mask(image_id: int, index: int, expected_shape: tuple[int, int]) -> np.ndarray:
-    store = PromptMaskProposalStore(STLD_PROMPTS, ProposalLoadConfig(min_area=16))
-    proposals = store.load(image_id, expected_shape=expected_shape)
-    if index < 0 or index >= len(proposals):
-        return np.zeros(expected_shape, dtype=np.uint8)
-    return proposals[index]
-
-
-def _best_oracle_mask(store: PromptMaskProposalStore, image_id: int, gt_mask: np.ndarray) -> np.ndarray:
-    proposals = store.load(image_id, expected_shape=gt_mask.shape)
-    if not proposals:
-        return np.zeros_like(gt_mask)
-    gt_bool = gt_mask > 0
-    best_iou = -1.0
-    best = proposals[0]
-    for proposal in proposals:
-        prop_bool = proposal > 0
-        inter = np.logical_and(prop_bool, gt_bool).sum()
-        union = np.logical_or(prop_bool, gt_bool).sum()
-        iou = float(inter) / float(union) if union else 0.0
-        if iou > best_iou:
-            best_iou = iou
-            best = proposal
-    return best
-
-
 def _panel(image: Image.Image, title: str, note: str = "", size: tuple[int, int] = (300, 214)) -> Image.Image:
     title_h = 34
     note_h = 28 if note else 0
@@ -217,13 +170,6 @@ def build_feature_gallery() -> Path:
             [
                 ("RWTD-186", FEATURE_PREVIEW_ROOT / "rwtd_sam2_coarse" / "186.webp"),
                 ("RWTD-308", FEATURE_PREVIEW_ROOT / "rwtd_sam2_coarse" / "308.webp"),
-            ],
-        ),
-        (
-            "Synthetic silhouettes",
-            [
-                ("STLD-12", FEATURE_PREVIEW_ROOT / "stld_sam2_coarse" / "12.webp"),
-                ("STLD-90", FEATURE_PREVIEW_ROOT / "stld_sam2_coarse" / "90.webp"),
             ],
         ),
     ]
@@ -386,75 +332,6 @@ def build_rwtd_case_gallery() -> Path:
     return out
 
 
-def _stld_row_specs() -> list[tuple[int, str]]:
-    return [
-        (26, "STLD-26: a two-proposal bank where the selector, final mask, and oracle all coincide."),
-        (90, "STLD-90: the mug silhouette is already captured by a coherent singleton proposal."),
-        (173, "STLD-173: low-contrast synthetic case where top-1 nearly saturates the bank upper bound."),
-        (127, "STLD-127: small counterexample where the final decision trails the top-1 selector."),
-    ]
-
-
-def build_stld_case_gallery() -> Path:
-    oracles = pd.read_csv(STLD_ORACLES).set_index("image_id")
-    selector = pd.read_csv(STLD_SELECTOR).set_index("image_id")
-    store = PromptMaskProposalStore(STLD_PROMPTS, ProposalLoadConfig(min_area=16))
-    cols = ["Input", "GT", "Selector", "Final", "Oracle single"]
-    panel_size = (272, 190)
-    row_label_h = 34
-    gutter_x = 16
-    gutter_y = 24
-    width = len(cols) * panel_size[0] + (len(cols) - 1) * gutter_x
-    height = len(_stld_row_specs()) * (row_label_h + panel_size[1] + 64) + (len(_stld_row_specs()) - 1) * gutter_y + 34
-    canvas = Image.new("RGB", (width, height), (255, 255, 255))
-    draw = ImageDraw.Draw(canvas)
-
-    for cidx, col in enumerate(cols):
-        x0 = cidx * (panel_size[0] + gutter_x)
-        draw.text((x0 + 4, 6), col, fill=(20, 20, 20), font=SMALL_FONT)
-
-    for ridx, (image_id, desc) in enumerate(_stld_row_specs()):
-        y0 = 34 + ridx * (row_label_h + panel_size[1] + 64 + gutter_y)
-        draw.text((0, y0), desc, fill=(35, 35, 35), font=TINY_FONT)
-        input_img = Image.open(STLD_BENCHMARK / "images" / f"{image_id}.png").convert("RGB")
-        gt_mask = _load_mask(STLD_BENCHMARK / "labels" / f"{image_id}.png")
-        selector_mask = _load_mask(STLD_SELECTOR_MASKS / f"{image_id}.png")
-        final_mask = _load_mask(STLD_FINAL_MASKS / f"{image_id}.png")
-        oracle_mask = _best_oracle_mask(store, image_id, gt_mask)
-        if oracle_mask.sum() == 0:
-            oracle_mask = selector_mask
-
-        panels = [
-            _panel(input_img, "", "", panel_size),
-            _panel(_overlay_mask(input_img, gt_mask, GT_COLOR), "", f"{int(oracles.loc[image_id, 'proposal_count'])} proposals", panel_size),
-            _panel(
-                _overlay_mask(input_img, selector_mask, SELECTOR_COLOR),
-                "",
-                f"IoU {selector.loc[image_id, 'direct_iou']:.3f} / ARI {selector.loc[image_id, 'direct_ari']:.3f}",
-                panel_size,
-            ),
-            _panel(
-                _overlay_mask(input_img, final_mask, FINAL_COLOR),
-                "",
-                f"IoU {oracles.loc[image_id, 'final_iou']:.3f} / ARI {oracles.loc[image_id, 'final_ari']:.3f}",
-                panel_size,
-            ),
-            _panel(
-                _overlay_mask(input_img, oracle_mask, ORACLE_COLOR),
-                "",
-                f"IoU {oracles.loc[image_id, 'single_iou']:.3f} / ARI {oracles.loc[image_id, 'single_ari']:.3f}",
-                panel_size,
-            ),
-        ]
-        for cidx, panel in enumerate(panels):
-            x0 = cidx * (panel_size[0] + gutter_x)
-            canvas.paste(panel, (x0, y0 + row_label_h))
-
-    out = OUT_DIR / "fig_stld_case_gallery.png"
-    canvas.save(out)
-    return out
-
-
 def copy_supporting_route_figures() -> tuple[Path, Path]:
     out_control = OUT_DIR / "fig_controlnet_bridge_examples.png"
     out_caid = OUT_DIR / "fig_caid_audit.png"
@@ -470,7 +347,6 @@ def main() -> None:
         build_feature_gallery(),
         build_feature_scale_diagnostics(),
         build_rwtd_case_gallery(),
-        build_stld_case_gallery(),
     ]
     outputs.extend(copy_supporting_route_figures())
     for out in outputs:

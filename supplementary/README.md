@@ -7,7 +7,6 @@ Standalone appendix figures are also copied into [appendix_assets](../appendix_a
 - feature-space qualitative gallery
 - feature-space scale diagnostics
 - RWTD oracle and selector case gallery
-- STLD selector-versus-commitment case gallery
 - ControlNet bridge supporting figure
 - CAID breadth-check figure
 

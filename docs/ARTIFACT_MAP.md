@@ -2,16 +2,14 @@
 
 Maps paper claims to hosted artifacts and evaluation evidence.
 
-## Main paper tables — RWTD and STLD
+## Main paper tables — RWTD
 
 These use committed prediction masks in the bundle. No separate download needed.
 
 | Claim | Route | Verification |
 |---|---|---|
 | RWTD full-256 mIoU=0.4611 / ARI=0.6966 | Proposal-space | `python proposal_repro/verify_results.py` |
-| STLD covered-182 mIoU=0.7195 / ARI=0.7791 | Proposal-space | `python proposal_repro/verify_results.py` |
 | RWTD FC mIoU=0.8395 / ARI=0.7261 | Feature-clustering | `outputs/repro_notebook/*/feature_clustering/table_1/rwtd_eval/summary.json` |
-| STLD FC mIoU=0.7522 / ARI=0.6176 | Feature-clustering | `outputs/repro_notebook/*/feature_clustering/table_1/stld_eval/summary.json` |
 
 ## Appendix routes — ControlNet bridge (Table 15)
 

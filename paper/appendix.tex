@@ -271,16 +271,8 @@ Total & 256 & 100.00\% \\
 \end{tabular}
 \end{table}
 
-\section{Secondary-Experiment Details}
+\section{Supplementary-Experiment Details}
 \label{app:secondary_details}
-
-STLD uses a frozen prompt-style proposal bank and a separately trained grouping model
-supervised on synthetic partitions. It excludes the RWTD repair stage. The canonical
-cross-method comparison is common-182: our method reaches \(0.7196/0.7731\) mIoU/ARI and
-TextureSAM reaches \(0.5140/0.7526\). The all-200 learned-method result
-\(0.6548/0.7036\) is retained only as a method-only supplement. The frozen-output check in
-\path{results/stld/verified_summary.json} reproduces both learned-method views within
-tolerance. The exact parallel encoder architecture and scene manifest remain unavailable.
 
 ADE20K quantitative results are excluded because the retained crop populations cannot be
 reconciled; \path{results/ade20k/DECISION.md} records the decision. ControlNet uses Stable
@@ -328,7 +320,7 @@ the recovered deployed proposal pipeline. Neither command retrains the historica
 The historical training process is only partially recoverable: the recipe and generators
 are available, but the exact training scene/pair manifests and the seed used for the
 deployed bundles were never archived. Exact historical retraining is therefore not claimed.
-Incomplete STLD metadata and the excluded ADE20K population remain separate limitations.
+The excluded ADE20K population remains a separate limitation.
 
 \section{Existing Assets and Use}
 \label{app:asset_licenses}

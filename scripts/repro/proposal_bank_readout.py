@@ -98,27 +98,18 @@ def main() -> int:
     table_specs = {
         "proposal_results": TABLE_ROOT / "proposal_results.tex",
         "oracle_recoverability": TABLE_ROOT / "oracle_recoverability.tex",
-        "stld_oracles": TABLE_ROOT / "stld_oracles.tex",
     }
     for stem, tex_path in table_specs.items():
         df = _parse_tabular_table(tex_path)
         tables[stem] = _write_table(df, out_root / "tables", stem)
         print(f"[proposal-bank] wrote {stem}: {tables[stem]['csv']}")
 
-    proposal_df = pd.read_csv(tables["proposal_results"]["csv"])
-    headline_df = proposal_df[
-        (proposal_df["Method"] == "ArchiTexture final")
-        & (
-            (
-                (proposal_df["Benchmark"] == "RWTD")
-                & (proposal_df["Evaluator / subset"] == "official invariant, full-256")
-            )
-            | (
-                (proposal_df["Benchmark"] == "STLD")
-                & (proposal_df["Evaluator / subset"] == "direct foreground, all-200")
-            )
-        )
-    ][["Benchmark", "Evaluator / subset", "mIoU", "ARI"]].reset_index(drop=True)
+    automatic_df = _parse_tabular_table(TABLE_ROOT / "proposal_ablation.tex")
+    headline_df = automatic_df[
+        automatic_df["Method"] == "Learned proposal grouping with repair"
+    ][["mIoU", "ARI"]].reset_index(drop=True)
+    headline_df.insert(0, "Evaluator / subset", "official no-aggregation, matched-253")
+    headline_df.insert(0, "Benchmark", "RWTD")
     tables["headline_results"] = _write_table(headline_df, out_root / "tables", "headline_results")
     print(f"[proposal-bank] wrote headline_results: {tables['headline_results']['csv']}")
 
@@ -126,7 +117,6 @@ def main() -> int:
     figure_specs = {
         "fig_consolidation_logic": FIG_ROOT / "fig_consolidation_logic.png",
         "fig_rwtd_case_gallery": FIG_ROOT / "fig_rwtd_case_gallery.png",
-        "fig_stld_case_gallery": FIG_ROOT / "fig_stld_case_gallery.png",
     }
     for stem, src in figure_specs.items():
         figures[stem] = str(_copy_figure(src, out_root / "figures"))

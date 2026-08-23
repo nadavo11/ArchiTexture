@@ -31,7 +31,7 @@ This repository is intentionally paper-first. It packages the final manuscript, 
 ## Why This Paper Is Interesting
 
 - **Frozen evidence can be strong but unusable.** SAM-style proposal banks often contain the right pieces for texture segmentation, but they do not commit them into coherent texture partitions.
-- **The hard case is not the same on every benchmark.** RWTD behaves like a fragmented-evidence regime, while STLD often behaves like a singleton-selection regime.
+- **RWTD exposes a fragmented-evidence regime.** Useful pieces often exist in the frozen bank but still require reliable selection and grouping.
 - **The paper separates diagnostic evidence from operational evidence.** Feature-space recovery remains auxiliary. The main contribution is proposal-space commitment above the frozen bank.
 - **The claim is backed by oracle analysis.** On RWTD, the learned system improves substantially over simple top-1 selection, yet the frozen bank still contains additional unrecovered value.
 
@@ -43,10 +43,7 @@ Values are reported as `mIoU / ARI`.
 | --- | --- | --- | --- | --- |
 | RWTD | official invariant, common-253 | TextureSAM rerun `0.4684 / 0.6163` | **`0.4645 / 0.7013`** | Near-matched overlap, much stronger coherence |
 | RWTD | official invariant, full-256 | SAM2.1-small rerun `0.1615 / 0.2183` | **`0.4611 / 0.6966`** | Large gain over the raw frozen baseline |
-| STLD | direct foreground, common-182 | TextureSAM rerun `0.5140 / 0.7526` | **`0.7195 / 0.7791`** | Stronger overlap and modestly better coherence |
-| STLD | direct foreground, all-200 | SAM2.1-small rerun `0.3686 / 0.5269` | **`0.6705 / 0.7249`** | Large gain in both views |
-
-The main paper stays disciplined around **RWTD** and **STLD**. Feature-space recovery is diagnostic-only, and the ControlNet bridge and CAID remain appendix-only supporting routes.
+The main paper stays disciplined around **RWTD**. Feature-space recovery is diagnostic-only, and the ControlNet bridge and CAID remain appendix-only supporting routes.
 
 ## The Recoverability Story
 
@@ -125,7 +122,7 @@ tectonic main.tex
 
 This public release follows the final paper scope exactly:
 
-- **Main body:** RWTD and STLD
+- **Main body:** RWTD
 - **Auxiliary diagnostic evidence:** feature-space recovery from coarse frozen features
 - **Appendix-only supporting routes:** ControlNet bridge and CAID
 - **Not part of the main paper story:** DeTexture / Detector / ADE20K and AdaSam-style adaptor experiments

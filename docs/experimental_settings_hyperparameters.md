@@ -29,7 +29,7 @@ separate diagnostic study; its settings are documented in §1.2.
 | Field | Value | Evidence |
 |---|---|---|
 | Train data | RWTD public-227 used for clustering diagnostics; exact split not specified in repo | `results/EXPERIMENT_LEDGER.md`:S03 — "RWTD public-227" cited for parity table |
-| Eval data | RWTD public-227, STLD-200, CAID-3104 | `results/EXPERIMENT_LEDGER.md`:S03 |
+| Eval data | RWTD public-227, CAID-3104 | `results/EXPERIMENT_LEDGER.md`:S03 |
 | Split or manifest | Not found in repo audit; parity tables listed as archived artifacts | `results/EXPERIMENT_LEDGER.md`:S03 — artifact reuse only |
 | Frozen backbone / feature source | SAM backbone FPN (`highest_resolution_backbone_fpn`); model referred to as SAM2/SAM3 in code; exact checkpoint ID not pinned in repo | `scripts/feature_clustering/src/rwtd_sam3/models/sam3_feature_cluster_global_runner.py`:L13 |
 | Feature levels used | Three-level FPN: `fpn_2` (coarsest), `fpn_1` (middle), `fpn_0` (finest); deployed variant uses `fpn_2` only | `scripts/feature_clustering/src/rwtd_sam3/models/frozen_sam_pyramid_extractor.py`:L9; `sam3_coarse_vs_fine_scale_probe.py`:L79 (`"fpn_2_only"` spec) |
@@ -81,7 +81,7 @@ only — no RWTD labels used for training or hyperparameter search.
 ### 2.1 PTD texture encoder (Stage-A descriptor)
 
 **Note:** Two encoder variants exist. The RWTD headline uses the Swin-Base encoder confirmed by
-checkpoint metadata. The STLD/ControlNet routes use a separate encoder artifact (`small_pre_ring_hi`).
+checkpoint metadata. The ControlNet route uses a separate encoder artifact (`small_pre_ring_hi`).
 `SUPPLEMENT_CONFIG_TABLE.md` describes a ConvNeXt-Tiny encoder (384-D, 192px, 80k/20k) that does
 NOT match the deployed RWTD checkpoint — that table likely documents an earlier development encoder.
 All values in the RWTD row below come from direct checkpoint inspection.
@@ -106,11 +106,11 @@ All values in the RWTD row below come from direct checkpoint inspection.
 | Deployed artifact | `ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/artifacts/ptd_encoder_swinb_pre_ring.pt` | `PROPOSAL_ROUTE_MAP.md`:L24 |
 | Note on artifact name | The `swinb` prefix accurately reflects the Swin-Base architecture — it is NOT a misnomer | Checkpoint `arch` field confirms |
 
-#### STLD/ControlNet encoder (separate artifact)
+#### ControlNet encoder (separate artifact)
 
 | Field | Value | Evidence |
 |---|---|---|
-| Deployed artifact | `ptd_encoder_small_pre_ring_hi.pt` (ControlNet route); `khan_stld_parallel_20260312/results_full/models/ptd_encoder.pt` (STLD route) | `PROPOSAL_ROUTE_MAP.md`:L32; stageA summary JSON |
+| Deployed artifact | `ptd_encoder_small_pre_ring_hi.pt` | `PROPOSAL_ROUTE_MAP.md`; stageA summary JSON |
 | Architecture | Not confirmed from checkpoint — likely ConvNeXt-Tiny based on `texturesam_v2/ptd_encoder.py` defaults | `texturesam_v2/ptd_encoder.py`:L137; `SUPPLEMENT_CONFIG_TABLE.md` (may describe this variant) |
 | Ring context | Enabled (`ptd_use_ring_context=true`) | stageA strict_ptd summary JSON:L28 |
 
@@ -200,7 +200,6 @@ weight decay 1e-4, seed 1337, source dataset torchvision DTD. (`texturesam_v2/dt
 | Route | Train source | Eval source | Deployed variant | Repair used? | RWTD labels for training/tuning? | Evidence |
 |---|---|---|---|---|---|---|
 | RWTD | PTD synthetic only | RWTD Kaust256 (256 images; 253-common subset) | `ptd_encoder_swinb_pre_ring` + `ptd_learned_swinb_pre_ring` + dense rescue | Yes — `ptd_acute_rescue_repairmix_s256_safe_logreg_candidate` | No | `PROPOSAL_ROUTE_MAP.md`:L24–L30; `SUPPLEMENT_CONFIG_TABLE.md`:L34 |
-| STLD | PTD synthetic only | STLD all-200 (182-common subset) | `khan_stld_parallel` PTD encoder + `ptd_learned_split` | No (Stage-A only) | No | `PROPOSAL_ROUTE_MAP.md`:L32–L33 |
 | ADE20K-selected | PTD synthetic only | ADE20K DeTexture validation subset | Same RWTD artifact stack (cross-route Stage-A) | Not confirmed | No | `PROPOSAL_ROUTE_MAP.md`:L65–L74 |
 | ControlNet bridge | PTD synthetic only | ControlNet bridge all-1742 | `ptd_learned_small_pre_ring_hi` (separate from `swinb_pre_ring` variant) | No (Stage-A only) | No | `ArchiTexture_NeurIPS_ED_submission_20260502/proposal-space-route/experiments/perlin_controlnet_eval_20260312/full_0p3/stageA_0p3/strict_ptd_learned/summary.json`:L12–L24 |
 
@@ -307,7 +306,6 @@ are outside the repo).
 | Feature-space probe | Feature-space route has no headline result on the official RWTD evaluator; only diagnostic parity tables archived | Creates gap in Checklist #6 if the feature-space route is described as evaluated | Mark as "retained diagnostic appendix evidence" in Checklist #6; do not claim official RWTD comparison |
 | Proposal-space recovery | `ptd_encoder_swinb_pre_ring` artifact name contains "swinb" but source code uses ConvNeXt-Tiny; the discrepancy may confuse reviewers | Checklist #6 or a reviewer may infer Swin-Base backbone | Add a note in appendix: "artifact named `swinb_pre_ring` by convention; backbone is ConvNeXt-Tiny" |
 | Proposal-space recovery | Number of repair/keep training scenes for the rescue model (`s256` refers to image size, not scene count) | Cannot state "256 repair/keep scenes" without source evidence | Find the count in `run_texturesam2_acute_learned_rescue.py` or remove the claim; do not assert 256 scenes without confirmation |
-| Proposal-space recovery | STLD PTD encoder is a separate artifact (`khan_stld_parallel`) — it is unclear whether it uses the same hyperparameters as the RWTD encoder | Checklist #6 should clarify whether STLD uses a re-trained encoder or the same weights | Add a one-line note in appendix: "STLD encoder re-trained on the same PTD config; see artifact path" |
 | ControlNet bridge | ControlNet fine-tuning training script and training data not found in repo | Reviewer cannot verify 500-step ControlNet training independently | Mark as "retained artifact" in Checklist #6; add "ControlNet fine-tuned for 500 steps from lllyasviel/sd-controlnet-canny; training script not released" to appendix |
 | ControlNet bridge | Exact t′ used to generate the paper's 1742-image set not pinned in a per-image manifest | Without the deployed t′, the dataset cannot be regenerated to match the paper's evaluation | Add the deployed t′ to the appendix table, or provide the per-image metadata JSON as a supplementary file |
 | ControlNet bridge | No causal bridge training study completed; route is appendix-only per EXPERIMENT_LEDGER | If Checklist #6 claims a ControlNet study, this must be qualified as "generation + evaluation only, no causal training study" | Ensure Checklist #6 answer states "ControlNet used as a frozen/fine-tuned generator; no causal training study conducted" |

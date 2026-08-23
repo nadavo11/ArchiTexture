@@ -7,8 +7,7 @@ required datasets and dependencies are in place.
 
 Usage:
     python proposal_repro/check_setup.py \
-        --rwtd-root datasets/RWTD \
-        --stld-root datasets/STLD
+        --rwtd-root datasets/RWTD
 """
 from __future__ import annotations
 
@@ -46,7 +45,6 @@ def check_imports() -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Preflight check for proposal_repro.")
     parser.add_argument("--rwtd-root", type=Path, required=True, help="RWTD dataset root")
-    parser.add_argument("--stld-root", type=Path, required=True, help="STLD dataset root")
     args = parser.parse_args()
 
     errors: list[str] = []
@@ -54,7 +52,6 @@ def main() -> int:
 
     # Check datasets
     errors += check_dir("RWTD dataset", args.rwtd_root, min_files=10)
-    errors += check_dir("STLD dataset", args.stld_root, min_files=10)
 
     # Check that run_proposal_repro.py exists
     script = Path(__file__).parent / "run_proposal_repro.py"
@@ -95,7 +92,6 @@ def main() -> int:
         "  python proposal_repro/run_proposal_repro.py"
         f" --output-root outputs/proposal_repro"
         f" --rwtd-root {args.rwtd_root}"
-        f" --stld-root {args.stld_root}"
     )
     return 0
 

@@ -24,12 +24,11 @@ jupyter notebook notebooks/reproducibility.ipynb
 
 ## Results
 
-All four benchmarks are evaluated under both routes on the **exact same dataset instances** committed in the bundle. The numbers below are reproduced by running the commands in the sections that follow.
+The three retained benchmarks are evaluated under both routes on the **exact same dataset instances** committed in the bundle. The numbers below are reproduced by running the commands in the sections that follow.
 
 | Dataset | n | Proposal-space mIoU | Proposal-space ARI | Feature-clustering mIoU | Feature-clustering ARI |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | RWTD | 256 | `0.4611` | `0.6966` | `0.8395` | `0.7261` |
-| STLD | 182 (covered) | `0.7195` | `0.7791` | `0.7522` | `0.6176` |
 | ControlNet bridge | 1742 | `0.6803` | `0.6039` | `0.8424` | `0.7314` |
 | DeTexture ADE20K | 56 | `0.5008` | `0.3675` | `0.7435` | `0.5532` |
 
@@ -41,12 +40,11 @@ Runs four official bundle evaluators on committed prediction masks. No training,
 python proposal_repro/verify_results.py
 ```
 
-Writes `proposal_repro/verified_results.json` and prints a match/fail table. All four rows must show `OK`.
+Writes `proposal_repro/verified_results.json` and prints a match/fail table. All three rows must show `OK`.
 
 | Dataset | Evaluator | Prediction masks |
 | --- | --- | --- |
 | RWTD | `eval_upstream_texture_metrics.py` — per-GT-instance IoU/ARI | `proposal-space-route/reports/release_swinb_full256_audit/official_export/` |
-| STLD | `eval_stld_direct.py` — direct-foreground IoU/ARI, ArchiTexture **covered-182** row | `proposal-space-route/experiments/khan_synthetic_gallery_20260312/eval/strict_ptd_learned/masks/` |
 | ControlNet bridge | `eval_binary_partition_maskbank.py` — partition-invariant IoU/ARI | `proposal-space-route/experiments/perlin_controlnet_eval_20260312/full_0p3/stageA_0p3/strict_ptd_learned/masks/` |
 | DeTexture ADE20K | `eval_two_mask_partition_maskbank.py` — two-mask partition-invariant IoU/ARI | `proposal-space-route/experiments/detexture_ade20k_eval_20260317/full_validation/stageA_0p3/strict_ptd_learned/masks/` |
 
@@ -54,13 +52,12 @@ All evaluator scripts are from `ArchiTexture_NeurIPS_ED_submission_20260502/prop
 
 ## Feature-clustering route
 
-### RWTD and STLD
+### RWTD
 
 ```bash
 python scripts/feature_clustering/repro_table_1.py \
   --output-root outputs/repro_notebook/<run_id>/feature_clustering/table_1 \
   --rwtd-root datasets/RWTD \
-  --stld-root datasets/STLD \
   --cstd-root datasets/CSTD
 ```
 
@@ -92,16 +89,15 @@ python scripts/eval_bundle_detexture_fc.py \
 
 ## Live proposal-space reproduction (optional)
 
-Trains and evaluates a fresh proposal-space selector without using RWTD or STLD labels. Produces numbers close to but not identical to the committed readout (different random seed, image-derived proposal banks).
+Trains and evaluates a fresh proposal-space selector without using RWTD labels. Produces numbers close to but not identical to the committed readout (different random seed, image-derived proposal banks).
 
 ```bash
 python proposal_repro/run_proposal_repro.py \
   --output-root outputs/repro_notebook/<run_id>/proposal_repro \
-  --rwtd-root datasets/RWTD \
-  --stld-root datasets/STLD
+  --rwtd-root datasets/RWTD
 ```
 
-Output: `proposal_repro_table.csv` (rows `RWTD`, `STLD`; columns `MIOU`, `ARI`).
+Output: `proposal_repro_table.csv` (row `RWTD`; columns `MIOU`, `ARI`).
 
 ## Case gallery visualization
 
@@ -109,10 +105,10 @@ Computed at runtime from committed masks and local dataset images. Runs automati
 
 | Column | Source |
 | --- | --- |
-| Input | `datasets/RWTD/image/val/{id}.jpg` or `datasets/STLD/images/{id}.png` |
-| GT | RWTD: `TextureSAM_upstream_20260303/Kaust256/labeles/{id}.png` · STLD: `datasets/STLD/labels/{id}.png` |
-| Selector | `reports/final_round_learned_single_selector_{rwtd,stld}/…/mask…` |
-| ArchiTexture | RWTD: `reports/release_swinb_full256_audit/official_export/mask_0_{id}.png` · STLD: `eval/strict_ptd_learned/masks/{id}.png` |
+| Input | `datasets/RWTD/image/val/{id}.jpg` |
+| GT | `TextureSAM_upstream_20260303/Kaust256/labeles/{id}.png` |
+| Selector | `reports/final_round_learned_single_selector_rwtd/…/mask…` |
+| ArchiTexture | `reports/release_swinb_full256_audit/official_export/mask_0_{id}.png` |
 
 ## Standalone t-sweep
 
@@ -132,7 +128,7 @@ python scripts/standalone_t_sweep_bundle/run_t_sweep.py \
 
 ## Troubleshooting
 
-- Missing `datasets/RWTD` or `datasets/STLD` — mount local drops before running feature-clustering.
+- Missing `datasets/RWTD` — mount the local drop before running feature-clustering.
 - Missing `runwayml/stable-diffusion-v1-5` — let the notebook fetch it once with network access, or prepopulate the HuggingFace cache.
 - Missing feature-clustering imports (`einops` etc.) — re-run the setup cell; it installs both the top-level repo and `scripts/feature_clustering`.
 - Wrong kernel — restart Jupyter from the `.venv` environment.

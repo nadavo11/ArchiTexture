@@ -7,7 +7,6 @@ comparison table. Writes verified_results.json on success.
 
 - RWTD: eval_upstream_texture_metrics.py (wraps eval_no_agg_masks.py from
   TextureSAM_upstream_20260303); per-GT-instance IoU/ARI on full-256.
-- STLD: eval_stld_direct.py; direct-foreground IoU/ARI on all-200.
 - ControlNet bridge: eval_binary_partition_maskbank.py; partition-invariant
   IoU/ARI on the 1742-image synthetic benchmark.
 - DeTexture ADE20K: eval_two_mask_partition_maskbank.py; two-mask
@@ -18,7 +17,6 @@ Usage:
 
 Expected (paper Table 1):
     RWTD full-256             mIoU=0.4611  ARI=0.6966
-    STLD covered-182          mIoU=0.7195  ARI=0.7791
     ControlNet (invariant)    mIoU=0.6803  ARI=0.6039
     DeTexture ADE20K (invar.) mIoU=0.5008  ARI=0.3675
 """
@@ -41,15 +39,6 @@ RWTD_PRED         = BUNDLE / "reports/release_swinb_full256_audit/official_expor
 RWTD_GT           = UPSTREAM / "Kaust256/labeles"
 RWTD_EVAL_SCRIPT  = BUNDLE / "scripts/eval_upstream_texture_metrics.py"
 
-# ── STLD paths ────────────────────────────────────────────────────────────────
-STLD_GALLERY      = BUNDLE / "experiments/khan_synthetic_gallery_20260312"
-STLD_BENCH        = STLD_GALLERY / "benchmark"
-STLD_PRED         = STLD_GALLERY / "eval/strict_ptd_learned/masks"
-STLD_UNION        = STLD_GALLERY / "union_masks"
-STLD_HANDCRAFTED  = STLD_GALLERY / "eval/strict_handcrafted/masks"
-STLD_HEURISTIC    = STLD_GALLERY / "eval/strict_ptd_heuristic/masks"
-STLD_EVAL_SCRIPT  = BUNDLE / "scripts/eval_stld_direct.py"
-
 # ── ControlNet bridge paths ───────────────────────────────────────────────────
 CONTROLNET_DATA        = BUNDLE / "data/synthetic_texture_perlin_stitched_recovered/synthetic_texture_perlin_stitched"
 CONTROLNET_PRED        = BUNDLE / "experiments/perlin_controlnet_eval_20260312/full_0p3/stageA_0p3/strict_ptd_learned/masks"
@@ -64,7 +53,6 @@ DETEXTURE_EVAL_SCRIPT  = BUNDLE / "scripts/eval_two_mask_partition_maskbank.py"
 # ── paper targets ─────────────────────────────────────────────────────────────
 PAPER = {
     "rwtd_full256":         {"miou": 0.46110414433944885, "ari": 0.6965752621397988},
-    "stld_covered182":      {"miou": 0.7194617553453895,  "ari": 0.7791098448761597},
     "controlnet_invariant": {"miou": 0.6803454871408711,  "ari": 0.6038941422804043},
     "detexture_invariant":  {"miou": 0.500760085576693,   "ari": 0.36753242099773936},
 }
@@ -75,8 +63,6 @@ TOLERANCE = 1e-4
 def _check_paths() -> None:
     required = [
         RWTD_PRED, RWTD_GT, RWTD_EVAL_SCRIPT,
-        STLD_BENCH, STLD_PRED, STLD_UNION,
-        STLD_HANDCRAFTED, STLD_HEURISTIC, STLD_EVAL_SCRIPT,
         CONTROLNET_DATA, CONTROLNET_PRED, CONTROLNET_EVAL_SCRIPT,
         DETEXTURE_BENCH, DETEXTURE_PRED, DETEXTURE_EVAL_SCRIPT,
     ]
@@ -118,44 +104,6 @@ def _rwtd_eval() -> dict:
         "num_gt_instances_evaluated": noagg["num_gt_instances_evaluated"],
         "miou": noagg["overall_average_iou"],
         "ari":  noagg["overall_average_rand_index"],
-    }
-
-
-# ── STLD evaluator ────────────────────────────────────────────────────────────
-def _stld_eval() -> dict:
-    """Call eval_stld_direct.py (direct-foreground IoU/ARI on all-200 STLD).
-
-    Scores four methods; we report the 'architexture' all-200 row.
-    """
-    env = os.environ.copy()
-    env["PYTHONPATH"] = str(BUNDLE) + os.pathsep + env.get("PYTHONPATH", "")
-
-    with tempfile.TemporaryDirectory() as tmp:
-        result = subprocess.run(
-            [
-                sys.executable, str(STLD_EVAL_SCRIPT),
-                "--benchmark-root",      str(STLD_BENCH),
-                "--proposal-union-root", str(STLD_UNION),
-                "--handcrafted-root",    str(STLD_HANDCRAFTED),
-                "--heuristic-root",      str(STLD_HEURISTIC),
-                "--learned-root",        str(STLD_PRED),
-                "--out-root",            tmp,
-            ],
-            capture_output=True,
-            text=True,
-            env=env,
-        )
-        if result.returncode != 0:
-            print(result.stderr, file=sys.stderr)
-            raise RuntimeError("eval_stld_direct.py failed")
-        summary = json.loads(result.stdout)
-
-    arch = summary["methods"]["architexture"]
-    return {
-        "num_images": summary["num_images"],
-        "n_covered":  summary["proposal_union_covered"],
-        "covered": {"miou": arch["covered"]["miou"], "ari": arch["covered"]["ari"]},
-        "all":     {"miou": arch["all"]["miou"],     "ari": arch["all"]["ari"]},
     }
 
 
@@ -261,8 +209,6 @@ def main() -> int:
 
     print("Running RWTD eval …")
     rwtd = _rwtd_eval()
-    print("Running STLD eval …")
-    stld = _stld_eval()
     print("Running ControlNet bridge eval …")
     controlnet = _controlnet_eval()
     print("Running DeTexture ADE20K eval …")
@@ -288,11 +234,6 @@ def main() -> int:
     row("mIoU", rwtd["miou"], PAPER["rwtd_full256"]["miou"])
     row("ARI",  rwtd["ari"],  PAPER["rwtd_full256"]["ari"])
     results["rwtd_full256"] = rwtd
-
-    print("  STLD covered-182")
-    row("mIoU", stld["covered"]["miou"], PAPER["stld_covered182"]["miou"])
-    row("ARI",  stld["covered"]["ari"],  PAPER["stld_covered182"]["ari"])
-    results["stld_covered182"] = stld
 
     print("  ControlNet bridge (invariant)")
     row("mIoU", controlnet["invariant"]["all"]["miou"], PAPER["controlnet_invariant"]["miou"])

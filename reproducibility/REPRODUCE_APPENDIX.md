@@ -26,7 +26,6 @@ The appendix sections in `paper/appendix.tex` consume:
 - `paper/figures/fig_feature_gallery.png`
 - `paper/figures/fig_feature_scale_diagnostics.png`
 - `paper/figures/fig_rwtd_case_gallery.png`
-- `paper/figures/fig_stld_case_gallery.png`
 
 ## 3. Original figure builders
 

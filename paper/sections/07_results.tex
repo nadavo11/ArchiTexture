@@ -1,9 +1,6 @@
 \section{Secondary Experiments}
 \label{sec:secondary}
 
-\paragraph{STLD---separate synthetic boundary experiment.}
-STLD asks whether proposal grouping behaves differently when texture boundaries are clean and foreground geometry is controlled. Because its construction and foreground definition differ from RWTD, it uses a separately trained grouping model rather than unchanged cross-dataset transfer. The model groups and ranks frozen proposals without the RWTD repair stage, and evaluation uses direct foreground mIoU and ARI. The canonical matched comparison is the common 182-image population for which both method outputs are available: our method reaches \(0.7196/0.7731\), while TextureSAM reaches \(0.5140/0.7526\). The all-200 learned-method result, \(0.6548/0.7036\), is retained only as a method-only supplementary result. These STLD outputs reproduce within tolerance, but the retained encoder detail and scene manifest remain incomplete.
-
 \paragraph{ADE20K exclusion.}
 The retained ADE20K crop populations cannot be reconciled without the missing crop manifest. We therefore remove the quantitative comparison rather than imply verified external natural-image validation. This exclusion is an accepted limitation, not an incomplete main result.
 
